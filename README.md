@@ -1,33 +1,16 @@
-<h1 align="center">Memento</h1>
+[![Memento: the notebook that finds what you forgot. memento-note.com](docs/banner.png)](https://memento-note.com)
 
-<p align="center">
-  The notebook that finds what you forgot.<br>
-  Free to install at home, with AI only if you want it.
-</p>
+# Memento – The notebook that finds what you forgot
 
-<p align="center">
-  <a href="https://memento-note.com">Hosted version</a> ·
-  <a href="#install">Install</a> ·
-  <a href="memento-note/content/help/README.md">User guide</a> ·
-  <a href="#connect-claude-cursor-or-any-mcp-client">MCP server</a>
-</p>
+A notebook that searches by meaning and brings back your older notes while you write. Run it on your own
+computer or use it online at **[memento-note.com](https://memento-note.com)**. Notes, flashcards and web pages,
+with AI only if you want it.
 
-<p align="center">
-  <a href="https://ko-fi.com/mementonote"><img src="https://ko-fi.com/img/githubbutton_sm.svg" height="36" alt="Buy me a coffee on Ko-fi"></a>
-</p>
+![A few notes in Memento](docs/home.png)
 
-<p align="center">
-  <img src="docs/home.png" width="760" alt="The home page of Memento, with a few example notes">
-</p>
+[![Buy me a coffee on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/mementonote)
 
-You wrote it down months ago, and now you cannot remember which word you used. Memento searches by
-meaning, and while you write, it brings back your older notes on the same subject.
-
-<p align="center">
-  <img src="docs/search.png" width="760" alt="Searching the notes">
-</p>
-
-## What it does
+## Key Capabilities
 
 - **Finds by meaning.** Look for “trip budget” and the note called “Lisbon expenses” comes up.
 - **Memory Echo.** While you write, related older notes appear beside the page.
@@ -47,10 +30,12 @@ exception: when a provider is set up, it checks the text of a page before that p
 The [user guide](memento-note/content/help/README.md) explains every feature with screenshots. It is also in the app,
 behind the **?** at the bottom of the sidebar.
 
-## Install
+## Quick Start
 
-Memento runs in Docker, on Linux, on Windows and in WSL. The first build needs about 4 GB of free memory,
-10 GB of disk and, depending on the machine, 5 to 15 minutes. After that it starts in seconds.
+Without installing anything: [memento-note.com](https://memento-note.com).
+
+On your own computer, Memento runs in Docker, on Linux, on Windows and in WSL. The first build needs about
+4 GB of free memory, 10 GB of disk and, depending on the machine, 5 to 15 minutes. After that it starts in seconds.
 
 ### Linux
 
@@ -166,11 +151,14 @@ claude mcp add --transport http memento http://localhost:3000/mcp --header "x-ap
 
 A key only opens the notes of the person who created it.
 
-## Rather not run a server?
+## Resources
 
-[memento-note.com](https://memento-note.com) is the same Memento, hosted, updated and backed up for you.
-The free plan has unlimited notes. **Pro costs €9.90 a month** and includes the AI, with no key to manage.
-Subscriptions are what pays for the work on this project.
+- 🌐 [Memento online](https://memento-note.com): the same Memento, hosted, updated and backed up for you.
+  The free plan has unlimited notes. **Pro costs €9.90 a month** and includes the AI, with no key to manage.
+- 📚 [User guide](memento-note/content/help/README.md)
+- 🔌 [Connect Claude, Cursor or any MCP client](#connect-claude-cursor-or-any-mcp-client)
+- 💬 [Discussions](https://github.com/serameza/memento/discussions)
+- 🏷️ [Releases](https://github.com/serameza/memento/releases)
 
 ## Good to know
 
