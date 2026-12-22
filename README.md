@@ -13,6 +13,10 @@
 </p>
 
 <p align="center">
+  <a href="https://ko-fi.com/mementonote"><img src="https://ko-fi.com/img/githubbutton_sm.svg" height="36" alt="Buy me a coffee on Ko-fi"></a>
+</p>
+
+<p align="center">
   <img src="docs/home.png" width="760" alt="The home page of Memento, with a few example notes">
 </p>
 
@@ -183,6 +187,10 @@ Bug reports, translations and code are welcome: see [CONTRIBUTING.md](CONTRIBUTI
 vulnerability, see [SECURITY.md](SECURITY.md).
 
 Built with Next.js, PostgreSQL with pgvector, Prisma, Tiptap and Excalidraw.
+
+## Support the project
+
+If Memento helps you, you can [buy me a coffee](https://ko-fi.com/mementonote).
 
 ## Licence
 
