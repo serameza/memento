@@ -165,7 +165,7 @@
           width: 22px; height: 22px; border-radius: 7px;
           background: #faf9f5; color: #1c1c1c;
           display: flex; align-items: center; justify-content: center;
-          font-family: Georgia, serif; font-weight: 900; font-size: 12px;
+          font: italic 700 15px/1 Georgia, serif;
         }
         .dot {
           width: 8px; height: 8px; border-radius: 50%;
@@ -181,7 +181,7 @@
         }
       </style>
       <div class="pill">
-        <span class="logo">M</span>
+        <span class="logo">m</span>
         <span class="dot"></span>
         <span>${bannerText.replace(/</g, '&lt;')}</span>
       </div>

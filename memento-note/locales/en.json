@@ -2360,7 +2360,8 @@
       "date": "Date",
       "select": "Single choice",
       "multiselect": "Multi-choice",
-      "checkbox": "Yes/no"
+      "checkbox": "Yes/no",
+      "relation": "Linked note"
     },
     "wizard": {
       "title": "Organize this notebook",
@@ -4526,5 +4527,23 @@
     "findSearch": "Press Ctrl + K (⌘ K on a Mac) and type a few words from the note.",
     "findMeaning": "With AI turned on, the search also finds notes by their meaning, even when the words are different.",
     "findTrash": "A note you delete stays in “{trash}” for 30 days."
+  },
+  "help": {
+    "guide": "Memento guide",
+    "openApp": "Open Memento",
+    "title": "How to use Memento",
+    "intro": "Every feature, one page per subject, with screenshots. New here? Begin with {chapter}.",
+    "englishScreenshots": "The screenshots show Memento in English.",
+    "needsAi": "Needs AI",
+    "allChapters": "All chapters",
+    "onThisPage": "On this page",
+    "enlarge": "Enlarge: {alt}",
+    "groups": {
+      "start": "Get started",
+      "notes": "Your notes",
+      "think": "Think further",
+      "exchange": "In and out",
+      "setup": "Set up"
+    }
   }
 }

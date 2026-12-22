@@ -13,12 +13,10 @@ import {
   extRoot,
   PROD_ORIGIN,
   OPTIONAL_ALL_SITES,
-  ICONS,
   log,
   copySources,
   processSidepanelJs,
   processSidepanelHtml,
-  generateIcons,
   readSourceManifest,
   writeManifest,
   verifyDist,
@@ -36,9 +34,7 @@ function firefoxManifest(src) {
   delete m.content_scripts
   delete m.side_panel
   m.background = { scripts: ['background.js'] }
-  m.icons = { ...ICONS }
-  m.action = { ...m.action, default_icon: { ...ICONS } }
-  m.sidebar_action = { ...m.sidebar_action, default_icon: { ...ICONS } }
+  m.sidebar_action = { ...m.sidebar_action, default_icon: src.icons }
   m.browser_specific_settings = {
     gecko: {
       id: src.browser_specific_settings?.gecko?.id || 'memento-clipper@memento-note.com',
@@ -57,10 +53,9 @@ function firefoxManifest(src) {
 try {
   log('Build Firefox (AMO)', 'blue')
   copySources(distDir)
-  processSidepanelJs(distDir)
+  processSidepanelJs(distDir, { lockServer: true })
   processSidepanelHtml(distDir)
   writeManifest(distDir, firefoxManifest(readSourceManifest()))
-  await generateIcons(distDir)
   const { files, manifest } = verifyDist(distDir, { target: 'firefox' })
   const size = zipDir(distDir, outXpi)
   log(

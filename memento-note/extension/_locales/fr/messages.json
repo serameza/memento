@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Memento · Web Clipper"
+    "message": "Memento Web Clipper"
   },
   "extDescription": {
-    "message": "Enregistrez des pages web et du texte surligné dans vos carnets Memento — connecté à votre propre serveur Memento."
+    "message": "Enregistrez des pages web, du texte surligné et des liens dans vos carnets Memento."
   },
   "extActionTitle": {
-    "message": "Clipper vers Memento"
+    "message": "Enregistrer dans Memento"
   },
   "webClipper": {
     "message": "Web Clipper"
@@ -18,10 +18,10 @@
     "message": "Non connecté"
   },
   "instanceSettings": {
-    "message": "Adresse Memento"
+    "message": "Adresse de Memento"
   },
   "instanceUrlLabel": {
-    "message": "URL de votre instance Memento"
+    "message": "Adresse de votre Memento"
   },
   "applyReconnect": {
     "message": "Appliquer et reconnecter"
@@ -30,13 +30,13 @@
     "message": "Ouvrir Memento"
   },
   "settingsHint": {
-    "message": "Collez l'URL HTTPS (ou LAN) de votre serveur Memento. Les cookies de ce navigateur gèrent la connexion."
+    "message": "Entrez l'adresse avec laquelle vous ouvrez Memento, puis connectez-vous-y dans ce navigateur."
   },
   "footerVersion": {
     "message": "Memento Web Clipper 0.5.0"
   },
   "errPermissionDenied": {
-    "message": "Memento ne peut pas accéder à cet onglet. Vérifiez les autorisations du clavier/extension de site – ou ouvrez le panneau latéral."
+    "message": "Memento a besoin d'accéder à cette adresse pour enregistrer vos pages. Réessayez et acceptez."
   },
   "notebookUnnamed": {
     "message": "Carnet sans titre"
@@ -45,10 +45,10 @@
     "message": "Pas encore de carnets"
   },
   "readingTimeOne": {
-    "message": "≈ 1 minute de lecture"
+    "message": "Environ 1 min de lecture"
   },
   "readingTimeOther": {
-    "message": "≈ $COUNT$ minutes de lecture",
+    "message": "Environ $COUNT$ min de lecture",
     "placeholders": {
       "COUNT": {
         "content": "$1",
@@ -60,10 +60,10 @@
     "message": "Sélection détectée"
   },
   "ignore": {
-    "message": "ignorer"
+    "message": "Ignorer"
   },
   "selectionHint": {
-    "message": "Astuce : surlignez du texte sur la page pour clipper une sélection précise en note."
+    "message": "Astuce : surlignez du texte sur la page pour n'enregistrer que ce passage."
   },
   "clipSelection": {
     "message": "Clipper la sélection"
@@ -75,13 +75,13 @@
     "message": "Enregistrer le lien uniquement"
   },
   "pageNotAccessible": {
-    "message": "Impossible de clipper ici — cette page bloque l'accès aux extensions."
+    "message": "Cette page ne peut pas être enregistrée : le navigateur y bloque les extensions."
   },
   "errLoginRequired": {
-    "message": "Veuillez d'abord vous connecter à Memento dans ce navigateur."
+    "message": "Connectez-vous d'abord à Memento dans ce navigateur."
   },
   "errLoadNotebooks": {
-    "message": "Impossible de charger les blocs-notes. Essayez de vous reconnecter."
+    "message": "Impossible de charger vos carnets. Vérifiez l'adresse, puis réessayez."
   },
   "notebooksLoaded": {
     "message": "Carnets chargés"
@@ -99,7 +99,7 @@
     }
   },
   "restrictedPage": {
-    "message": "Page restreinte — utilisez le bouton Memento ou le panneau latéral pour clipper."
+    "message": "C'est une page du navigateur lui-même. Ouvrez un site web pour l'enregistrer."
   },
   "destinationNotebook": {
     "message": "Carnet de destination"
@@ -120,22 +120,22 @@
     "message": "Enregistrer dans Memento"
   },
   "back": {
-    "message": "Dos"
+    "message": "Retour"
   },
   "analyzingSource": {
-    "message": "Analyse de la source"
+    "message": "Lecture de la page"
   },
   "statusAnalyzing": {
-    "message": "Analyser…"
+    "message": "Lecture…"
   },
   "statusSaving": {
-    "message": "Économie…"
+    "message": "Enregistrement…"
   },
   "processingDetail": {
-    "message": "Génération automatique des tags, résumé sémantique et calcul des embeddings."
+    "message": "Memento prépare le titre et le résumé."
   },
   "noteSaved": {
-    "message": "Remarque enregistrée"
+    "message": "Note enregistrée"
   },
   "sentToNotebook": {
     "message": "Enregistré dans $NOTEBOOK$",
@@ -150,31 +150,31 @@
     "message": "Voir dans Memento"
   },
   "clipAnother": {
-    "message": "Clipper une autre page"
+    "message": "Enregistrer une autre page"
   },
   "failure": {
-    "message": "Impossible de terminer"
+    "message": "Cela n'a pas marché"
   },
   "genericError": {
-    "message": "Une erreur est survenue lors de la communication avec votre instance Memento."
+    "message": "Votre Memento n'a pas répondu."
   },
   "retry": {
     "message": "Réessayer"
   },
   "errNoSelection": {
-    "message": "Sélectionnez d'abord du texte, ou clippez la page entière."
+    "message": "Sélectionnez d'abord du texte, ou enregistrez la page entière."
   },
   "errAnalyzeFailed": {
-    "message": "Impossible d'analyser cette page."
+    "message": "Impossible de lire cette page."
   },
   "errSaveFailed": {
     "message": "Impossible d'enregistrer votre note."
   },
   "errNetwork": {
-    "message": "Problème de réseau : vérifiez votre connexion et l'URL Memento."
+    "message": "Problème de réseau : vérifiez votre connexion et l'adresse de votre Memento."
   },
   "bannerPickText": {
-    "message": "Surlignez le texte sur la page, ou clippez la page entière."
+    "message": "Surlignez du texte sur la page, ou enregistrez la page entière depuis le panneau."
   },
   "errLoginHintUrl": {
     "message": "Connecté à : $URL$",
@@ -189,5 +189,23 @@
   },
   "summaryLabel": {
     "message": "Résumé"
+  },
+  "contentScriptMissing": {
+    "message": "Memento ne peut pas encore lire cette page. Rechargez-la, puis réessayez."
+  },
+  "tabAccessNeeded": {
+    "message": "Memento ne peut pas encore lire cet onglet. Cliquez sur l'icône Memento depuis cette page, ou autorisez l'accès à tous les sites (facultatif)."
+  },
+  "allowAllSites": {
+    "message": "Autoriser sur tous les sites"
+  },
+  "allowAllSitesHint": {
+    "message": "Facultatif. Rien n'est envoyé à Memento avant votre clic sur un bouton d'enregistrement. Vous pouvez retirer cette autorisation dans les réglages des extensions du navigateur."
+  },
+  "diagnosticsTitle": {
+    "message": "Diagnostic"
+  },
+  "copyDiagnostics": {
+    "message": "Copier"
   }
 }

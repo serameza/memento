@@ -29,8 +29,8 @@ DeepSeek or any OpenAI-compatible service with your own key, or run the models a
 LM Studio. Nothing is sent to an AI service until each person agrees to it in their settings, with one
 exception: when a provider is set up, it checks the text of a page before that page is published.
 
-The [user guide](memento-note/content/help/README.md) explains every feature with screenshots. It is also in the app,
-behind the **?** at the bottom of the sidebar.
+The [user guide](memento-note/content/help/README.md) explains every feature with screenshots, in the same 15 languages.
+It is also in the app, behind the **?** at the bottom of the sidebar.
 
 ## Quick Start
 

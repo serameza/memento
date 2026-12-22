@@ -98,16 +98,6 @@ body {
 .brand-logo {
   width: 34px;
   height: 34px;
-  border-radius: 11px;
-  background: var(--ink);
-  color: #faf9f5;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-weight: 900;
-  font-size: 16px;
-  box-shadow: 0 4px 14px rgba(28, 28, 28, 0.18);
 }
 .brand-text {
   line-height: 1.1;

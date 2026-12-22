@@ -1,15 +1,23 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
+import { detectUserLanguage } from '@/lib/i18n/detect-user-language'
+import { textDirection } from '@/lib/i18n/languages'
+import { getServerTranslator } from '@/lib/i18n/server-translator'
 
-/** Frame of the guide. It exists in English only: say so to browsers and screen readers. */
-export default function HelpLayout({ children }: { children: ReactNode }) {
+/** Frame of the guide, in the language of the reader. */
+export default async function HelpLayout({ children }: { children: ReactNode }) {
+  const [language, t] = await Promise.all([detectUserLanguage(), getServerTranslator()])
   return (
-    <div lang="en" dir="ltr" className="min-h-dvh bg-card font-sans text-foreground">
+    <div
+      lang={language}
+      dir={textDirection(language)}
+      className="min-h-dvh bg-card font-sans text-foreground"
+    >
       <a
         href="#guide"
         className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-3 focus:z-20 focus:rounded-lg focus:bg-foreground focus:px-3 focus:py-2 focus:text-sm focus:text-background"
       >
-        Skip to content
+        {t('common.skipToContent')}
       </a>
       <header className="sticky top-0 z-10 border-b border-border bg-card/95 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-[84rem] items-center justify-between gap-4 px-5 sm:px-8">
@@ -23,13 +31,13 @@ export default function HelpLayout({ children }: { children: ReactNode }) {
             >
               m
             </span>
-            Memento guide
+            {t('help.guide')}
           </Link>
           <Link
             href="/home"
             className="rounded-full border border-border bg-card px-4 py-1.5 text-sm transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            Open Memento
+            {t('help.openApp')}
           </Link>
         </div>
       </header>

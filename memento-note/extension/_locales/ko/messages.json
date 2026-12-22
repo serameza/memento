@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Memento · Web Clipper"
+    "message": "Memento Web Clipper"
   },
   "extDescription": {
-    "message": "웹 페이지와 강조 표시된 텍스트를 Memento 노트북에 캡처하여 자체 Memento 서버에 연결합니다."
+    "message": "웹 페이지, 강조 표시한 텍스트, 링크를 Memento 노트북에 저장합니다."
   },
   "extActionTitle": {
-    "message": "Memento로 클립"
+    "message": "Memento에 저장"
   },
   "webClipper": {
     "message": "Web Clipper"
@@ -18,37 +18,37 @@
     "message": "연결되지 않음"
   },
   "instanceSettings": {
-    "message": "모멘토 URL"
+    "message": "Memento 주소"
   },
   "instanceUrlLabel": {
-    "message": "귀하의 Memento 인스턴스 URL"
+    "message": "내 Memento의 주소"
   },
   "applyReconnect": {
-    "message": "적용하고 다시 연결하세요"
+    "message": "적용하고 다시 연결"
   },
   "openMemento": {
-    "message": "모멘토 열기"
+    "message": "Memento 열기"
   },
   "settingsHint": {
-    "message": "Memento 서버의 HTTPS(또는 LAN) URL을 붙여넣습니다. 이 브라우저의 쿠키는 로그인을 처리합니다."
+    "message": "Memento를 열 때 사용하는 주소를 입력한 다음 이 브라우저에서 로그인하세요."
   },
   "footerVersion": {
-    "message": "Memento Web Clipper <<<버전>>>"
+    "message": "Memento Web Clipper 0.5.0"
   },
   "errPermissionDenied": {
-    "message": "Memento는 이 탭에 접근할 수 없습니다. 키보드/사이트 확장 권한을 확인하거나 측면 패널을 엽니다."
+    "message": "페이지를 저장하려면 이 주소에 대한 접근 권한이 필요합니다. 다시 시도하고 허용하세요."
   },
   "notebookUnnamed": {
-    "message": "제목 없는 노트"
+    "message": "제목 없는 노트북"
   },
   "noNotebooks": {
-    "message": "아직 노트가 없습니다."
+    "message": "아직 노트북이 없습니다"
   },
   "readingTimeOne": {
-    "message": "~1분 읽기"
+    "message": "읽는 데 약 1분"
   },
   "readingTimeOther": {
-    "message": "대략. $COUNT$분 읽음",
+    "message": "읽는 데 약 $COUNT$분",
     "placeholders": {
       "COUNT": {
         "content": "$1",
@@ -57,13 +57,13 @@
     }
   },
   "selectionDetected": {
-    "message": "선택 항목이 감지되었습니다."
+    "message": "선택한 텍스트가 있습니다"
   },
   "ignore": {
-    "message": "무시하다"
+    "message": "무시"
   },
   "selectionHint": {
-    "message": "팁: 페이지의 텍스트를 강조 표시하여 정확한 선택 항목을 메모로 자릅니다."
+    "message": "도움말: 페이지에서 텍스트를 강조 표시하면 그 부분만 저장할 수 있습니다."
   },
   "clipSelection": {
     "message": "선택 영역 클립"
@@ -75,16 +75,16 @@
     "message": "링크만 저장"
   },
   "pageNotAccessible": {
-    "message": "여기서 클립할 수 없습니다. 이 페이지는 확장 프로그램 액세스를 차단합니다."
+    "message": "이 페이지는 저장할 수 없습니다. 브라우저가 여기서 확장 프로그램을 차단합니다."
   },
   "errLoginRequired": {
     "message": "먼저 이 브라우저에서 Memento에 로그인하세요."
   },
   "errLoadNotebooks": {
-    "message": "노트북을 로드할 수 없습니다. 다시 연결해 보세요."
+    "message": "노트북을 불러오지 못했습니다. 주소를 확인하고 다시 시도하세요."
   },
   "notebooksLoaded": {
-    "message": "노트북이 로드되었습니다."
+    "message": "노트북을 불러왔습니다"
   },
   "connecting": {
     "message": "연결 중…"
@@ -99,16 +99,16 @@
     }
   },
   "restrictedPage": {
-    "message": "제한된 페이지 — Memento 도구 모음 또는 측면 패널을 통해 클립합니다."
+    "message": "브라우저 자체의 페이지입니다. 저장하려면 웹사이트를 여세요."
   },
   "destinationNotebook": {
-    "message": "대상 노트북"
+    "message": "저장할 노트북"
   },
   "activePage": {
-    "message": "활성 페이지"
+    "message": "현재 페이지"
   },
   "previewBeforeSave": {
-    "message": "저장하기 전에 검토하세요"
+    "message": "저장하기 전에 확인"
   },
   "noteTitleLabel": {
     "message": "제목"
@@ -117,25 +117,25 @@
     "message": "발췌"
   },
   "saveToMemento": {
-    "message": "모멘토에 저장"
+    "message": "Memento에 저장"
   },
   "back": {
-    "message": "뒤쪽에"
+    "message": "뒤로"
   },
   "analyzingSource": {
-    "message": "소스 분석 중"
+    "message": "페이지 읽는 중"
   },
   "statusAnalyzing": {
-    "message": "분석 중…"
+    "message": "읽는 중…"
   },
   "statusSaving": {
-    "message": "절약…"
+    "message": "저장 중…"
   },
   "processingDetail": {
-    "message": "태그, 의미 요약 및 임베딩을 생성합니다."
+    "message": "제목과 요약을 준비하고 있습니다."
   },
   "noteSaved": {
-    "message": "메모가 저장되었습니다."
+    "message": "노트가 저장되었습니다"
   },
   "sentToNotebook": {
     "message": "$NOTEBOOK$에 저장됨",
@@ -150,31 +150,31 @@
     "message": "Memento에서 보기"
   },
   "clipAnother": {
-    "message": "다른 페이지 클립"
+    "message": "다른 페이지 저장"
   },
   "failure": {
-    "message": "완료할 수 없습니다."
+    "message": "작업을 완료하지 못했습니다"
   },
   "genericError": {
-    "message": "Memento 인스턴스에 연결하는 데 문제가 발생했습니다."
+    "message": "내 Memento가 응답하지 않았습니다."
   },
   "retry": {
-    "message": "다시 해 보다"
+    "message": "다시 시도"
   },
   "errNoSelection": {
-    "message": "먼저 텍스트를 선택하거나 전체 페이지를 자릅니다."
+    "message": "먼저 텍스트를 선택하거나 페이지 전체를 저장하세요."
   },
   "errAnalyzeFailed": {
-    "message": "이 페이지를 분석할 수 없습니다."
+    "message": "이 페이지를 읽지 못했습니다."
   },
   "errSaveFailed": {
-    "message": "메모를 저장할 수 없습니다."
+    "message": "노트를 저장하지 못했습니다."
   },
   "errNetwork": {
-    "message": "네트워크 문제 - 연결 및 Memento URL을 확인하세요."
+    "message": "네트워크 문제입니다. 연결 상태와 Memento 주소를 확인하세요."
   },
   "bannerPickText": {
-    "message": "페이지의 텍스트를 강조 표시하거나 전체 페이지를 자릅니다."
+    "message": "페이지에서 텍스트를 강조 표시하거나 패널에서 페이지 전체를 저장하세요."
   },
   "errLoginHintUrl": {
     "message": "연결됨: $URL$",
@@ -189,5 +189,23 @@
   },
   "summaryLabel": {
     "message": "요약"
+  },
+  "contentScriptMissing": {
+    "message": "아직 이 페이지를 읽을 수 없습니다. 새로고침한 다음 다시 시도하세요."
+  },
+  "tabAccessNeeded": {
+    "message": "아직 이 탭을 읽을 수 없습니다. 이 페이지에서 Memento 아이콘을 클릭하거나 모든 사이트에 대한 접근을 허용하세요(선택 사항)."
+  },
+  "allowAllSites": {
+    "message": "모든 사이트에서 허용"
+  },
+  "allowAllSitesHint": {
+    "message": "선택 사항입니다. 저장 버튼을 클릭하기 전에는 Memento로 아무것도 전송되지 않습니다. 이 권한은 브라우저의 확장 프로그램 설정에서 언제든지 취소할 수 있습니다."
+  },
+  "diagnosticsTitle": {
+    "message": "진단"
+  },
+  "copyDiagnostics": {
+    "message": "복사"
   }
 }

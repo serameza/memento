@@ -72,6 +72,8 @@ Move the mouse over a paragraph: a handle with six dots appears on its left. Dra
 
 **Copy block reference** copies a link you can paste in another note, to show the same passage there.
 
+_Needs AI._ **Create diagram** draws a diagram from the block and inserts it in the note.
+
 ## Images and cover
 
 Paste an image, drop it on the page, or insert it with <kbd>/</kbd>. An image can weigh up to 5 MB.
@@ -87,6 +89,11 @@ To add a cover, move the mouse just above the title and click **Add a cover**.
 <p>
   <img src="../../public/help/note-table.webp" width="720" alt="A table in a note" title="A table in a note about travel expenses.">
 </p>
+
+A **Structured View** is a table with typed columns: text, checkbox or choice. Two buttons go further:
+
+- **Convert to notebook:** makes a real notebook from the table. Each row becomes a note.
+- **Analytics:** counts the rows and shows how the values are spread.
 
 _Needs AI._ **Suggest charts**, in the <kbd>/</kbd> menu, reads the figures of the note and proposes charts to insert.
 
@@ -111,6 +118,8 @@ When you paste a web address, Memento asks how to show it: as a link, as a previ
 <p>
   <img src="../../public/help/smart-paste.webp" width="720" alt="The choices offered after pasting a link" title="The three ways to paste an address.">
 </p>
+
+The address of an image can also be shown as the image, and the address of a video as a player. When you paste source code, Memento offers to put it in a code block.
 
 ## Attach a file
 
@@ -145,10 +154,11 @@ Press <kbd>Ctrl</kbd> <kbd>F</kbd> in an open note. The three buttons under the 
 - **Pin:** keeps the note at the top of its notebook and in the sidebar.
 - **Move to notebook:** files the note elsewhere.
 - **Brainstorm this idea:** opens a [brainstorm](./workshop.md) that starts from the note.
-- **Dictate text (microphone):** speak, and the text is written for you. _Needs AI._
+- **Dictate text (microphone):** speak in the language of the interface, then choose **Stop dictation**: the text is written in the note. It uses the speech recognition of your browser, and does not appear when the browser has none.
 - **Full width:** uses the whole screen.
 - **Copy note link:** a link for yourself, or for people who already have access to the note.
 - **Export as Markdown**, **Export as PDF**, **Import Markdown**.
+- **Convert to Rich Text:** for a note written in Markdown, for instance by an AI tool. It then has all the blocks described here. On a computer, this button is at the top of the note.
 - **Delete note:** sends it to the trash.
 
 To go to the previous or next note of the notebook, press <kbd>Alt</kbd> <kbd>↑</kbd> or <kbd>Alt</kbd> <kbd>↓</kbd>.
@@ -165,3 +175,12 @@ Open the panel on the right of the note, then **Details**. It shows the number o
 </p>
 
 Memento can keep versions by itself, or only when you ask: see **Settings → AI → Keep previous versions of my notes**.
+
+## The same note in two places
+
+If a note was changed in another tab or on another device since you opened it, Memento does not erase anything. It asks you to choose:
+
+- **Keep my version:** your text replaces the other one.
+- **Load the other version:** the other text replaces yours.
+
+When a note could not be saved, for instance without a connection, a copy stays on your device. Memento offers to restore it the next time you open the note.

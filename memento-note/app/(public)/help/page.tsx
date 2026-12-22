@@ -1,33 +1,43 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { NeedsAi } from '@/components/help/help-content'
-import { loadHelpGroups } from '@/lib/help/topics'
+import { loadHelpGroups, loadHelpTopic } from '@/lib/help/topics'
+import { detectUserLanguage } from '@/lib/i18n/detect-user-language'
+import { getServerTranslator } from '@/lib/i18n/server-translator'
 
-export const metadata: Metadata = {
-  title: 'Memento guide',
-  description: 'How to use Memento, feature by feature, with screenshots.',
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getServerTranslator()
+  return { title: t('help.guide'), description: t('about.links.guideDesc') }
 }
 
 export default async function HelpIndexPage() {
-  const groups = await loadHelpGroups()
+  const [language, t] = await Promise.all([detectUserLanguage(), getServerTranslator()])
+  const groups = await loadHelpGroups(language)
+  const firstSteps = await loadHelpTopic('first-steps', language)
+  const [beforeLink, afterLink] = t('help.intro').split('{chapter}')
   return (
     <div className="mx-auto max-w-[76rem] px-5 pb-24 pt-14 sm:px-8 sm:pt-20">
       <h1 className="font-serif text-5xl leading-[1.05] tracking-tight sm:text-6xl">
-        How to use Memento
+        {t('help.title')}
       </h1>
       <p className="mt-5 max-w-2xl font-serif text-xl leading-relaxed text-muted-foreground">
-        Every feature, one page per subject, with screenshots. New here? Begin with{' '}
+        {beforeLink}
         <Link
           href="/help/first-steps"
           className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
         >
-          First steps
+          {firstSteps?.title}
         </Link>
-        .
+        {afterLink}
       </p>
+      {language === 'en' ? null : (
+        <p className="mt-4 text-sm text-muted-foreground">{t('help.englishScreenshots')}</p>
+      )}
       {groups.map((group) => (
-        <section key={group.title} className="mt-16">
-          <h2 className="border-b border-border pb-3 text-[15px] font-semibold">{group.title}</h2>
+        <section key={group.id} className="mt-16">
+          <h2 className="border-b border-border pb-3 text-[15px] font-semibold">
+            {t(`help.groups.${group.id}`)}
+          </h2>
           <ul>
             {group.topics.map((topic) => (
               <li

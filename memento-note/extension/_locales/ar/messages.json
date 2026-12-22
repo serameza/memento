@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Memento · Web Clipper"
+    "message": "Memento Web Clipper"
   },
   "extDescription": {
-    "message": "التقط صفحات الويب والنص المميز في دفاتر ملاحظات Memento الخاصة بك - ويتصل بخادم Memento الخاص بك."
+    "message": "احفظ صفحات الويب والنصوص المحددة والروابط في دفاتر Memento الخاصة بك."
   },
   "extActionTitle": {
-    "message": "قص إلى Memento"
+    "message": "حفظ في Memento"
   },
   "webClipper": {
     "message": "Web Clipper"
@@ -18,37 +18,37 @@
     "message": "غير متصل"
   },
   "instanceSettings": {
-    "message": "عنوان URL لمومنتو"
+    "message": "عنوان Memento"
   },
   "instanceUrlLabel": {
-    "message": "عنوان URL لمثيل Memento الخاص بك"
+    "message": "عنوان Memento الخاص بك"
   },
   "applyReconnect": {
     "message": "تطبيق وإعادة الاتصال"
   },
   "openMemento": {
-    "message": "افتح مومنتو"
+    "message": "افتح Memento"
   },
   "settingsHint": {
-    "message": "الصق عنوان URL الخاص بـ HTTPS (أو LAN) لخادم Memento الخاص بك. تتعامل ملفات تعريف الارتباط الموجودة في هذا المتصفح مع تسجيل الدخول."
+    "message": "أدخل العنوان الذي تفتح به Memento، ثم سجّل الدخول إليه في هذا المتصفح."
   },
   "footerVersion": {
-    "message": "Memento Web Clipper <<<الإصدار>>>"
+    "message": "Memento Web Clipper 0.5.0"
   },
   "errPermissionDenied": {
-    "message": "لا يستطيع Memento الوصول إلى علامة التبويب هذه. تحقق من أذونات ملحق لوحة المفاتيح/الموقع — أو افتح اللوحة الجانبية."
+    "message": "يحتاج Memento إلى الوصول إلى هذا العنوان لحفظ صفحاتك. حاول مجددًا ووافق."
   },
   "notebookUnnamed": {
     "message": "دفتر بلا عنوان"
   },
   "noNotebooks": {
-    "message": "لا توجد دفاتر ملاحظات حتى الآن"
+    "message": "لا توجد دفاتر بعد"
   },
   "readingTimeOne": {
-    "message": "~1 دقيقة قراءة"
+    "message": "دقيقة قراءة واحدة تقريبًا"
   },
   "readingTimeOther": {
-    "message": "تقريبا. $COUNT$ دقيقة قراءة",
+    "message": "مدة القراءة بالدقائق: $COUNT$ تقريبًا",
     "placeholders": {
       "COUNT": {
         "content": "$1",
@@ -57,13 +57,13 @@
     }
   },
   "selectionDetected": {
-    "message": "تم الكشف عن التحديد"
+    "message": "تم العثور على نص محدد"
   },
   "ignore": {
-    "message": "يتجاهل"
+    "message": "تجاهل"
   },
   "selectionHint": {
-    "message": "نصيحة: قم بتمييز النص الموجود على الصفحة لقص التحديد الدقيق كملاحظة."
+    "message": "نصيحة: حدّد نصًا في الصفحة لحفظ هذا المقطع وحده."
   },
   "clipSelection": {
     "message": "قص التحديد"
@@ -75,16 +75,16 @@
     "message": "حفظ الرابط فقط"
   },
   "pageNotAccessible": {
-    "message": "لا يمكن القص هنا — هذه الصفحة تحظر الوصول إلى الإضافات."
+    "message": "لا يمكن حفظ هذه الصفحة: المتصفح يمنع الإضافات هنا."
   },
   "errLoginRequired": {
-    "message": "يرجى تسجيل الدخول إلى Memento في هذا المتصفح أولاً."
+    "message": "سجّل الدخول أولًا إلى Memento في هذا المتصفح."
   },
   "errLoadNotebooks": {
-    "message": "تعذر تحميل دفاتر الملاحظات. حاول إعادة الاتصال."
+    "message": "تعذّر تحميل دفاترك. تحقق من العنوان ثم حاول مجددًا."
   },
   "notebooksLoaded": {
-    "message": "تم تحميل دفاتر الملاحظات"
+    "message": "تم تحميل الدفاتر"
   },
   "connecting": {
     "message": "جارٍ الاتصال…"
@@ -99,40 +99,40 @@
     }
   },
   "restrictedPage": {
-    "message": "صفحة مقيدة - قم بالقص عبر شريط أدوات Memento أو اللوحة الجانبية."
+    "message": "هذه صفحة من المتصفح نفسه. افتح موقع ويب لحفظه."
   },
   "destinationNotebook": {
-    "message": "دفتر الوجهة"
+    "message": "دفتر الحفظ"
   },
   "activePage": {
-    "message": "صفحة نشطة"
+    "message": "الصفحة الحالية"
   },
   "previewBeforeSave": {
-    "message": "المراجعة قبل الحفظ"
+    "message": "راجع قبل الحفظ"
   },
   "noteTitleLabel": {
     "message": "عنوان"
   },
   "excerptLabel": {
-    "message": "مقتطفات"
+    "message": "مقتطف"
   },
   "saveToMemento": {
-    "message": "حفظ إلى مومنتو"
+    "message": "حفظ في Memento"
   },
   "back": {
-    "message": "خلف"
+    "message": "رجوع"
   },
   "analyzingSource": {
-    "message": "تحليل المصدر"
+    "message": "قراءة الصفحة"
   },
   "statusAnalyzing": {
-    "message": "جارٍ التحليل…"
+    "message": "جارٍ القراءة…"
   },
   "statusSaving": {
-    "message": "توفير…"
+    "message": "جارٍ الحفظ…"
   },
   "processingDetail": {
-    "message": "إنشاء العلامات والملخص الدلالي والتضمينات."
+    "message": "يُعدّ Memento العنوان والملخص."
   },
   "noteSaved": {
     "message": "تم حفظ الملاحظة"
@@ -147,34 +147,34 @@
     }
   },
   "viewInMemento": {
-    "message": "عرض في مومنتو"
+    "message": "عرض في Memento"
   },
   "clipAnother": {
-    "message": "قص صفحة أخرى"
+    "message": "حفظ صفحة أخرى"
   },
   "failure": {
-    "message": "لا يمكن إكماله"
+    "message": "لم ينجح الأمر"
   },
   "genericError": {
-    "message": "حدث خطأ ما أثناء الوصول إلى مثيل Memento."
+    "message": "لم يستجب Memento الخاص بك."
   },
   "retry": {
-    "message": "أعد المحاولة"
+    "message": "إعادة المحاولة"
   },
   "errNoSelection": {
-    "message": "حدد النص أولاً، أو قم بقص الصفحة بأكملها."
+    "message": "حدّد نصًا أولًا، أو احفظ الصفحة كاملة."
   },
   "errAnalyzeFailed": {
-    "message": "لا يمكن تحليل هذه الصفحة."
+    "message": "تعذّرت قراءة هذه الصفحة."
   },
   "errSaveFailed": {
-    "message": "لا يمكن حفظ ملاحظتك."
+    "message": "تعذّر حفظ ملاحظتك."
   },
   "errNetwork": {
-    "message": "مشكلة في الشبكة - تحقق من اتصالك وعنوان URL الخاص بـ Memento."
+    "message": "مشكلة في الشبكة: تحقق من اتصالك ومن عنوان Memento الخاص بك."
   },
   "bannerPickText": {
-    "message": "قم بتمييز النص الموجود على الصفحة، أو قم بقص الصفحة بأكملها."
+    "message": "حدّد نصًا في الصفحة، أو احفظ الصفحة كاملة من اللوحة."
   },
   "errLoginHintUrl": {
     "message": "متصل بـ: $URL$",
@@ -189,5 +189,23 @@
   },
   "summaryLabel": {
     "message": "ملخص"
+  },
+  "contentScriptMissing": {
+    "message": "لا يستطيع Memento قراءة هذه الصفحة بعد. أعد تحميلها ثم حاول مجددًا."
+  },
+  "tabAccessNeeded": {
+    "message": "لا يستطيع Memento قراءة علامة التبويب هذه بعد. انقر على أيقونة Memento وأنت في هذه الصفحة، أو اسمح بالوصول إلى كل المواقع (اختياري)."
+  },
+  "allowAllSites": {
+    "message": "السماح في كل المواقع"
+  },
+  "allowAllSitesHint": {
+    "message": "اختياري. لا يُرسل أي شيء إلى Memento قبل أن تنقر على زر حفظ. يمكنك سحب هذا الإذن في أي وقت من إعدادات الإضافات في المتصفح."
+  },
+  "diagnosticsTitle": {
+    "message": "التشخيص"
+  },
+  "copyDiagnostics": {
+    "message": "نسخ"
   }
 }

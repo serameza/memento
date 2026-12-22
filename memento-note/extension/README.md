@@ -20,7 +20,7 @@ The texts are in `extension/i18n/translations.json`. After a change, run
 2. **Developer mode** → **Load unpacked** → folder `memento-note/extension`
 3. Pin the Memento icon
 
-> Requires Chrome **114+** (Side Panel API).
+> Requires Chrome **116+** (Side Panel API).
 
 ### Firefox
 
@@ -64,9 +64,9 @@ Direction and language are detected automatically; the preview renders RTL text 
 
 ## Packages for the extension stores
 
-The source folder `extension/` lets the user choose the server and shows a diagnostics panel. A
-store package is locked to one server, set with `MEMENTO_URL`. The builds only write to `dist-*`
-and the archives, never to the source.
+The source folder `extension/` shows a diagnostics panel. A store package hides it and opens on the
+server set with `MEMENTO_URL`: on Chrome each user can enter another one, on Firefox the package is
+locked to it. The builds only write to `dist-*` and the archives, never to the source.
 
 ```bash
 MEMENTO_URL=https://notes.example.com node extension/scripts/build-chrome-store.mjs  # memento-web-clipper-chrome-store.zip
@@ -75,20 +75,24 @@ MEMENTO_URL=https://notes.example.com node extension/scripts/build-firefox.mjs  
 
 Each build:
 
-- fixes the URL to `MEMENTO_URL`, hides the server settings and diagnostics, and removes the
-  localhost presets from the HTML;
+- sets the default server to `MEMENTO_URL`, hides the diagnostics (and, on Firefox, the server
+  settings), and removes the localhost presets from the HTML;
 - removes Google Fonts from the HTML (no third-party request);
 - ships only an **allow list** of files (manifest, background, content, i18n, sidepanel.*,
-  `_locales`, generated PNG icons);
+  `_locales`, icons);
 - applies minimal permissions: `activeTab`, `scripting`, `storage` (plus `sidePanel` on Chrome),
-  `host_permissions` limited to your server, `optional_host_permissions` for all http(s) sites
-  (asked by a click in the panel), **no** static `content_scripts` and no `tabs`;
+  `host_permissions` limited to `MEMENTO_URL`, `optional_host_permissions` for another server or for
+  all http(s) sites (asked by a click in the panel), **no** static `content_scripts` and no `tabs`;
 - fails if a check is not met (localhost in the manifest, forbidden file, Chrome-only key in the
   Firefox package).
 
-Differences: **Chrome** uses `side_panel` and a `service_worker` (Chrome 114+); **Firefox** uses
+Differences: **Chrome** uses `side_panel` and a `service_worker` (Chrome 116+); **Firefox** uses
 `sidebar_action`, `background.scripts`, `gecko.id` and `data_collection_permissions` (Firefox
 140+).
+
+## Privacy
+
+What the extension reads, sends and keeps: [PRIVACY.md](PRIVACY.md).
 
 ## APIs used
 

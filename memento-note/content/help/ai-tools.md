@@ -30,6 +30,6 @@ Then ask, for instance: “Look in Memento for what I wrote about the kitchen qu
 - Search, read and export your notes and notebooks.
 - Create notes, add to them and edit them.
 - Move, pin, archive and label notes, and set reminders.
-- Move notes to the trash.
+- Move notes to the trash, delete a note for good, or delete a notebook. The notes of a deleted notebook go back to the inbox.
 
-It acts with your rights, on your notes only. If a key leaks, click **Revoke**: the access is cut within a minute.
+It acts with your rights, on your notes only. Read what it proposes before you accept, above all a deletion. If a key leaks, click **Revoke**: the access is cut within a minute.

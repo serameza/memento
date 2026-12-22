@@ -1,54 +1,54 @@
 {
   "extName": {
-    "message": "Memento · Web Clipper"
+    "message": "Memento Web Clipper"
   },
   "extDescription": {
-    "message": "Cattura pagine web e testo evidenziato nei tuoi taccuini Memento: si connette al tuo server Memento."
+    "message": "Salva pagine web, testo evidenziato e link nei tuoi quaderni di Memento."
   },
   "extActionTitle": {
-    "message": "Clippa in Memento"
+    "message": "Salva su Memento"
   },
   "webClipper": {
     "message": "Web Clipper"
   },
   "connected": {
-    "message": "Collegato"
+    "message": "Connesso"
   },
   "disconnected": {
     "message": "Non connesso"
   },
   "instanceSettings": {
-    "message": "URL del memento"
+    "message": "Indirizzo di Memento"
   },
   "instanceUrlLabel": {
-    "message": "L'URL dell'istanza di Memento"
+    "message": "Indirizzo del tuo Memento"
   },
   "applyReconnect": {
-    "message": "Applicare e riconnettersi"
+    "message": "Applica e riconnetti"
   },
   "openMemento": {
-    "message": "Memento aperto"
+    "message": "Apri Memento"
   },
   "settingsHint": {
-    "message": "Incolla l'URL HTTPS (o LAN) del tuo server Memento. I cookie in questo browser gestiscono l'accesso."
+    "message": "Inserisci l'indirizzo con cui apri Memento, poi accedi da questo browser."
   },
   "footerVersion": {
-    "message": "Memento Web Clipper <<<VERSIONE>>>"
+    "message": "Memento Web Clipper 0.5.0"
   },
   "errPermissionDenied": {
-    "message": "Memento non può accedere a questa scheda. Controlla le autorizzazioni per tastiera/estensione del sito oppure apri il pannello laterale."
+    "message": "Memento deve poter accedere a questo indirizzo per salvare le tue pagine. Riprova e accetta."
   },
   "notebookUnnamed": {
-    "message": "Taccuino senza titolo"
+    "message": "Quaderno senza titolo"
   },
   "noNotebooks": {
-    "message": "Nessun taccuino ancora"
+    "message": "Ancora nessun quaderno"
   },
   "readingTimeOne": {
-    "message": "~1 minuto di lettura"
+    "message": "Circa 1 min di lettura"
   },
   "readingTimeOther": {
-    "message": "ca. $COUNT$ min letto",
+    "message": "Circa $COUNT$ min di lettura",
     "placeholders": {
       "COUNT": {
         "content": "$1",
@@ -60,10 +60,10 @@
     "message": "Selezione rilevata"
   },
   "ignore": {
-    "message": "ignorare"
+    "message": "Ignora"
   },
   "selectionHint": {
-    "message": "Suggerimento: evidenzia il testo sulla pagina per clipparlo come nota precisa."
+    "message": "Suggerimento: evidenzia del testo nella pagina per salvare solo quel passaggio."
   },
   "clipSelection": {
     "message": "Clippa selezione"
@@ -75,19 +75,19 @@
     "message": "Salva solo il collegamento"
   },
   "pageNotAccessible": {
-    "message": "Impossibile clippare qui: questa pagina blocca l'accesso alle estensioni."
+    "message": "Questa pagina non si può salvare: qui il browser blocca le estensioni."
   },
   "errLoginRequired": {
-    "message": "Accedi prima a Memento in questo browser."
+    "message": "Prima accedi a Memento in questo browser."
   },
   "errLoadNotebooks": {
-    "message": "Impossibile caricare i taccuini. Prova a riconnetterti."
+    "message": "Impossibile caricare i tuoi quaderni. Controlla l'indirizzo e riprova."
   },
   "notebooksLoaded": {
-    "message": "Taccuini caricati"
+    "message": "Quaderni caricati"
   },
   "connecting": {
-    "message": "Connessione…"
+    "message": "Connessione in corso…"
   },
   "connectedToUrl": {
     "message": "Connesso a $URL$",
@@ -99,16 +99,16 @@
     }
   },
   "restrictedPage": {
-    "message": "Pagina limitata — clippa tramite la barra degli strumenti Memento o il pannello laterale."
+    "message": "Questa è una pagina del browser stesso. Apri un sito web per salvarlo."
   },
   "destinationNotebook": {
-    "message": "Taccuino di destinazione"
+    "message": "Quaderno di destinazione"
   },
   "activePage": {
     "message": "Pagina attiva"
   },
   "previewBeforeSave": {
-    "message": "Rivedi prima di salvare"
+    "message": "Controlla prima di salvare"
   },
   "noteTitleLabel": {
     "message": "Titolo"
@@ -123,16 +123,16 @@
     "message": "Indietro"
   },
   "analyzingSource": {
-    "message": "Analisi della fonte"
+    "message": "Lettura della pagina"
   },
   "statusAnalyzing": {
-    "message": "Analizzando..."
+    "message": "Lettura in corso…"
   },
   "statusSaving": {
-    "message": "Risparmio…"
+    "message": "Salvataggio in corso…"
   },
   "processingDetail": {
-    "message": "Generazione di tag, riepilogo semantico e incorporamenti."
+    "message": "Memento sta preparando il titolo e il riassunto."
   },
   "noteSaved": {
     "message": "Nota salvata"
@@ -150,31 +150,31 @@
     "message": "Visualizza in Memento"
   },
   "clipAnother": {
-    "message": "Clippa un'altra pagina"
+    "message": "Salva un'altra pagina"
   },
   "failure": {
-    "message": "Impossibile completare"
+    "message": "Non ha funzionato"
   },
   "genericError": {
-    "message": "Qualcosa è andato storto nel raggiungere la tua istanza Memento."
+    "message": "Il tuo Memento non ha risposto."
   },
   "retry": {
     "message": "Riprova"
   },
   "errNoSelection": {
-    "message": "Seleziona prima il testo o ritaglia l'intera pagina."
+    "message": "Seleziona prima del testo oppure salva l'intera pagina."
   },
   "errAnalyzeFailed": {
-    "message": "Impossibile analizzare questa pagina."
+    "message": "Impossibile leggere questa pagina."
   },
   "errSaveFailed": {
     "message": "Impossibile salvare la nota."
   },
   "errNetwork": {
-    "message": "Problema di rete: controlla la connessione e l'URL Memento."
+    "message": "Problema di rete: controlla la connessione e l'indirizzo del tuo Memento."
   },
   "bannerPickText": {
-    "message": "Evidenzia il testo sulla pagina o ritaglia l'intera pagina."
+    "message": "Evidenzia del testo nella pagina oppure salva l'intera pagina dal pannello."
   },
   "errLoginHintUrl": {
     "message": "Connesso a: $URL$",
@@ -189,5 +189,23 @@
   },
   "summaryLabel": {
     "message": "Riepilogo"
+  },
+  "contentScriptMissing": {
+    "message": "Memento non può ancora leggere questa pagina. Ricaricala e riprova."
+  },
+  "tabAccessNeeded": {
+    "message": "Memento non può ancora leggere questa scheda. Fai clic sull'icona di Memento da questa pagina oppure consenti l'accesso a tutti i siti (facoltativo)."
+  },
+  "allowAllSites": {
+    "message": "Consenti su tutti i siti"
+  },
+  "allowAllSitesHint": {
+    "message": "Facoltativo. Non viene inviato nulla a Memento finché non fai clic su un pulsante di salvataggio. Puoi revocare questa autorizzazione nelle impostazioni delle estensioni del browser."
+  },
+  "diagnosticsTitle": {
+    "message": "Diagnostica"
+  },
+  "copyDiagnostics": {
+    "message": "Copia"
   }
 }

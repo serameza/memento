@@ -30,8 +30,8 @@ avec Ollama ou LM Studio. Rien n’est envoyé à un service d’IA tant que cha
 paramètres, à une exception près : quand un fournisseur est configuré, il vérifie le texte d’une page avant qu’elle
 soit publiée.
 
-Le [guide d’utilisation](memento-note/content/help/README.md) (en anglais) explique chaque fonction avec des captures
-d’écran. Il est aussi dans l’application, derrière le **?** en bas de la barre latérale.
+Le [guide d’utilisation](memento-note/content/help/fr/README.md) explique chaque fonction avec des captures
+d’écran, dans les mêmes 15 langues. Il est aussi dans l’application, derrière le **?** en bas de la barre latérale.
 
 ## Installation
 
@@ -165,7 +165,7 @@ Une clé n’ouvre que les notes de la personne qui l’a créée.
 - 🌐 [Memento en ligne](https://memento-note.com) : le même Memento, hébergé, mis à jour et sauvegardé pour vous.
   L’offre gratuite a des notes illimitées. **Pro coûte 9,90 € par mois** et comprend l’IA, sans clé à gérer.
 - 🎬 [La vidéo d’installation](https://youtu.be/0RZetNpwXkQ)
-- 📚 [Guide d’utilisation](memento-note/content/help/README.md) (en anglais)
+- 📚 [Guide d’utilisation](memento-note/content/help/fr/README.md)
 - 🔌 [Connecter Claude, Cursor ou un autre client MCP](#connecter-claude-cursor-ou-un-autre-client-mcp)
 - 💬 [Discussions](https://github.com/serameza/memento/discussions)
 - 🏷️ [Versions](https://github.com/serameza/memento/releases)

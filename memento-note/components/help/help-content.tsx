@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { MarkdownAsync, type Components } from 'react-markdown'
 import rehypeRaw from 'rehype-raw'
@@ -5,12 +6,14 @@ import remarkGfm from 'remark-gfm'
 import { Sparkles } from 'lucide-react'
 import { HelpFigure } from '@/components/help/help-figure'
 import { helpImage } from '@/lib/help/images'
-import { headingId } from '@/lib/help/topics'
+import { isAiMark } from '@/lib/help/topics'
+import { getServerTranslator } from '@/lib/i18n/server-translator'
 
 type MarkdownNode = {
   type: string
   tagName?: string
   value?: string
+  properties?: Record<string, unknown>
   children?: MarkdownNode[]
 }
 
@@ -18,24 +21,56 @@ function textOf(node?: MarkdownNode): string {
   return node?.value ?? node?.children?.map(textOf).join('') ?? ''
 }
 
-export function NeedsAi() {
+export async function NeedsAi() {
+  const t = await getServerTranslator()
   return (
     <span className="inline-flex items-center gap-1 rounded-md bg-ai-soft px-1.5 py-0.5 align-[0.08em] text-xs font-medium text-ai">
       <Sparkles className="size-3" aria-hidden />
-      Needs AI
+      {t('help.needsAi')}
     </span>
   )
 }
 
 /** A screenshot, alone or in a row with others: `<p><img src="file" width="…" alt="…" title="caption"></p>`. */
-async function Screenshot({ src, alt, title }: { src?: unknown; alt?: string; title?: string }) {
-  return <HelpFigure image={await helpImage(String(src ?? ''))} alt={alt ?? ''} caption={title} />
+async function Screenshot({
+  src,
+  alt = '',
+  title,
+}: {
+  src?: unknown
+  alt?: string
+  title?: string
+}) {
+  const [image, t] = await Promise.all([helpImage(String(src ?? '')), getServerTranslator()])
+  return (
+    <HelpFigure
+      image={image}
+      alt={alt}
+      caption={title}
+      enlargeLabel={t('help.enlarge', { alt })}
+      closeLabel={t('common.close')}
+    />
+  )
+}
+
+/** Emphasized text, or the mark of a feature that needs AI. */
+async function Emphasis({ text, children }: { text: string; children?: ReactNode }) {
+  const t = await getServerTranslator()
+  return isAiMark(text, t('help.needsAi')) ? <NeedsAi /> : <em>{children}</em>
+}
+
+/** Gives the headings of a chapter the addresses of its sections, in order. */
+const headingIds = (ids: string[]) => () => (tree: MarkdownNode) => {
+  const headings = (tree.children ?? []).filter((node) => node.tagName === 'h2')
+  headings.forEach((node, index) => {
+    node.properties = { ...node.properties, id: ids[index] }
+  })
 }
 
 const components: Components = {
-  h2: ({ node, children }) => (
+  h2: ({ id, children }) => (
     <h2
-      id={headingId(textOf(node as MarkdownNode))}
+      id={id}
       className="mb-3 mt-14 scroll-mt-20 font-serif text-[1.65rem] leading-tight tracking-tight text-foreground first:mt-0"
     >
       {children}
@@ -55,8 +90,7 @@ const components: Components = {
     return <p className="my-4">{children}</p>
   },
   img: ({ src, alt, title }) => <Screenshot src={src} alt={alt} title={title} />,
-  em: ({ node, children }) =>
-    /^Needs? AI/.test(textOf(node as MarkdownNode)) ? <NeedsAi /> : <em>{children}</em>,
+  em: ({ node, children }) => <Emphasis text={textOf(node as MarkdownNode)}>{children}</Emphasis>,
   a: ({ href, children }) => {
     const className =
       'text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
@@ -79,12 +113,19 @@ const components: Components = {
   ),
   strong: ({ children }) => <strong className="font-semibold text-foreground">{children}</strong>,
   code: ({ children }) => (
-    <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-foreground">
+    // Commands, paths and shortcuts read left to right, also inside an Arabic or Persian sentence.
+    <code
+      dir="ltr"
+      className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-foreground"
+    >
       {children}
     </code>
   ),
   kbd: ({ children }) => (
-    <kbd className="inline-flex min-w-6 items-center justify-center rounded-md border border-border bg-card px-1.5 py-0.5 font-mono text-xs text-foreground shadow-sm">
+    <kbd
+      dir="ltr"
+      className="inline-flex min-w-6 items-center justify-center rounded-md border border-border bg-card px-1.5 py-0.5 font-mono text-xs text-foreground shadow-sm"
+    >
       {children}
     </kbd>
   ),
@@ -104,12 +145,12 @@ const components: Components = {
 }
 
 /** The text of a chapter. The Markdown comes from this repository, never from a person's notes. */
-export function HelpContent({ markdown }: { markdown: string }) {
+export function HelpContent({ markdown, sectionIds }: { markdown: string; sectionIds: string[] }) {
   return (
     <div className="text-[15px] leading-7 text-foreground/85">
       <MarkdownAsync
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeRaw]}
+        rehypePlugins={[rehypeRaw, headingIds(sectionIds)]}
         components={components}
       >
         {markdown}

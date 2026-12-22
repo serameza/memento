@@ -3,7 +3,8 @@
  * Chrome Web Store package.
  * Usage: MEMENTO_URL=https://notes.example.com node scripts/build-chrome-store.mjs
  *
- * - server URL fixed to MEMENTO_URL, server settings and diagnostics hidden
+ * - MEMENTO_URL is the default server; each user can enter another one (access to it is asked then);
+ *   diagnostics hidden
  * - minimal permissions: activeTab, scripting, storage, sidePanel; host_permissions is that
  *   server only, "all sites" is optional (asked by a click in the panel); no static
  *   content_scripts, no "tabs"
@@ -14,12 +15,10 @@ import {
   extRoot,
   PROD_ORIGIN,
   OPTIONAL_ALL_SITES,
-  ICONS,
   log,
   copySources,
   processSidepanelJs,
   processSidepanelHtml,
-  generateIcons,
   readSourceManifest,
   writeManifest,
   verifyDist,
@@ -37,19 +36,16 @@ function chromeManifest(src) {
   delete m.content_scripts
   delete m.sidebar_action
   delete m.browser_specific_settings
-  m.minimum_chrome_version = '114'
-  m.icons = { ...ICONS }
-  m.action = { ...m.action, default_icon: { ...ICONS } }
+  m.minimum_chrome_version = '116'
   return m
 }
 
 try {
   log('Build Chrome Web Store', 'blue')
   copySources(distDir)
-  processSidepanelJs(distDir)
+  processSidepanelJs(distDir, { lockServer: false })
   processSidepanelHtml(distDir)
   writeManifest(distDir, chromeManifest(readSourceManifest()))
-  await generateIcons(distDir)
   const { files, manifest } = verifyDist(distDir, { target: 'chrome' })
   const size = zipDir(distDir, outZip)
   log(

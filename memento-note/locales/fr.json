@@ -1262,7 +1262,7 @@
     "links": {
       "title": "Aide et nouveautés",
       "guide": "Aide",
-      "guideDesc": "Comment utiliser Memento, avec des captures d’écran (en anglais).",
+      "guideDesc": "Comment utiliser Memento, avec des captures d’écran.",
       "reportIssue": "Signaler un problème",
       "reportIssueDesc": "Décrire ce qui ne marche pas.",
       "updates": "Nouveautés",
@@ -2366,7 +2366,8 @@
       "date": "Date",
       "select": "Liste de choix",
       "multiselect": "Choix multiples",
-      "checkbox": "Case oui/non"
+      "checkbox": "Case oui/non",
+      "relation": "Note liée"
     },
     "wizard": {
       "title": "Organiser ce carnet",
@@ -2528,7 +2529,7 @@
     "ideaDetailWave": "Vague",
     "waveFlavorVariation": "Variation",
     "waveFlavorAnalogy": "Analogie",
-    "waveFlavorDisruption": "Disruption",
+    "waveFlavorDisruption": "Rupture",
     "liveCollaborationTitle": "Collaboration en direct",
     "liveStatus": "En direct",
     "liveYouMarker": "(vous)",
@@ -2580,7 +2581,7 @@
     "fitToScreen": "Recentrer",
     "legendWave1": "Variations",
     "legendWave2": "Analogies",
-    "legendWave3": "Disruptions",
+    "legendWave3": "Ruptures",
     "legendConverted": "Convertie",
     "impactNotesEnriched_zero": "{count} notes enrichies",
     "impactNotesEnriched_one": "{count} note enrichie",
@@ -4532,5 +4533,23 @@
     "findSearch": "Appuyez sur Ctrl + K (⌘ K sur Mac) et tapez quelques mots de la note.",
     "findMeaning": "Quand l’IA est activée, la recherche trouve aussi les notes par le sens, même si les mots sont différents.",
     "findTrash": "Une note supprimée reste 30 jours dans « {trash} »."
+  },
+  "help": {
+    "guide": "Guide de Memento",
+    "openApp": "Ouvrir Memento",
+    "title": "Comment utiliser Memento",
+    "intro": "Toutes les fonctionnalités, une page par sujet, avec des captures d’écran. Vous débutez ? Commencez par {chapter}.",
+    "englishScreenshots": "Les captures d’écran montrent Memento en anglais.",
+    "needsAi": "Nécessite l’IA",
+    "allChapters": "Tous les chapitres",
+    "onThisPage": "Sur cette page",
+    "enlarge": "Agrandir : {alt}",
+    "groups": {
+      "start": "Pour commencer",
+      "notes": "Vos notes",
+      "think": "Pousser la réflexion",
+      "exchange": "Entrées et sorties",
+      "setup": "Configuration"
+    }
   }
 }

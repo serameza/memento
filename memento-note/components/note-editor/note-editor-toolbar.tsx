@@ -45,6 +45,7 @@ import {
   FolderInput,
 } from 'lucide-react'
 import { useEditorWidth } from '@/hooks/use-editor-width'
+import { localeForLanguage } from '@/components/dashboard-today-format'
 import { notePermalink } from '@/lib/navigation/open-note'
 import { FlashcardGenerateDialog } from '@/components/flashcards/flashcard-generate-dialog'
 import { NoteShareDialog } from './note-share-dialog'
@@ -184,6 +185,7 @@ export function NoteEditorToolbar({
     toggle: toggleVoice,
     isSupported: voiceSupported,
   } = useVoiceTranscription({
+    lang: localeForLanguage(language),
     onTranscript: handleTranscript,
     onError: (message) => {
       toast.error(message)

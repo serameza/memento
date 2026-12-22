@@ -34,7 +34,7 @@ _Needs AI._ Open a note, then **Assistant → Study → Create review cards**.
 
 A card you know comes back later and later; a card you forget comes back soon. **Due only** shows the cards of the day, **All cards** the whole set.
 
-To correct or delete a card, open **Cards** on its set.
+To correct or delete a card, open **Cards** on its set. **Delete deck** removes the whole set; the note does not change.
 
 ## Follow your progress
 

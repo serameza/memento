@@ -34,8 +34,11 @@ Open a note and click **Assistant**. The **Actions** tab applies to the whole no
 - **Clarify**, **Shorten**, **Improve:** rewrites the text.
 - **Translate:** into the language you choose.
 - **Structure the note:** adds headings, lists and sections.
+- **Describe images:** writes what the images of the note show.
 
-You read the result before it replaces anything. To change a single passage, select it and click **Assistant** in the toolbar.
+You read the result before it replaces anything.
+
+To change a single passage, select it and click **Assistant** in the toolbar. You also find **Fix Grammar**, **Explain** and **Generate chart** there.
 
 ## Ask about one note
 
@@ -90,7 +93,7 @@ In a notebook, the arrow next to **Summarize notebook** opens four actions.
 
 - **Notebook Summary:** what the notebook says, in one page.
 - **Study Plan:** a revision calendar up to the date of an exam. See [Review cards](./review.md).
-- **Tidy up this notebook:** suggests sub-notebooks and where to put each note.
+- **Tidy up this notebook:** suggests sub-notebooks and where to put each note. If you prefer labels, **Suggest tags** proposes some and points out duplicates, without moving any note.
 - **Presentation:** slides made from the notebook.
 
 <p>

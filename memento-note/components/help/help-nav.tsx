@@ -1,16 +1,19 @@
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
 import { loadHelpGroups } from '@/lib/help/topics'
+import { detectUserLanguage } from '@/lib/i18n/detect-user-language'
+import { getServerTranslator } from '@/lib/i18n/server-translator'
 
 /** List of the chapters. */
 export async function HelpNav({ current }: { current?: string }) {
-  const groups = await loadHelpGroups()
+  const t = await getServerTranslator()
+  const groups = await loadHelpGroups(await detectUserLanguage())
   return (
-    <nav aria-label="Guide" className="space-y-6 text-sm">
+    <nav aria-label={t('help.guide')} className="space-y-6 text-sm">
       {groups.map((group) => (
-        <div key={group.title}>
+        <div key={group.id}>
           <p className="mb-1.5 px-2.5 text-[13px] font-medium text-muted-foreground">
-            {group.title}
+            {t(`help.groups.${group.id}`)}
           </p>
           <ul>
             {group.topics.map((topic) => (

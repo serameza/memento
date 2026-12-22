@@ -18,6 +18,15 @@ Right-click a notebook, or click its **…**, to add a note or a sub-notebook, r
 
 The other buttons next to **Notebooks** filter the list, change its order, fold everything, and create a notebook with AI.
 
+## Arrange the sidebar
+
+- **Drag a notebook** above or below another one to change the order, or onto it to make a sub-notebook.
+- **Drag a note** onto a notebook to file it there.
+- **Right-click a note** to open it in a new tab, pin it, move it or send it to the trash.
+- **Drag the edge of the sidebar** to make it wider. A double-click brings back the normal width.
+
+Notes whose titles begin with the same words are shown under one name: “Alex · Session 1” and “Alex · Session 2” appear under _Alex_. To stop this, open the sort order next to **Notebooks** and untick **Group by prefix**.
+
 ## The list, with thumbnails
 
 This is the default view. Each note shows its title, its first lines, its labels and, when it has one, its image.
@@ -109,7 +118,7 @@ Move the mouse over a note and click **…**.
   <img src="../../public/help/list-note-menu.webp" width="720" alt="The menu of a note in a list" title="Pin, archive, see the history, set a reminder, move, illustrate or delete.">
 </p>
 
-**Generate illustration** draws a thumbnail for the note. _Needs AI._
+**Generate illustration** draws a thumbnail for the note. The level of detail is chosen in **Settings → AI**. _Needs AI._
 
 ## The inbox
 
@@ -119,11 +128,15 @@ A note you did not put in a notebook waits in the **Inbox**. From there, move it
   <img src="../../public/help/nav-inbox.webp" width="720" alt="The inbox">
 </p>
 
+To file several notes at once, open the menu **…** at the top of the inbox and choose **Select**. Tick the notes, then click **Move** or **Trash**.
+
 _Needs AI._ **Reorganize notes** suggests a notebook for each note in the inbox. Nothing moves until you click **Apply**.
 
 <p>
   <img src="../../public/help/move.webp" width="540" alt="The window that moves a note" title="Choosing the notebook of a note.">
 </p>
+
+When the [Inbox sorting agent](./agents.md) has prepared its suggestions, they appear at the top of the inbox. Click **Review**, then **Accept** or **Dismiss** each one.
 
 ## Create a notebook with AI
 
@@ -148,7 +161,7 @@ To show a note to someone without an account, [publish it](./publishing.md).
 ## Archive and trash
 
 - **Archive:** out of the way. An archived note no longer appears in lists or in search. Open **Archive** at the bottom of the sidebar to bring it back.
-- **Trash:** a deleted note or notebook stays there for 30 days, then disappears for good. Until then, click **Restore**.
+- **Trash:** a deleted note or notebook stays there for 30 days, then disappears for good. Until then, click **Restore**. **Empty Trash** deletes everything at once, for good.
 
 <p>
   <img src="../../public/help/trash.webp" width="720" alt="The trash" title="Restoring a notebook also restores its notes.">

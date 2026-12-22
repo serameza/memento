@@ -1,7 +1,7 @@
 /**
  * Shared by the store builds (Chrome Web Store and AMO).
  * The source folder (extension/) keeps a configurable server URL and the diagnostics panel.
- * Store builds are locked to one server, given by MEMENTO_URL, and only write to dist-*.
+ * Store builds use MEMENTO_URL by default (Firefox: locked to it) and only write to dist-*.
  */
 import fs from 'fs'
 import path from 'path'
@@ -10,8 +10,6 @@ import AdmZip from 'adm-zip'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 export const extRoot = path.resolve(__dirname, '..')
-const projectRoot = path.resolve(extRoot, '..')
-const publicIconsDir = path.join(projectRoot, 'public', 'icons')
 
 export const PROD_ORIGIN = (process.env.MEMENTO_URL || '').replace(/\/+$/, '')
 if (!PROD_ORIGIN) {
@@ -31,6 +29,7 @@ const INCLUDE = [
   'sidepanel.css',
   'sidepanel.js',
   '_locales',
+  'icons',
 ]
 
 const C = {
@@ -67,14 +66,17 @@ function replaceOrFail(content, pattern, replacement, label) {
   return content.replace(pattern, replacement)
 }
 
-/** sidepanel.js: fixed server URL, server settings and diagnostics hidden. */
-export function processSidepanelJs(distDir) {
+/**
+ * sidepanel.js: MEMENTO_URL by default, diagnostics hidden.
+ * lockServer: fixes the address and hides the server settings.
+ */
+export function processSidepanelJs(distDir, { lockServer }) {
   const p = path.join(distDir, 'sidepanel.js')
   let s = fs.readFileSync(p, 'utf8')
   s = replaceOrFail(
     s,
     /const ALLOW_INSTANCE_CONFIG = true/,
-    'const ALLOW_INSTANCE_CONFIG = false',
+    `const ALLOW_INSTANCE_CONFIG = ${!lockServer}`,
     'ALLOW_INSTANCE_CONFIG',
   )
   s = replaceOrFail(
@@ -104,20 +106,6 @@ export function processSidepanelHtml(distDir) {
   s = s.replace(/placeholder="http:\/\/localhost:3000"/, `placeholder="${PROD_ORIGIN}"`)
   fs.writeFileSync(p, s)
 }
-
-export async function generateIcons(distDir) {
-  const sharp = (await import('sharp')).default
-  const src512 = path.join(publicIconsDir, 'icon-512.svg')
-  const src192 = path.join(publicIconsDir, 'icon-192.svg')
-  for (const size of [16, 48, 128]) {
-    await sharp(size >= 128 ? src512 : src192)
-      .resize(size, size)
-      .png()
-      .toFile(path.join(distDir, `icon-${size}.png`))
-  }
-}
-
-export const ICONS = { 16: 'icon-16.png', 48: 'icon-48.png', 128: 'icon-128.png' }
 
 export function readSourceManifest() {
   return JSON.parse(fs.readFileSync(path.join(extRoot, 'manifest.json'), 'utf8'))
@@ -153,8 +141,8 @@ export function verifyDist(distDir, { target }) {
   if (manifest.permissions?.includes('tabs')) errors.push('manifest: unexpected "tabs" permission')
 
   const js = fs.readFileSync(path.join(distDir, 'sidepanel.js'), 'utf8')
-  if (!/const ALLOW_INSTANCE_CONFIG = false/.test(js))
-    errors.push('sidepanel.js: ALLOW_INSTANCE_CONFIG is not false')
+  if (!js.includes(`const ALLOW_INSTANCE_CONFIG = ${target !== 'firefox'}`))
+    errors.push('sidepanel.js: unexpected ALLOW_INSTANCE_CONFIG')
   if (!/const ALLOW_DIAGNOSTICS = false/.test(js))
     errors.push('sidepanel.js: ALLOW_DIAGNOSTICS is not false')
 

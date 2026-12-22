@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Memento · Web Clipper"
+    "message": "Memento Web Clipper"
   },
   "extDescription": {
-    "message": "将网页和突出显示的文本捕获到您的 Memento 笔记本中 — 连接到您自己的 Memento 服务器。"
+    "message": "将网页、选中的文字和链接保存到你的 Memento 笔记本。"
   },
   "extActionTitle": {
-    "message": "剪藏到 Memento"
+    "message": "保存到 Memento"
   },
   "webClipper": {
     "message": "Web Clipper"
@@ -18,25 +18,25 @@
     "message": "未连接"
   },
   "instanceSettings": {
-    "message": "时刻网址"
+    "message": "Memento 地址"
   },
   "instanceUrlLabel": {
-    "message": "您的 Memento 实例 URL"
+    "message": "你的 Memento 的地址"
   },
   "applyReconnect": {
     "message": "应用并重新连接"
   },
   "openMemento": {
-    "message": "打开时刻"
+    "message": "打开 Memento"
   },
   "settingsHint": {
-    "message": "粘贴 Memento 服务器的 HTTPS（或 LAN）URL。此浏览器中的 Cookie 处理登录。"
+    "message": "输入你打开 Memento 时使用的地址，然后在此浏览器中登录。"
   },
   "footerVersion": {
-    "message": "Memento Web Clipper <<<版本>>>"
+    "message": "Memento Web Clipper 0.5.0"
   },
   "errPermissionDenied": {
-    "message": "Memento 无法访问此选项卡。检查键盘/站点扩展权限 - 或打开侧面板。"
+    "message": "Memento 需要访问此地址才能保存你的网页。请重试并允许。"
   },
   "notebookUnnamed": {
     "message": "无标题笔记本"
@@ -45,10 +45,10 @@
     "message": "还没有笔记本"
   },
   "readingTimeOne": {
-    "message": "阅读约 1 分钟"
+    "message": "阅读约需 1 分钟"
   },
   "readingTimeOther": {
-    "message": "大约。 $COUNT$ 最少阅读次数",
+    "message": "阅读约需 $COUNT$ 分钟",
     "placeholders": {
       "COUNT": {
         "content": "$1",
@@ -57,13 +57,13 @@
     }
   },
   "selectionDetected": {
-    "message": "检测到选择"
+    "message": "已检测到选中的文字"
   },
   "ignore": {
     "message": "忽略"
   },
   "selectionHint": {
-    "message": "提示：突出显示页面上的文本以将精确的选择剪辑为注释。"
+    "message": "提示：在网页上选中文字，即可只保存这一段。"
   },
   "clipSelection": {
     "message": "剪藏选中文本"
@@ -75,13 +75,13 @@
     "message": "仅保存链接"
   },
   "pageNotAccessible": {
-    "message": "此处无法剪辑 — 此页面阻止扩展程序访问。"
+    "message": "无法保存此网页：浏览器在这里禁止扩展程序运行。"
   },
   "errLoginRequired": {
     "message": "请先在此浏览器中登录 Memento。"
   },
   "errLoadNotebooks": {
-    "message": "无法加载笔记本。尝试重新连接。"
+    "message": "无法加载你的笔记本。请检查地址后重试。"
   },
   "notebooksLoaded": {
     "message": "笔记本已加载"
@@ -90,7 +90,7 @@
     "message": "正在连接…"
   },
   "connectedToUrl": {
-    "message": "连接到 $URL$",
+    "message": "已连接到 $URL$",
     "placeholders": {
       "URL": {
         "content": "$1",
@@ -99,43 +99,43 @@
     }
   },
   "restrictedPage": {
-    "message": "受限页面 — 通过 Memento 工具栏或侧面板进行剪辑。"
+    "message": "这是浏览器自身的页面。请打开一个网站再保存。"
   },
   "destinationNotebook": {
-    "message": "目的地笔记本"
+    "message": "目标笔记本"
   },
   "activePage": {
-    "message": "活动页面"
+    "message": "当前网页"
   },
   "previewBeforeSave": {
-    "message": "保存前查看"
+    "message": "保存前检查"
   },
   "noteTitleLabel": {
     "message": "标题"
   },
   "excerptLabel": {
-    "message": "摘抄"
+    "message": "摘录"
   },
   "saveToMemento": {
-    "message": "保存到时刻"
+    "message": "保存到 Memento"
   },
   "back": {
-    "message": "后退"
+    "message": "返回"
   },
   "analyzingSource": {
-    "message": "分析来源"
+    "message": "正在读取网页"
   },
   "statusAnalyzing": {
-    "message": "正在分析……"
+    "message": "正在读取…"
   },
   "statusSaving": {
-    "message": "保存…"
+    "message": "正在保存…"
   },
   "processingDetail": {
-    "message": "生成标签、语义摘要和嵌入。"
+    "message": "Memento 正在准备标题和摘要。"
   },
   "noteSaved": {
-    "message": "注释已保存"
+    "message": "笔记已保存"
   },
   "sentToNotebook": {
     "message": "保存至$NOTEBOOK$",
@@ -150,31 +150,31 @@
     "message": "在 Memento 中查看"
   },
   "clipAnother": {
-    "message": "剪藏另一页面"
+    "message": "保存另一个网页"
   },
   "failure": {
-    "message": "无法完成"
+    "message": "未能完成"
   },
   "genericError": {
-    "message": "您的 Memento 实例出现问题。"
+    "message": "你的 Memento 没有响应。"
   },
   "retry": {
     "message": "重试"
   },
   "errNoSelection": {
-    "message": "首先选择文本，或剪辑整个页面。"
+    "message": "请先选中文字，或保存整个网页。"
   },
   "errAnalyzeFailed": {
-    "message": "无法分析此页面。"
+    "message": "无法读取此网页。"
   },
   "errSaveFailed": {
-    "message": "无法保存您的笔记。"
+    "message": "无法保存你的笔记。"
   },
   "errNetwork": {
-    "message": "网络问题 — 检查您的连接和 Memento URL。"
+    "message": "网络问题：请检查网络连接和你的 Memento 的地址。"
   },
   "bannerPickText": {
-    "message": "突出显示页面上的文本，或剪辑整个页面。"
+    "message": "在网页上选中文字，或从面板保存整个网页。"
   },
   "errLoginHintUrl": {
     "message": "已连接到：$URL$",
@@ -189,5 +189,23 @@
   },
   "summaryLabel": {
     "message": "摘要"
+  },
+  "contentScriptMissing": {
+    "message": "Memento 暂时无法读取此网页。请刷新后重试。"
+  },
+  "tabAccessNeeded": {
+    "message": "Memento 暂时无法读取此标签页。请在此网页上点击 Memento 图标，或允许访问所有网站（可选）。"
+  },
+  "allowAllSites": {
+    "message": "允许在所有网站上使用"
+  },
+  "allowAllSitesHint": {
+    "message": "可选。在你点击保存按钮之前，不会向 Memento 发送任何内容。你可以随时在浏览器的扩展程序设置中撤销此权限。"
+  },
+  "diagnosticsTitle": {
+    "message": "诊断"
+  },
+  "copyDiagnostics": {
+    "message": "复制"
   }
 }

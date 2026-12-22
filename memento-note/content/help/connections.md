@@ -35,9 +35,9 @@ The **Connections** icon, in the sidebar, opens the map. Memento groups your not
   <img src="../../public/help/insights.webp" width="720" alt="The map of themes" title="Each circle is a theme, each dot is a note. Click a theme to see its notes on the right.">
 </p>
 
-- **Update** runs the analysis again. It takes one to three minutes.
+- **Update** runs the analysis again. It takes one to three minutes. Memento also does it by itself, a few times a day.
 - A **bridge note** belongs to two themes at once.
-- When two themes have nothing in common, Memento can suggest a note that would link them.
+- When two themes have nothing in common, Memento can suggest a note that would link them. **Create bridge note** writes it.
 
 **List** shows the same information as text.
 

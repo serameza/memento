@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Memento · Web Clipper"
+    "message": "Memento Web Clipper"
   },
   "extDescription": {
-    "message": "Capture páginas web y texto resaltado en sus cuadernos Memento: se conecta a su propio servidor Memento."
+    "message": "Guarda páginas web, texto resaltado y enlaces en tus cuadernos de Memento."
   },
   "extActionTitle": {
-    "message": "Clipar a Memento"
+    "message": "Guardar en Memento"
   },
   "webClipper": {
     "message": "Web Clipper"
@@ -18,25 +18,25 @@
     "message": "No conectado"
   },
   "instanceSettings": {
-    "message": "URL del memento"
+    "message": "Dirección de Memento"
   },
   "instanceUrlLabel": {
-    "message": "La URL de tu instancia de Memento"
+    "message": "Dirección de tu Memento"
   },
   "applyReconnect": {
-    "message": "Aplicar y reconectar"
+    "message": "Aplicar y volver a conectar"
   },
   "openMemento": {
-    "message": "Memento abierto"
+    "message": "Abrir Memento"
   },
   "settingsHint": {
-    "message": "Pegue la URL HTTPS (o LAN) de su servidor Memento. Las cookies en este navegador controlan el inicio de sesión."
+    "message": "Escribe la dirección con la que abres Memento y luego inicia sesión en ella en este navegador."
   },
   "footerVersion": {
-    "message": "Memento Web Clipper <<<VERSIÓN>>>"
+    "message": "Memento Web Clipper 0.5.0"
   },
   "errPermissionDenied": {
-    "message": "Memento no puede acceder a esta pestaña. Verifique los permisos de extensión del sitio/teclado o abra el Panel lateral."
+    "message": "Memento necesita acceder a esta dirección para guardar tus páginas. Inténtalo de nuevo y acepta."
   },
   "notebookUnnamed": {
     "message": "Cuaderno sin título"
@@ -45,10 +45,10 @@
     "message": "Aún no hay cuadernos"
   },
   "readingTimeOne": {
-    "message": "~1 minuto de lectura"
+    "message": "1 min de lectura aprox."
   },
   "readingTimeOther": {
-    "message": "Aprox. <<<CONTAR>>> lectura mínima (Approx. $COUNT$ min read)",
+    "message": "$COUNT$ min de lectura aprox.",
     "placeholders": {
       "COUNT": {
         "content": "$1",
@@ -60,10 +60,10 @@
     "message": "Selección detectada"
   },
   "ignore": {
-    "message": "ignorar"
+    "message": "Ignorar"
   },
   "selectionHint": {
-    "message": "Consejo: resalte el texto en la página para recortar una selección precisa como nota."
+    "message": "Consejo: resalta texto en la página para guardar solo ese pasaje."
   },
   "clipSelection": {
     "message": "Clipar selección"
@@ -75,13 +75,13 @@
     "message": "Guardar enlace solamente"
   },
   "pageNotAccessible": {
-    "message": "No se puede recortar aquí: esta página bloquea el acceso a la extensión."
+    "message": "Esta página no se puede guardar: el navegador bloquea aquí las extensiones."
   },
   "errLoginRequired": {
-    "message": "Primero inicie sesión en Memento en este navegador."
+    "message": "Primero inicia sesión en Memento en este navegador."
   },
   "errLoadNotebooks": {
-    "message": "No se pudieron cargar los cuadernos. Intente volver a conectarse."
+    "message": "No se pudieron cargar tus cuadernos. Comprueba la dirección e inténtalo de nuevo."
   },
   "notebooksLoaded": {
     "message": "Cuadernos cargados"
@@ -99,7 +99,7 @@
     }
   },
   "restrictedPage": {
-    "message": "Página restringida: recorte mediante la barra de herramientas de Memento o el panel lateral."
+    "message": "Esta es una página del propio navegador. Abre un sitio web para guardarlo."
   },
   "destinationNotebook": {
     "message": "Cuaderno de destino"
@@ -117,22 +117,22 @@
     "message": "Extracto"
   },
   "saveToMemento": {
-    "message": "Guardar en memento"
+    "message": "Guardar en Memento"
   },
   "back": {
     "message": "Atrás"
   },
   "analyzingSource": {
-    "message": "Analizando fuente"
+    "message": "Leyendo la página"
   },
   "statusAnalyzing": {
-    "message": "Analizando…"
+    "message": "Leyendo…"
   },
   "statusSaving": {
-    "message": "Ahorro…"
+    "message": "Guardando…"
   },
   "processingDetail": {
-    "message": "Generación de etiquetas, resumen semántico e incrustaciones."
+    "message": "Memento está preparando el título y el resumen."
   },
   "noteSaved": {
     "message": "Nota guardada"
@@ -147,34 +147,34 @@
     }
   },
   "viewInMemento": {
-    "message": "Ver en memento"
+    "message": "Ver en Memento"
   },
   "clipAnother": {
-    "message": "Clipar otra página"
+    "message": "Guardar otra página"
   },
   "failure": {
-    "message": "No se pudo completar"
+    "message": "No ha funcionado"
   },
   "genericError": {
-    "message": "Algo salió mal al llegar a tu instancia de Memento."
+    "message": "Tu Memento no ha respondido."
   },
   "retry": {
-    "message": "Rever"
+    "message": "Reintentar"
   },
   "errNoSelection": {
-    "message": "Seleccione el texto primero o recorte la página completa."
+    "message": "Primero selecciona texto o guarda la página entera."
   },
   "errAnalyzeFailed": {
-    "message": "No se pudo analizar esta página."
+    "message": "No se pudo leer esta página."
   },
   "errSaveFailed": {
     "message": "No se pudo guardar tu nota."
   },
   "errNetwork": {
-    "message": "Problema de red: verifique su conexión y la URL de Memento."
+    "message": "Problema de red: comprueba tu conexión y la dirección de tu Memento."
   },
   "bannerPickText": {
-    "message": "Resalte el texto de la página o recorte toda la página."
+    "message": "Resalta texto en la página o guarda la página entera desde el panel."
   },
   "errLoginHintUrl": {
     "message": "Conectado a: $URL$",
@@ -189,5 +189,23 @@
   },
   "summaryLabel": {
     "message": "Resumen"
+  },
+  "contentScriptMissing": {
+    "message": "Memento aún no puede leer esta página. Recárgala e inténtalo de nuevo."
+  },
+  "tabAccessNeeded": {
+    "message": "Memento aún no puede leer esta pestaña. Haz clic en el icono de Memento desde esta página o permite el acceso a todos los sitios (opcional)."
+  },
+  "allowAllSites": {
+    "message": "Permitir en todos los sitios"
+  },
+  "allowAllSitesHint": {
+    "message": "Opcional. No se envía nada a Memento hasta que haces clic en un botón para guardar. Puedes retirar este permiso en los ajustes de extensiones del navegador."
+  },
+  "diagnosticsTitle": {
+    "message": "Diagnóstico"
+  },
+  "copyDiagnostics": {
+    "message": "Copiar"
   }
 }

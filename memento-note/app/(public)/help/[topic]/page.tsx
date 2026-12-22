@@ -5,23 +5,27 @@ import { ChevronDown } from 'lucide-react'
 import { HelpContent, NeedsAi } from '@/components/help/help-content'
 import { HelpNav } from '@/components/help/help-nav'
 import { loadHelpGroups, loadHelpTopic } from '@/lib/help/topics'
+import { detectUserLanguage } from '@/lib/i18n/detect-user-language'
+import { getServerTranslator } from '@/lib/i18n/server-translator'
 
 type Props = { params: Promise<{ topic: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const topic = await loadHelpTopic((await params).topic)
-  return topic ? { title: `${topic.title} · Memento guide`, description: topic.summary } : {}
+  const [language, t] = await Promise.all([detectUserLanguage(), getServerTranslator()])
+  const topic = await loadHelpTopic((await params).topic, language)
+  return topic ? { title: `${topic.title} · ${t('help.guide')}`, description: topic.summary } : {}
 }
 
 export default async function HelpTopicPage({ params }: Props) {
-  const topic = await loadHelpTopic((await params).topic)
+  const [language, t] = await Promise.all([detectUserLanguage(), getServerTranslator()])
+  const topic = await loadHelpTopic((await params).topic, language)
   if (!topic) notFound()
 
-  const topics = (await loadHelpGroups()).flatMap((group) => group.topics)
+  const topics = (await loadHelpGroups(language)).flatMap((group) => group.topics)
   const index = topics.findIndex(({ slug }) => slug === topic.slug)
   const neighbours = [
-    { label: 'Previous', topic: topics[index - 1], className: '' },
-    { label: 'Next', topic: topics[index + 1], className: 'sm:text-end' },
+    { label: t('general.previous'), topic: topics[index - 1], className: '' },
+    { label: t('general.next'), topic: topics[index + 1], className: 'sm:text-end' },
   ]
 
   return (
@@ -35,7 +39,7 @@ export default async function HelpTopicPage({ params }: Props) {
       <article className="mx-auto w-full max-w-[48rem] pb-24 pt-6 lg:pt-12">
         <details className="group mb-8 rounded-xl border border-border bg-card lg:hidden">
           <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-medium [&::-webkit-details-marker]:hidden">
-            All chapters
+            {t('help.allChapters')}
             <ChevronDown
               aria-hidden
               className="size-4 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none"
@@ -58,10 +62,10 @@ export default async function HelpTopicPage({ params }: Props) {
           </p>
         ) : null}
 
-        <HelpContent markdown={topic.body} />
+        <HelpContent markdown={topic.body} sectionIds={topic.sections.map(({ id }) => id)} />
 
         <nav
-          aria-label="Previous and next chapters"
+          aria-label={`${t('general.previous')} · ${t('general.next')}`}
           className="mt-16 grid gap-6 border-t border-border pt-8 sm:grid-cols-2"
         >
           {neighbours.map(({ label, topic: neighbour, className }) => (
@@ -84,10 +88,10 @@ export default async function HelpTopicPage({ params }: Props) {
 
       <aside className="hidden xl:block">
         <nav
-          aria-label="On this page"
+          aria-label={t('help.onThisPage')}
           className="sticky top-14 max-h-[calc(100dvh-3.5rem)] overflow-y-auto py-12 text-[13px]"
         >
-          <p className="mb-2 font-medium text-muted-foreground">On this page</p>
+          <p className="mb-2 font-medium text-muted-foreground">{t('help.onThisPage')}</p>
           <ul className="space-y-1.5">
             {topic.sections.map((section) => (
               <li key={section.id}>

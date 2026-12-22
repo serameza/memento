@@ -27,9 +27,13 @@ There are about twenty of them, among which:
 - **Reminders**, **Pinned notes**, **Daily journal**, **Writing activity**.
 - **Review cards**, **Learning progress**, **Daily review**.
 - **Open loops:** the notes you started and have not touched for three days.
-- **Related notes**, **Mind map**, **Suggested research**, **Agent activity**. _Need AI._
+- **Related notes**, **Mind map**, **Suggested research**, **Agent activity**, **Sentiment**. _Needs AI._
 
 **Reset layout** brings back the original page.
+
+## Before a meeting
+
+When [Google Calendar](./import-export.md) is connected, your next meeting appears at the top of the page, with the notes that mention it. **Prepare the meeting** opens the first of these notes, or searches your notes when none mentions it.
 
 ## Reminders
 

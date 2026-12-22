@@ -14,3 +14,6 @@ tsconfig.tsbuildinfo
 .DS_Store
 .idea/
 .vscode/
+/memento-note/extension/dist-*/
+/memento-note/extension/*.zip
+/memento-note/extension/*.xpi

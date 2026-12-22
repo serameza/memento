@@ -8,6 +8,8 @@ Open the address of your Memento in a browser. On your own computer it is `http:
 
 - **First time:** choose **Create an account**, then sign in with the same email and password. The first account created on a server is its administrator.
 - **You cannot sign up:** the administrator has closed registration. Ask them to add you.
+- **You forgot your password:** click **Forgot?** and type your email to receive a link. If your server does not send emails, ask the administrator for a new password.
+- **Continue with Google** appears when the administrator has set it up.
 
 ## The welcome window
 
@@ -57,6 +59,22 @@ Some features need it. In this guide they are marked _Needs AI_. Two things are 
 
 1. The administrator has chosen an AI provider, or you have added your own key in **Settings → AI**.
 2. You have given your consent. Memento asks the first time you use an AI feature, and you can change your mind in **Settings → AI**.
+
+## Keyboard shortcuts
+
+On a Mac, use <kbd>⌘</kbd> in place of <kbd>Ctrl</kbd>.
+
+| Keys                                          | What they do                           |
+| --------------------------------------------- | -------------------------------------- |
+| <kbd>Ctrl</kbd> <kbd>K</kbd>                  | Search, or run an action               |
+| <kbd>Ctrl</kbd> <kbd>J</kbd>                  | Open the assistant                     |
+| <kbd>Ctrl</kbd> <kbd>F</kbd>                  | Find and replace in the open note      |
+| <kbd>Ctrl</kbd> <kbd>S</kbd>                  | Save the open note at once             |
+| <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>E</kbd> | Show or hide the Memory Echo card      |
+| <kbd>Alt</kbd> <kbd>↑</kbd> or <kbd>↓</kbd>   | Go to the previous or next note        |
+| <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd>    | Move in a list of notes, then open one |
+| `/`                                           | Insert a block in a note               |
+| `[[`                                          | Link to another note                   |
 
 ## On a phone
 

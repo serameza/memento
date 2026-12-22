@@ -9,10 +9,14 @@ export function HelpFigure({
   image,
   alt,
   caption,
+  enlargeLabel,
+  closeLabel,
 }: {
   image: HelpImage
   alt: string
   caption?: string
+  enlargeLabel: string
+  closeLabel: string
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const { src, width, height } = image
@@ -22,7 +26,7 @@ export function HelpFigure({
       <button
         type="button"
         onClick={() => dialogRef.current?.showModal()}
-        aria-label={`Enlarge: ${alt}`}
+        aria-label={enlargeLabel}
         className="block max-w-full cursor-zoom-in overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
       >
         <img
@@ -54,7 +58,7 @@ export function HelpFigure({
         />
         <button
           type="button"
-          aria-label="Close"
+          aria-label={closeLabel}
           className="absolute end-3 top-3 flex size-9 items-center justify-center rounded-full bg-foreground text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <X className="size-4" aria-hidden />

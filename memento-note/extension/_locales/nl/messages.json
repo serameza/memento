@@ -1,27 +1,27 @@
 {
   "extName": {
-    "message": "Memento · Web Clipper"
+    "message": "Memento Web Clipper"
   },
   "extDescription": {
-    "message": "Leg webpagina's en gemarkeerde tekst vast in uw Memento-notebooks - maakt verbinding met uw eigen Memento-server."
+    "message": "Bewaar webpagina's, gemarkeerde tekst en links in je Memento-notitieboeken."
   },
   "extActionTitle": {
-    "message": "Clippen naar Memento"
+    "message": "Opslaan in Memento"
   },
   "webClipper": {
     "message": "Web Clipper"
   },
   "connected": {
-    "message": "Aangesloten"
+    "message": "Verbonden"
   },
   "disconnected": {
     "message": "Niet verbonden"
   },
   "instanceSettings": {
-    "message": "Memento-URL"
+    "message": "Adres van Memento"
   },
   "instanceUrlLabel": {
-    "message": "Uw Memento-instantie-URL"
+    "message": "Adres van je Memento"
   },
   "applyReconnect": {
     "message": "Toepassen en opnieuw verbinden"
@@ -30,25 +30,25 @@
     "message": "Memento openen"
   },
   "settingsHint": {
-    "message": "Plak de HTTPS (of LAN) URL van uw Memento-server. Cookies in deze browser zorgen voor het inloggen."
+    "message": "Voer het adres in waarmee je Memento opent en log daar in met deze browser."
   },
   "footerVersion": {
-    "message": "Memento Web Clipper <<<VERSIE>>>"
+    "message": "Memento Web Clipper 0.5.0"
   },
   "errPermissionDenied": {
-    "message": "Memento heeft geen toegang tot dit tabblad. Controleer de rechten voor toetsenbord-/site-extensies — of open het zijpaneel."
+    "message": "Memento heeft toegang tot dit adres nodig om je pagina's op te slaan. Probeer het opnieuw en ga akkoord."
   },
   "notebookUnnamed": {
-    "message": "Naamloos notitieboekje"
+    "message": "Notitieboek zonder titel"
   },
   "noNotebooks": {
-    "message": "Nog geen notitieboekjes"
+    "message": "Nog geen notitieboeken"
   },
   "readingTimeOne": {
-    "message": "~1 minuut lezen"
+    "message": "Ongeveer 1 min leestijd"
   },
   "readingTimeOther": {
-    "message": "Ongeveer. $COUNT$ min gelezen",
+    "message": "Ongeveer $COUNT$ min leestijd",
     "placeholders": {
       "COUNT": {
         "content": "$1",
@@ -57,13 +57,13 @@
     }
   },
   "selectionDetected": {
-    "message": "Selectie gedetecteerd"
+    "message": "Selectie gevonden"
   },
   "ignore": {
-    "message": "negeren"
+    "message": "Negeren"
   },
   "selectionHint": {
-    "message": "Tip: markeer tekst op de pagina om een ​​precieze selectie als notitie te knippen."
+    "message": "Tip: markeer tekst op de pagina om alleen die passage op te slaan."
   },
   "clipSelection": {
     "message": "Selectie clippen"
@@ -75,16 +75,16 @@
     "message": "Alleen link opslaan"
   },
   "pageNotAccessible": {
-    "message": "Kan hier niet knippen: deze pagina blokkeert de toegang tot extensies."
+    "message": "Deze pagina kan niet worden opgeslagen: de browser blokkeert hier extensies."
   },
   "errLoginRequired": {
-    "message": "Meld u eerst aan bij Memento in deze browser."
+    "message": "Log eerst in bij Memento in deze browser."
   },
   "errLoadNotebooks": {
-    "message": "Kan notitieboekjes niet laden. Probeer opnieuw verbinding te maken."
+    "message": "Je notitieboeken konden niet worden geladen. Controleer het adres en probeer het opnieuw."
   },
   "notebooksLoaded": {
-    "message": "Notitieboekjes geladen"
+    "message": "Notitieboeken geladen"
   },
   "connecting": {
     "message": "Verbinden…"
@@ -99,40 +99,40 @@
     }
   },
   "restrictedPage": {
-    "message": "Beperkte pagina — clip via de Memento-werkbalk of het zijpaneel."
+    "message": "Dit is een pagina van de browser zelf. Open een website om die op te slaan."
   },
   "destinationNotebook": {
-    "message": "Bestemmingsnotitieboekje"
+    "message": "Doelnotitieboek"
   },
   "activePage": {
     "message": "Actieve pagina"
   },
   "previewBeforeSave": {
-    "message": "Controleer voordat u opslaat"
+    "message": "Controleer voor het opslaan"
   },
   "noteTitleLabel": {
     "message": "Titel"
   },
   "excerptLabel": {
-    "message": "Uittreksel"
+    "message": "Fragment"
   },
   "saveToMemento": {
     "message": "Opslaan in Memento"
   },
   "back": {
-    "message": "Rug"
+    "message": "Terug"
   },
   "analyzingSource": {
-    "message": "Bron analyseren"
+    "message": "Pagina wordt gelezen"
   },
   "statusAnalyzing": {
-    "message": "Analyseren…"
+    "message": "Lezen…"
   },
   "statusSaving": {
-    "message": "Besparing…"
+    "message": "Opslaan…"
   },
   "processingDetail": {
-    "message": "Tags, een semantische samenvatting en insluitingen genereren."
+    "message": "Memento bereidt de titel en de samenvatting voor."
   },
   "noteSaved": {
     "message": "Notitie opgeslagen"
@@ -150,31 +150,31 @@
     "message": "Bekijk in Memento"
   },
   "clipAnother": {
-    "message": "Nog een pagina clippen"
+    "message": "Nog een pagina opslaan"
   },
   "failure": {
-    "message": "Kon niet voltooien"
+    "message": "Het is niet gelukt"
   },
   "genericError": {
-    "message": "Er is iets misgegaan bij het bereiken van uw Memento-instantie."
+    "message": "Je Memento reageerde niet."
   },
   "retry": {
     "message": "Opnieuw proberen"
   },
   "errNoSelection": {
-    "message": "Selecteer eerst tekst of knip de volledige pagina uit."
+    "message": "Selecteer eerst tekst of sla de hele pagina op."
   },
   "errAnalyzeFailed": {
-    "message": "Kan deze pagina niet analyseren."
+    "message": "Deze pagina kon niet worden gelezen."
   },
   "errSaveFailed": {
-    "message": "Kan uw notitie niet opslaan."
+    "message": "Je notitie kon niet worden opgeslagen."
   },
   "errNetwork": {
-    "message": "Netwerkprobleem: controleer uw verbinding en Memento-URL."
+    "message": "Netwerkprobleem: controleer je verbinding en het adres van je Memento."
   },
   "bannerPickText": {
-    "message": "Markeer tekst op de pagina of knip de hele pagina uit."
+    "message": "Markeer tekst op de pagina of sla de hele pagina op via het paneel."
   },
   "errLoginHintUrl": {
     "message": "Verbonden met: $URL$",
@@ -189,5 +189,23 @@
   },
   "summaryLabel": {
     "message": "Samenvatting"
+  },
+  "contentScriptMissing": {
+    "message": "Memento kan deze pagina nog niet lezen. Laad de pagina opnieuw en probeer het nog eens."
+  },
+  "tabAccessNeeded": {
+    "message": "Memento kan dit tabblad nog niet lezen. Klik op deze pagina op het pictogram van Memento of geef toegang tot alle sites (optioneel)."
+  },
+  "allowAllSites": {
+    "message": "Toestaan op alle sites"
+  },
+  "allowAllSitesHint": {
+    "message": "Optioneel. Er wordt niets naar Memento gestuurd totdat je op een knop klikt om op te slaan. Je kunt deze toestemming intrekken in de extensie-instellingen van je browser."
+  },
+  "diagnosticsTitle": {
+    "message": "Diagnose"
+  },
+  "copyDiagnostics": {
+    "message": "Kopiëren"
   }
 }

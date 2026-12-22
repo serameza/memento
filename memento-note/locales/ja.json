@@ -23,7 +23,7 @@
     "createYourSpaceSubtitle": "書いている最中につながります。ただのノートアプリではありません。",
     "forgot": "お忘れですか？",
     "oauthAccountNotLinked": "このGoogleアカウントは既存のアカウントと一致しません。同じメールアドレスを使用するか、パスワードでサインインしてください。",
-    "sessionExpired": "サイトはナビゲーションと目次付きで生成されます",
+    "sessionExpired": "セッションの有効期限が切れました。もう一度サインインしてください。",
     "welcomeBack": "ログイン",
     "welcomeBackSubtitle": "ノート、つながり、忘れていたことを取り戻すためにサインイン。",
     "checkEmailTitle": "メールを確認してください",
@@ -61,7 +61,7 @@
     "archive": "アーカイブ",
     "trash": "ゴミ箱",
     "inbox": "受信箱",
-    "sharedWithMe": "私と共有しました",
+    "sharedWithMe": "自分と共有されたノート",
     "sortNewest": "新しい順",
     "sortOldest": "古い順",
     "sortAlpha": "A→Z",
@@ -95,7 +95,7 @@
   "notes": {
     "title": "ノート",
     "newNote": "新しいノート",
-    "reorganize": "メモを再整理する",
+    "reorganize": "ノートを再整理",
     "untitled": "無題",
     "placeholder": "ノートを作成...",
     "markdownPlaceholder": "ノートを作成...（Markdown対応）",
@@ -299,7 +299,7 @@
     "saveNoteAria": "メモを保存する",
     "noChangesToSaveAria": "保存する変更はありません",
     "optionsMenuAria": "オプションメニュー",
-    "deleteNoteConfirmItem": "メモの削除",
+    "deleteNoteConfirmItem": "ノートを削除",
     "noteDeletedToast": "注は削除されました。",
     "deleteNoteFailedToast": "削除できませんでした。",
     "documentInfoAria": "文書情報",
@@ -390,7 +390,7 @@
     "nowHasAccess": "{name}がこのノートにアクセスできるようになりました",
     "shareCompactTitle": "共有",
     "inviteByEmailLabel": "メールで招待する",
-    "accessReadCompact": "ビュー",
+    "accessReadCompact": "閲覧",
     "accessEditCompact": "編集",
     "sendInvitation": "招待状を送信する",
     "invitationSentBadge": "招待状を送信しました",
@@ -572,7 +572,7 @@
     "aiNoteTitle": "アシスタント",
     "injectReplace": "交換する",
     "injectReplaceTitle": "メモの内容をこのメッセージに置き換えます",
-    "injectComplete": "完了",
+    "injectComplete": "補完",
     "injectCompleteTitle": "このメッセージをメモに記入してください (AI)",
     "injectMerge": "マージ",
     "injectMergeTitle": "メモと結合（AI）",
@@ -590,7 +590,7 @@
       "integrationMode": "統合モード",
       "modeReplace": "交換する",
       "modeReplaceDesc": "直接、AI なし",
-      "modeComplete": "完了",
+      "modeComplete": "補完",
       "modeCompleteDesc": "書き換えずに追加します",
       "modeMerge": "マージ",
       "modeMergeDesc": "書き換えて統合する",
@@ -935,7 +935,7 @@
     "trashConfirm": "このノートブックをゴミ箱に移動しますか？",
     "trashTitle": "ゴミ箱に移動",
     "confirmRename": "名前の変更",
-    "tidy": "このノートを整理",
+    "tidy": "このノートブックを整理",
     "slides": "プレゼンテーション",
     "slidesDescription": "このノートブックのすべてのノートからプレゼンテーションを作成します。画像は自動的に含まれます。",
     "slidesGenerate": "プレゼンテーションを生成",
@@ -957,7 +957,7 @@
     "filterNotebooks": "ノートブックを絞り込み…"
   },
   "admin": {
-    "backToApp": "メメントに戻る",
+    "backToApp": "Memento に戻る",
     "settings": "管理者設定",
     "security": {
       "title": "セキュリティ設定",
@@ -1231,7 +1231,7 @@
     }
   },
   "about": {
-    "title": "について",
+    "title": "Memento について",
     "appName": "Memento",
     "appDescription": "あなたに代わって覚えていてくれるノート。",
     "version": "バージョン",
@@ -1249,7 +1249,7 @@
     "links": {
       "title": "ヘルプと新着情報",
       "guide": "ヘルプ",
-      "guideDesc": "Memento の使い方をスクリーンショット付きで説明します（英語）。",
+      "guideDesc": "Memento の使い方をスクリーンショット付きで説明します。",
       "reportIssue": "問題を報告",
       "reportIssueDesc": "うまく動かない点を説明してください。",
       "updates": "新着情報",
@@ -2082,7 +2082,7 @@
     "imageModalInvalidUrl": "有効な URL を入力してください",
     "imageModalLoadFailed": "画像のロードに失敗しました",
     "linkPlaceholder": "リンクを貼り付けるか入力してください...",
-    "bold": "大胆な",
+    "bold": "太字",
     "italic": "イタリック",
     "underline": "下線",
     "strike": "取り消し線",
@@ -2323,7 +2323,7 @@
     "ideaDetailWave": "波",
     "waveFlavorVariation": "バリエーション",
     "waveFlavorAnalogy": "類推",
-    "waveFlavorDisruption": "破壊的革新",
+    "waveFlavorDisruption": "発想の転換",
     "liveCollaborationTitle": "ライブコラボレーション",
     "liveStatus": "ライブ",
     "liveYouMarker": "（あなた）",
@@ -2346,7 +2346,7 @@
     "legendSeed": "シード",
     "legendVariations": "バリエーション",
     "legendAnalogies": "類推",
-    "legendDisruptions": "破壊的革新",
+    "legendDisruptions": "発想の転換",
     "exportFailedMessage": "エクスポート失敗",
     "exportDefaultNotebookName": "ブレインストーム",
     "exportDefaultNoteTitle": "統合",
@@ -2360,7 +2360,7 @@
     "fitToScreen": "中央に戻す",
     "legendWave1": "バリエーション",
     "legendWave2": "類推",
-    "legendWave3": "破壊的変革",
+    "legendWave3": "発想の転換",
     "legendConverted": "変換済み",
     "exampleSeed1": "Dupontにフェーズ3をどう説明するか",
     "exampleSeed2": "管理職向け2時間ワークショップの切り口",
@@ -2733,7 +2733,7 @@
     "saveChanges": "変更を保存",
     "saveWithName": "保存 — {{name}}",
     "test": "テスト",
-    "testFailed": "测试失败",
+    "testFailed": "テストに失敗しました",
     "testHint": "テストするには、APIキーを入力…",
     "updated": "{{name}} 更新済み ✓",
     "verify": "確認",
@@ -2779,7 +2779,7 @@
   },
   "editor": {
     "backlinks": "このノートを引用しているノート",
-    "bold": "大胆な",
+    "bold": "太字",
     "bulletList": "箇条書きリスト",
     "clickToEdit": "クリックして編集",
     "codeBlock": "コードブロック",
@@ -3052,7 +3052,7 @@
       "link-suggestions": "リンクの提案",
       "mind-map": "マインドマップ",
       "next-paths": "次のパス",
-      "open-loops": "ループを開く",
+      "open-loops": "やり残し",
       "pinned": "ピン留めされたノート",
       "reminders": "リマインダー",
       "resume": "ここから再開",
@@ -3345,7 +3345,7 @@
     "filterDone": "完了",
     "filterEmpty": "空です",
     "filterEquals": "等しい",
-    "filterTodo": "待办",
+    "filterTodo": "未実施",
     "filterValue": "値を絞り込み…",
     "helpBanner": {
       "dismiss": "了解",
@@ -3380,15 +3380,16 @@
       "checkbox": "はい/いいえ",
       "date": "日付",
       "multiselect": "複数選択",
-      "number": "番号",
+      "number": "数値",
       "select": "単一選択",
-      "text": "テキスト"
+      "text": "テキスト",
+      "relation": "リンクしたノート"
     },
     "relationEmpty": "ノートをリンク…",
     "relationNoResults": "ノートが見つかりませんでした",
     "relationSearch": "ノートを検索…",
     "selectOptions": "オプション（1行に1つ）",
-    "selectOptionsPlaceholder": "未実施\\\n進行中\\\n完了",
+    "selectOptionsPlaceholder": "未実施\n進行中\n完了",
     "semanticResonances": "つながるノート",
     "tagApplied": "ブリッジ",
     "viewGallery": "ギャラリー",
@@ -3419,7 +3420,7 @@
         },
         "status": {
           "name": "ステータス",
-          "options": "未実施\\\n進行中\\\n完了"
+          "options": "未実施\n進行中\n完了"
         }
       },
       "fieldsHint": "フィールド = 共有列（ステータス、日付…）。必要に応じて各メモごとに記入。",
@@ -4519,5 +4520,23 @@
     "findSearch": "Ctrl + K（Mac では ⌘ K）を押して、ノートに含まれる言葉をいくつか入力します。",
     "findMeaning": "AI をオンにすると、言葉が違っていても、意味からノートを探せます。",
     "findTrash": "削除したノートは 30 日間「{trash}」に残ります。"
+  },
+  "help": {
+    "guide": "Memento ガイド",
+    "openApp": "Memento を開く",
+    "title": "Memento の使い方",
+    "intro": "すべての機能を、テーマごとに 1 ページずつ、スクリーンショット付きで説明します。初めての方は「{chapter}」からお読みください。",
+    "englishScreenshots": "スクリーンショットの Memento は英語で表示されています。",
+    "needsAi": "AI が必要",
+    "allChapters": "すべての章",
+    "onThisPage": "このページの内容",
+    "enlarge": "拡大：{alt}",
+    "groups": {
+      "start": "使い始める",
+      "notes": "ノート",
+      "think": "考えを深める",
+      "exchange": "外部とのやり取り",
+      "setup": "セットアップ"
+    }
   }
 }

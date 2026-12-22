@@ -493,8 +493,18 @@ async function loadNotebooks(preferredId) {
   }
 }
 
+/** Typed address: trims it and adds a missing scheme (http for a local server). */
+function normalizeBaseUrl(value) {
+  const v = (value || '').trim().replace(/\/+$/, '')
+  if (!v) return DEFAULT_BASE
+  if (/^https?:\/\//i.test(v)) return v
+  const local =
+    /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)|^[^/:]+\.local\b/i.test(v)
+  return `${local ? 'http' : 'https'}://${v}`
+}
+
 async function applyInstance() {
-  const url = (els.baseUrl?.value || DEFAULT_BASE).replace(/\/$/, '')
+  const url = normalizeBaseUrl(els.baseUrl?.value)
   if (els.baseUrl) els.baseUrl.value = url
   await chrome.storage.sync.set({ [STORAGE_KEYS.baseUrl]: url })
   setSettingsStatus(t('connecting'), false)
@@ -502,6 +512,7 @@ async function applyInstance() {
   if (connected) {
     setSettingsStatus(t('connectedToUrl', url), false)
   }
+  if (state === 'idle') render()
 }
 
 function updateConnBadge() {
@@ -583,6 +594,11 @@ function bindIdleHandlers() {
     chrome.tabs.create({ url: apiBase() })
   })
 
+  document.getElementById('openSettingsInlineBtn')?.addEventListener('click', () => {
+    els.settingsPanel.hidden = false
+    els.baseUrl?.focus()
+  })
+
   document.getElementById('grantAccessBtn')?.addEventListener('click', async () => {
     const granted = await requestAllSitesAccess()
     if (!granted) return
@@ -627,7 +643,8 @@ function renderIdle() {
   const authHint =
     !connected && errorMessage
       ? `<div class="auth-hint">${escapeHtml(errorMessage)}
-          <div style="margin-top:8px"><button type="button" class="btn btn-secondary btn-sm" id="openLoginInlineBtn">${escapeHtml(t('openMemento'))} ↗</button></div>
+          <div style="margin-top:8px"><button type="button" class="btn btn-secondary btn-sm" id="openLoginInlineBtn">${escapeHtml(t('openMemento'))} ↗</button>
+            ${ALLOW_INSTANCE_CONFIG ? `<button type="button" class="btn-link" id="openSettingsInlineBtn">${escapeHtml(t('instanceSettings'))}</button>` : ''}</div>
         </div>`
       : ''
 
@@ -903,10 +920,19 @@ async function runSave() {
   }
 }
 
+async function rereadTab() {
+  if (state !== 'idle') return
+  await refreshPageContext()
+  await syncPickMode()
+  render()
+}
+
 chrome.runtime.onMessage.addListener((msg) => {
   if (msg?.type === 'SELECTION_CHANGED') {
     logDiag('SELECTION_CHANGED received', `len=${msg.text?.length || 0}`)
     applySelectionFromMessage(msg)
+  } else if (msg?.type === 'TAB_GRANTED') {
+    void rereadTab()
   }
 })
 

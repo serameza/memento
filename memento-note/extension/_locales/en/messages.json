@@ -3,10 +3,10 @@
     "message": "Memento Web Clipper"
   },
   "extDescription": {
-    "message": "Capture web pages and highlighted text into your Memento notebooks — connects to your own Memento server."
+    "message": "Save web pages, highlighted text and links to your Memento notebooks."
   },
   "extActionTitle": {
-    "message": "Clip to Memento"
+    "message": "Save to Memento"
   },
   "webClipper": {
     "message": "Web Clipper"
@@ -18,10 +18,10 @@
     "message": "Not connected"
   },
   "instanceSettings": {
-    "message": "Memento URL"
+    "message": "Memento address"
   },
   "instanceUrlLabel": {
-    "message": "Your Memento instance URL"
+    "message": "Address of your Memento"
   },
   "applyReconnect": {
     "message": "Apply and reconnect"
@@ -30,13 +30,13 @@
     "message": "Open Memento"
   },
   "settingsHint": {
-    "message": "Paste the HTTPS (or LAN) URL of your Memento server. Cookies in this browser handle sign-in."
+    "message": "Enter the address you use to open Memento, then sign in to it in this browser."
   },
   "footerVersion": {
     "message": "Memento Web Clipper 0.5.0"
   },
   "errPermissionDenied": {
-    "message": "Memento can't access this tab. Check keyboard/site extension permissions — or open the Side Panel."
+    "message": "Memento needs access to this address to save your pages. Try again and accept."
   },
   "notebookUnnamed": {
     "message": "Untitled notebook"
@@ -45,10 +45,10 @@
     "message": "No notebooks yet"
   },
   "readingTimeOne": {
-    "message": "~1 minute read"
+    "message": "About 1 min read"
   },
   "readingTimeOther": {
-    "message": "Approx. $COUNT$ min read",
+    "message": "About $COUNT$ min read",
     "placeholders": {
       "COUNT": {
         "content": "$1",
@@ -60,10 +60,10 @@
     "message": "Selection detected"
   },
   "ignore": {
-    "message": "ignore"
+    "message": "Ignore"
   },
   "selectionHint": {
-    "message": "Tip: highlight text on the page to clip a precise selection as a note."
+    "message": "Tip: highlight text on the page to save only that passage."
   },
   "clipSelection": {
     "message": "Clip selection"
@@ -75,13 +75,13 @@
     "message": "Save link only"
   },
   "pageNotAccessible": {
-    "message": "Can't clip here — this page blocks extension access."
+    "message": "This page can't be saved: the browser blocks extensions here."
   },
   "errLoginRequired": {
     "message": "Please sign in to Memento in this browser first."
   },
   "errLoadNotebooks": {
-    "message": "Could not load notebooks. Try reconnecting."
+    "message": "Your notebooks could not be loaded. Check the address, then try again."
   },
   "notebooksLoaded": {
     "message": "Notebooks loaded"
@@ -99,7 +99,7 @@
     }
   },
   "restrictedPage": {
-    "message": "Restricted page — clip via the Memento toolbar or Side Panel."
+    "message": "This is a page of the browser itself. Open a website to save it."
   },
   "destinationNotebook": {
     "message": "Destination notebook"
@@ -123,16 +123,16 @@
     "message": "Back"
   },
   "analyzingSource": {
-    "message": "Analyzing source"
+    "message": "Reading the page"
   },
   "statusAnalyzing": {
-    "message": "Analyzing…"
+    "message": "Reading…"
   },
   "statusSaving": {
     "message": "Saving…"
   },
   "processingDetail": {
-    "message": "Generating tags, a semantic summary, and embeddings."
+    "message": "Memento is preparing the title and the summary."
   },
   "noteSaved": {
     "message": "Note saved"
@@ -150,31 +150,31 @@
     "message": "View in Memento"
   },
   "clipAnother": {
-    "message": "Clip another page"
+    "message": "Save another page"
   },
   "failure": {
-    "message": "Could not complete"
+    "message": "It didn't work"
   },
   "genericError": {
-    "message": "Something went wrong reaching your Memento instance."
+    "message": "Your Memento did not respond."
   },
   "retry": {
-    "message": "Retry"
+    "message": "Try again"
   },
   "errNoSelection": {
-    "message": "Select text first, or clip the full page."
+    "message": "Select some text first, or save the whole page."
   },
   "errAnalyzeFailed": {
-    "message": "Could not analyze this page."
+    "message": "This page could not be read."
   },
   "errSaveFailed": {
-    "message": "Could not save your note."
+    "message": "Your note could not be saved."
   },
   "errNetwork": {
-    "message": "Network issue — check your connection and Memento URL."
+    "message": "Network problem: check your connection and the address of your Memento."
   },
   "bannerPickText": {
-    "message": "Highlight text on the page, or clip the whole page."
+    "message": "Highlight text on the page, or save the whole page from the panel."
   },
   "errLoginHintUrl": {
     "message": "Connected to: $URL$",
@@ -189,5 +189,23 @@
   },
   "summaryLabel": {
     "message": "Summary"
+  },
+  "contentScriptMissing": {
+    "message": "Memento can't read this page yet. Reload it, then try again."
+  },
+  "tabAccessNeeded": {
+    "message": "Memento can't read this tab yet. Click the Memento icon while on this page, or allow access to all sites (optional)."
+  },
+  "allowAllSites": {
+    "message": "Allow on all sites"
+  },
+  "allowAllSitesHint": {
+    "message": "Optional. Nothing is sent to Memento until you click a save button. You can take this permission back in your browser's extension settings."
+  },
+  "diagnosticsTitle": {
+    "message": "Diagnostics"
+  },
+  "copyDiagnostics": {
+    "message": "Copy"
   }
 }

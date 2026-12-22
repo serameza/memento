@@ -23,6 +23,8 @@ Open **Agents** in the sidebar and click **Install** on a template.
   <img src="../../public/help/briefing.webp" width="720" alt="A note written by the Morning briefing agent" title="A morning briefing, in the Journal notebook.">
 </p>
 
+When you write often about a subject, Memento may also suggest an agent for it: a button then appears at the top of the page.
+
 ## Create your own
 
 Click **New agent**, give it a name and choose a type.
@@ -45,12 +47,14 @@ Then set:
 
 - **Frequency:** manual, hourly, daily, weekly or monthly. Start with manual to try it.
 - **Target notebook:** where the result goes.
+- **Email notification:** also sends you the result by email, when your server can send emails.
+- **Include images:** adds the images of the pages read to the note.
 - **Advanced mode:** your own instructions, and the tools the agent may use.
 
 ## Follow an agent
 
 On its card: a switch to pause it, **Run** to start it now, **History** to see each run. The **Journal** lists the notes agents have written.
 
-An agent never changes an existing note without asking you.
+An agent never changes an existing note without asking you. The suggestions of **Inbox sorting** wait for you in the [inbox](./notebooks.md).
 
 **Help**, at the top of the page, explains every type and every tool.

@@ -14,7 +14,7 @@ Open the note and click the globe icon.
 2. **Lead-in:** one or two sentences under the title. _Needs AI._ **Suggest** writes them for you.
 3. **Cover image:** automatic, none, or an image of the note.
 4. **Address:** the end of the link. You can change it.
-5. **Search engines:** off by default. Only people who have the link can find the page.
+5. **Search engines:** off by default. Only people who have the link can find the page. If you turn it on, you can write the title and the description that search engines show.
 6. Click **Publish**.
 
 <p>
@@ -30,6 +30,8 @@ Readers see the note as it was when you published it. After a change, open the s
 </p>
 
 **Unpublish** takes the page offline. Its address is kept in case you publish it again.
+
+At the bottom of every page, a link lets readers report a problem to the administrator of your server.
 
 ## Write an article
 

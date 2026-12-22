@@ -1,5 +1,7 @@
 # User guide
 
+English · [العربية](./ar/README.md) · [Deutsch](./de/README.md) · [Español](./es/README.md) · [فارسی](./fa/README.md) · [Français](./fr/README.md) · [हिन्दी](./hi/README.md) · [Italiano](./it/README.md) · [日本語](./ja/README.md) · [한국어](./ko/README.md) · [Nederlands](./nl/README.md) · [Polski](./pl/README.md) · [Português](./pt/README.md) · [Русский](./ru/README.md) · [简体中文](./zh/README.md)
+
 How to use Memento, one page per subject, with screenshots. In the app, the same guide is at `/help`.
 
 ## Get started

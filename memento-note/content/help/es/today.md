@@ -1,0 +1,56 @@
+# La página Hoy
+
+Lo importante de hoy y un lugar para anotar una idea.
+
+## Qué muestra
+
+<p>
+  <img src="../../../public/help/today.webp" width="720" alt="La página Hoy">
+</p>
+
+- **Un resumen del día:** el próximo recordatorio, las notas por ordenar, las tarjetas por repasar.
+- **Anota una idea:** el texto va a la bandeja de entrada.
+- **Pregunta a tus notas:** abre el [asistente](./assistant.md).
+- **Por ordenar:** las últimas notas de la bandeja de entrada.
+- **Continuar:** las notas en las que estabas trabajando.
+
+## Elegir tus bloques
+
+Haz clic en **Personalizar** para añadir, quitar o mover los bloques, o para cambiar su tamaño.
+
+<p>
+  <img src="../../../public/help/today-customize.webp" width="720" alt="La página Hoy mientras se personaliza" title="Arrastra un bloque por su asa y luego haz clic en Terminar.">
+</p>
+
+Hay unos veinte, entre ellos:
+
+- **Recordatorios**, **Notas fijadas**, **Diario**, **Actividad de escritura**.
+- **Flashcards**, **Progreso de aprendizaje**, **Revisión diaria**.
+- **Temas pendientes:** las notas que empezaste y que no has tocado desde hace tres días.
+- **Notas relacionadas**, **Mapa mental**, **Investigación sugerida**, **Actividad del agente**, **Sentimiento**. _Requiere IA._
+
+**Restablecer** devuelve la página a su estado original.
+
+## Antes de una reunión
+
+Cuando [Google Calendar](./import-export.md) está conectado, tu próxima reunión aparece en la parte superior de la página, con las notas que la mencionan. **Preparar la reunión** abre la primera de esas notas, o busca en tus notas cuando ninguna la menciona.
+
+## Recordatorios
+
+En una lista, abre el menú **…** de una nota y elige **Configurar recordatorio**.
+
+<p>
+  <img src="../../../public/help/reminder.webp" width="520" alt="La ventana para configurar un recordatorio">
+</p>
+
+**Recordatorios**, en la barra lateral, muestra las notas que tienen uno.
+
+<p>
+  <img src="../../../public/help/nav-reminders.webp" width="720" alt="La página Recordatorios">
+</p>
+
+La campana de la parte superior de la barra lateral muestra los próximos y los vencidos. Haz clic en el círculo que hay delante de un recordatorio vencido para marcarlo como completado. Memento no envía recordatorios fuera de la aplicación.
+
+<p>
+  <img src="../../../public/help/notifications.webp" width="720" alt="El panel de notificaciones">
+</p>

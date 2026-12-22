@@ -33,10 +33,10 @@ The slides open in the Workshop.
 </p>
 
 - **Present:** full screen. The arrow keys change slide and <kbd>N</kbd> shows the speaker notes.
-- **Export:** a PowerPoint file or a web page.
+- **Export:** a PowerPoint file, a web page or a PDF.
 - The first button changes the theme.
 
-Figures and quotes that are not in your note are removed, and Memento tells you so.
+Figures that are not in your note are removed, and a quote that is not in it is shown without an author. Memento tells you so.
 
 ## Brainstorm
 
@@ -49,8 +49,10 @@ _Needs AI._ Open **Brainstorm** and ask a question. Memento answers with three f
 - **Keep** or **Discard** sorts the ideas. Click one to read it in full.
 - **Develop** asks for more ideas from the one you selected.
 - **Add idea** adds your own. A double-click on the canvas does the same.
-- **Invite** shares the session with other people.
+- **Invite** shares the session with a person who has an account, or with a **Public link**. **Allow guests to edit** lets the people who have the link add ideas. You see each other's changes live.
+- **Session replay** shows how the ideas came, step by step.
 - **Convert to notes** turns the ideas you kept into notes.
 - **Summarize the session** writes a summary you can keep as a note.
+- The menu **…** renames the session, exports it to PowerPoint or deletes it.
 
 You can also start from a note: menu **…**, then **Brainstorm this idea**.

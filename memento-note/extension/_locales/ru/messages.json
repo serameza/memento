@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "Memento · Web Clipper"
+    "message": "Memento Web Clipper"
   },
   "extDescription": {
-    "message": "Сохраняйте веб-страницы и выделенный текст в свои блокноты Memento — подключайтесь к вашему собственному серверу Memento."
+    "message": "Сохраняйте веб-страницы, выделенный текст и ссылки в свои блокноты Memento."
   },
   "extActionTitle": {
     "message": "Сохранить в Memento"
@@ -18,25 +18,25 @@
     "message": "Не подключено"
   },
   "instanceSettings": {
-    "message": "URL-адрес момента"
+    "message": "Адрес Memento"
   },
   "instanceUrlLabel": {
-    "message": "URL-адрес вашего экземпляра Memento"
+    "message": "Адрес вашего Memento"
   },
   "applyReconnect": {
-    "message": "Подать заявку и повторно подключиться"
+    "message": "Применить и подключиться снова"
   },
   "openMemento": {
-    "message": "Открыть Моменто"
+    "message": "Открыть Memento"
   },
   "settingsHint": {
-    "message": "Вставьте URL-адрес HTTPS (или LAN) вашего сервера Memento. Файлы cookie в этом браузере обрабатывают вход в систему."
+    "message": "Введите адрес, по которому вы открываете Memento, затем войдите в него в этом браузере."
   },
   "footerVersion": {
-    "message": "Memento Web Clipper <<<ВЕРСИЯ>>>"
+    "message": "Memento Web Clipper 0.5.0"
   },
   "errPermissionDenied": {
-    "message": "Memento не имеет доступа к этой вкладке. Проверьте разрешения для расширения клавиатуры/сайта или откройте боковую панель."
+    "message": "Чтобы сохранять страницы, Memento нужен доступ к этому адресу. Попробуйте ещё раз и согласитесь."
   },
   "notebookUnnamed": {
     "message": "Блокнот без названия"
@@ -45,10 +45,10 @@
     "message": "Блокнотов пока нет"
   },
   "readingTimeOne": {
-    "message": "~1 минута чтения"
+    "message": "Около 1 мин чтения"
   },
   "readingTimeOther": {
-    "message": "Прибл. $COUNT$ мин чтения",
+    "message": "Около $COUNT$ мин чтения",
     "placeholders": {
       "COUNT": {
         "content": "$1",
@@ -57,13 +57,13 @@
     }
   },
   "selectionDetected": {
-    "message": "Выбор обнаружен"
+    "message": "Выделение найдено"
   },
   "ignore": {
-    "message": "игнорировать"
+    "message": "Игнорировать"
   },
   "selectionHint": {
-    "message": "Совет: выделите текст на странице, чтобы выделить его в виде заметки."
+    "message": "Совет: выделите текст на странице, чтобы сохранить только этот фрагмент."
   },
   "clipSelection": {
     "message": "Сохранить выделение"
@@ -75,16 +75,16 @@
     "message": "Сохранить только ссылку"
   },
   "pageNotAccessible": {
-    "message": "Невозможно обрезать здесь — эта страница блокирует доступ к расширению."
+    "message": "Эту страницу нельзя сохранить: здесь браузер блокирует расширения."
   },
   "errLoginRequired": {
     "message": "Сначала войдите в Memento в этом браузере."
   },
   "errLoadNotebooks": {
-    "message": "Не удалось загрузить блокноты. Попробуйте переподключиться."
+    "message": "Не удалось загрузить блокноты. Проверьте адрес и попробуйте ещё раз."
   },
   "notebooksLoaded": {
-    "message": "Ноутбуки загружены"
+    "message": "Блокноты загружены"
   },
   "connecting": {
     "message": "Подключение…"
@@ -99,10 +99,10 @@
     }
   },
   "restrictedPage": {
-    "message": "Страница с ограниченным доступом — вырезайте с помощью панели инструментов Memento или боковой панели."
+    "message": "Это страница самого браузера. Откройте сайт, чтобы сохранить его."
   },
   "destinationNotebook": {
-    "message": "Блокнот назначения"
+    "message": "Блокнот для сохранения"
   },
   "activePage": {
     "message": "Активная страница"
@@ -117,25 +117,25 @@
     "message": "Отрывок"
   },
   "saveToMemento": {
-    "message": "Сохранить в Моменто"
+    "message": "Сохранить в Memento"
   },
   "back": {
     "message": "Назад"
   },
   "analyzingSource": {
-    "message": "Анализ источника"
+    "message": "Чтение страницы"
   },
   "statusAnalyzing": {
-    "message": "Анализ…"
+    "message": "Чтение…"
   },
   "statusSaving": {
     "message": "Сохранение…"
   },
   "processingDetail": {
-    "message": "Генерация тегов, семантического резюме и вложений."
+    "message": "Memento готовит заголовок и краткое содержание."
   },
   "noteSaved": {
-    "message": "Заметка сохранена."
+    "message": "Заметка сохранена"
   },
   "sentToNotebook": {
     "message": "Сохранено в $NOTEBOOK$",
@@ -147,34 +147,34 @@
     }
   },
   "viewInMemento": {
-    "message": "Посмотреть в Моменто"
+    "message": "Посмотреть в Memento"
   },
   "clipAnother": {
     "message": "Сохранить ещё одну страницу"
   },
   "failure": {
-    "message": "Не удалось завершить"
+    "message": "Не получилось"
   },
   "genericError": {
-    "message": "Что-то пошло не так при получении вашего экземпляра Memento."
+    "message": "Ваш Memento не ответил."
   },
   "retry": {
-    "message": "Повторить попытку"
+    "message": "Попробовать ещё раз"
   },
   "errNoSelection": {
-    "message": "Сначала выделите текст или вырежьте всю страницу."
+    "message": "Сначала выделите текст или сохраните всю страницу."
   },
   "errAnalyzeFailed": {
-    "message": "Не удалось проанализировать эту страницу."
+    "message": "Не удалось прочитать эту страницу."
   },
   "errSaveFailed": {
     "message": "Не удалось сохранить заметку."
   },
   "errNetwork": {
-    "message": "Проблема с сетью. Проверьте подключение и URL-адрес Memento."
+    "message": "Проблема с сетью: проверьте подключение и адрес вашего Memento."
   },
   "bannerPickText": {
-    "message": "Выделите текст на странице или вырежьте всю страницу."
+    "message": "Выделите текст на странице или сохраните всю страницу из панели."
   },
   "errLoginHintUrl": {
     "message": "Подключено к: $URL$",
@@ -189,5 +189,23 @@
   },
   "summaryLabel": {
     "message": "Сводка"
+  },
+  "contentScriptMissing": {
+    "message": "Memento пока не может прочитать эту страницу. Обновите её и попробуйте ещё раз."
+  },
+  "tabAccessNeeded": {
+    "message": "Memento пока не может прочитать эту вкладку. Нажмите значок Memento на этой странице или разрешите доступ ко всем сайтам (необязательно)."
+  },
+  "allowAllSites": {
+    "message": "Разрешить на всех сайтах"
+  },
+  "allowAllSitesHint": {
+    "message": "Необязательно. Ничего не отправляется в Memento, пока вы не нажмёте кнопку сохранения. Это разрешение можно отозвать в настройках расширений браузера."
+  },
+  "diagnosticsTitle": {
+    "message": "Диагностика"
+  },
+  "copyDiagnostics": {
+    "message": "Копировать"
   }
 }

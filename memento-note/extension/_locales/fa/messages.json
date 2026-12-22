@@ -1,54 +1,54 @@
 {
   "extName": {
-    "message": "Memento · Web Clipper"
+    "message": "Memento Web Clipper"
   },
   "extDescription": {
-    "message": "صفحات وب و متن هایلایت شده را در نوت بوک های Memento خود ضبط کنید — به سرور Memento خودتان متصل می شود."
+    "message": "صفحه‌های وب، متن انتخاب‌شده و پیوندها را در دفترچه‌های Memento خود ذخیره کنید."
   },
   "extActionTitle": {
-    "message": "کلیپ در Memento"
+    "message": "ذخیره در Memento"
   },
   "webClipper": {
     "message": "Web Clipper"
   },
   "connected": {
-    "message": "متصل شد"
+    "message": "متصل"
   },
   "disconnected": {
     "message": "متصل نیست"
   },
   "instanceSettings": {
-    "message": "آدرس لحظه ای"
+    "message": "نشانی Memento"
   },
   "instanceUrlLabel": {
-    "message": "URL نمونه Memento شما"
+    "message": "نشانی Memento شما"
   },
   "applyReconnect": {
-    "message": "درخواست کنید و دوباره وصل شوید"
+    "message": "اعمال و اتصال دوباره"
   },
   "openMemento": {
     "message": "Memento را باز کنید"
   },
   "settingsHint": {
-    "message": "URL HTTPS (یا LAN) سرور Memento خود را جایگذاری کنید. کوکی‌های این مرورگر ورود به سیستم را کنترل می‌کنند."
+    "message": "نشانی‌ای را که با آن Memento را باز می‌کنید بنویسید، سپس در همین مرورگر وارد آن شوید."
   },
   "footerVersion": {
     "message": "Memento Web Clipper 0.5.0"
   },
   "errPermissionDenied": {
-    "message": "Memento نمی تواند به این برگه دسترسی پیدا کند. مجوزهای افزونه صفحه کلید/سایت را بررسی کنید - یا پانل جانبی را باز کنید."
+    "message": "برای ذخیرهٔ صفحه‌ها، Memento باید به این نشانی دسترسی داشته باشد. دوباره امتحان کنید و بپذیرید."
   },
   "notebookUnnamed": {
-    "message": "دفترچه بدون عنوان"
+    "message": "دفترچهٔ بدون عنوان"
   },
   "noNotebooks": {
-    "message": "هنوز نوت بوک نیست"
+    "message": "هنوز دفترچه‌ای نیست"
   },
   "readingTimeOne": {
-    "message": "~ 1 دقیقه مطالعه کنید"
+    "message": "حدود ۱ دقیقه مطالعه"
   },
   "readingTimeOther": {
-    "message": "تقریبا $COUNT$ دقیقه خواندن",
+    "message": "حدود $COUNT$ دقیقه مطالعه",
     "placeholders": {
       "COUNT": {
         "content": "$1",
@@ -57,13 +57,13 @@
     }
   },
   "selectionDetected": {
-    "message": "انتخاب شناسایی شد"
+    "message": "متن انتخاب‌شده پیدا شد"
   },
   "ignore": {
     "message": "نادیده گرفتن"
   },
   "selectionHint": {
-    "message": "نکته: متن را در صفحه برجسته کنید تا یک انتخاب دقیق به عنوان یادداشت بریده شود."
+    "message": "نکته: متنی را در صفحه انتخاب کنید تا فقط همان بخش ذخیره شود."
   },
   "clipSelection": {
     "message": "کلیپ انتخاب"
@@ -75,22 +75,22 @@
     "message": "فقط لینک را ذخیره کنید"
   },
   "pageNotAccessible": {
-    "message": "در اینجا نمی توان کلیپ کرد - این صفحه دسترسی برنامه های افزودنی را مسدود می کند."
+    "message": "این صفحه را نمی‌توان ذخیره کرد: مرورگر در اینجا جلوی افزونه‌ها را می‌گیرد."
   },
   "errLoginRequired": {
-    "message": "لطفاً ابتدا با این مرورگر وارد Memento شوید."
+    "message": "نخست در همین مرورگر وارد Memento شوید."
   },
   "errLoadNotebooks": {
-    "message": "نوت‌بوک‌ها بارگیری نشد. سعی کنید دوباره وصل شوید."
+    "message": "دفترچه‌های شما بارگذاری نشد. نشانی را بررسی و دوباره امتحان کنید."
   },
   "notebooksLoaded": {
-    "message": "نوت بوک ها بارگیری شدند"
+    "message": "دفترچه‌ها بارگذاری شد"
   },
   "connecting": {
     "message": "در حال اتصال…"
   },
   "connectedToUrl": {
-    "message": "به $URL$ متصل شد",
+    "message": "متصل به $URL$",
     "placeholders": {
       "URL": {
         "content": "$1",
@@ -99,16 +99,16 @@
     }
   },
   "restrictedPage": {
-    "message": "صفحه محدود - از طریق نوار ابزار Memento یا پانل جانبی کلیپ کنید."
+    "message": "این صفحهٔ خود مرورگر است. برای ذخیره، یک وب‌سایت باز کنید."
   },
   "destinationNotebook": {
-    "message": "دفترچه یادداشت مقصد"
+    "message": "دفترچهٔ مقصد"
   },
   "activePage": {
-    "message": "صفحه فعال"
+    "message": "صفحهٔ کنونی"
   },
   "previewBeforeSave": {
-    "message": "قبل از ذخیره بررسی کنید"
+    "message": "بررسی پیش از ذخیره"
   },
   "noteTitleLabel": {
     "message": "عنوان"
@@ -120,19 +120,19 @@
     "message": "ذخیره در Memento"
   },
   "back": {
-    "message": "برگشت"
+    "message": "بازگشت"
   },
   "analyzingSource": {
-    "message": "تجزیه و تحلیل منبع"
+    "message": "خواندن صفحه"
   },
   "statusAnalyzing": {
-    "message": "در حال تجزیه و تحلیل…"
+    "message": "در حال خواندن…"
   },
   "statusSaving": {
     "message": "در حال ذخیره…"
   },
   "processingDetail": {
-    "message": "تولید برچسب ها، خلاصه معنایی، و جاسازی ها."
+    "message": "Memento عنوان و خلاصه را آماده می‌کند."
   },
   "noteSaved": {
     "message": "یادداشت ذخیره شد"
@@ -150,31 +150,31 @@
     "message": "مشاهده در Memento"
   },
   "clipAnother": {
-    "message": "کلیپ صفحه‌ای دیگر"
+    "message": "ذخیرهٔ صفحه‌ای دیگر"
   },
   "failure": {
-    "message": "تکمیل نشد"
+    "message": "انجام نشد"
   },
   "genericError": {
-    "message": "هنگام رسیدن به نمونه Memento شما مشکلی پیش آمد."
+    "message": "Memento شما پاسخ نداد."
   },
   "retry": {
-    "message": "دوباره امتحان کنید"
+    "message": "تلاش دوباره"
   },
   "errNoSelection": {
-    "message": "ابتدا متن را انتخاب کنید، یا صفحه کامل را کلیپ کنید."
+    "message": "نخست متنی را انتخاب کنید، یا کل صفحه را ذخیره کنید."
   },
   "errAnalyzeFailed": {
-    "message": "نمی توان این صفحه را تجزیه و تحلیل کرد."
+    "message": "این صفحه خوانده نشد."
   },
   "errSaveFailed": {
     "message": "یادداشت شما ذخیره نشد."
   },
   "errNetwork": {
-    "message": "مشکل شبکه - اتصال و URL Memento خود را بررسی کنید."
+    "message": "مشکل شبکه: اتصال خود و نشانی Memento را بررسی کنید."
   },
   "bannerPickText": {
-    "message": "متن را در صفحه برجسته کنید یا کل صفحه را برش دهید."
+    "message": "متنی را در صفحه انتخاب کنید، یا کل صفحه را از پنل ذخیره کنید."
   },
   "errLoginHintUrl": {
     "message": "متصل به: $URL$",
@@ -189,5 +189,23 @@
   },
   "summaryLabel": {
     "message": "خلاصه"
+  },
+  "contentScriptMissing": {
+    "message": "Memento هنوز نمی‌تواند این صفحه را بخواند. صفحه را دوباره بارگذاری و سپس امتحان کنید."
+  },
+  "tabAccessNeeded": {
+    "message": "Memento هنوز نمی‌تواند این زبانه را بخواند. در همین صفحه روی نماد Memento کلیک کنید، یا دسترسی به همهٔ سایت‌ها را مجاز کنید (اختیاری)."
+  },
+  "allowAllSites": {
+    "message": "اجازه در همهٔ سایت‌ها"
+  },
+  "allowAllSitesHint": {
+    "message": "اختیاری. تا وقتی روی دکمهٔ ذخیره کلیک نکنید، چیزی به Memento فرستاده نمی‌شود. این اجازه را هر زمان می‌توانید در تنظیمات افزونه‌های مرورگر پس بگیرید."
+  },
+  "diagnosticsTitle": {
+    "message": "عیب‌یابی"
+  },
+  "copyDiagnostics": {
+    "message": "رونوشت"
   }
 }

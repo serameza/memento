@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Memento · Web Clipper"
+    "message": "Memento Web Clipper"
   },
   "extDescription": {
-    "message": "Capture páginas da web e texto destacado em seus blocos de anotações Memento – conecte-se ao seu próprio servidor Memento."
+    "message": "Salve páginas da web, texto destacado e links nos seus cadernos do Memento."
   },
   "extActionTitle": {
-    "message": "Clipar para o Memento"
+    "message": "Salvar no Memento"
   },
   "webClipper": {
     "message": "Web Clipper"
@@ -18,25 +18,25 @@
     "message": "Não conectado"
   },
   "instanceSettings": {
-    "message": "URL do memento"
+    "message": "Endereço do Memento"
   },
   "instanceUrlLabel": {
-    "message": "URL da sua instância do Memento"
+    "message": "Endereço do seu Memento"
   },
   "applyReconnect": {
     "message": "Aplicar e reconectar"
   },
   "openMemento": {
-    "message": "Memento aberto"
+    "message": "Abrir Memento"
   },
   "settingsHint": {
-    "message": "Cole o URL HTTPS (ou LAN) do seu servidor Memento. Os cookies neste navegador controlam o login."
+    "message": "Digite o endereço que você usa para abrir o Memento e entre na sua conta neste navegador."
   },
   "footerVersion": {
-    "message": "Memento Web Clipper <<<VERSÃO>>>"
+    "message": "Memento Web Clipper 0.5.0"
   },
   "errPermissionDenied": {
-    "message": "Memento não pode acessar esta guia. Verifique as permissões de extensão de teclado/site – ou abra o painel lateral."
+    "message": "O Memento precisa de acesso a este endereço para salvar suas páginas. Tente de novo e aceite."
   },
   "notebookUnnamed": {
     "message": "Caderno sem título"
@@ -45,10 +45,10 @@
     "message": "Ainda não há cadernos"
   },
   "readingTimeOne": {
-    "message": "~1 minuto de leitura"
+    "message": "Cerca de 1 min de leitura"
   },
   "readingTimeOther": {
-    "message": "Aprox. $COUNT$ minutos de leitura",
+    "message": "Cerca de $COUNT$ min de leitura",
     "placeholders": {
       "COUNT": {
         "content": "$1",
@@ -60,10 +60,10 @@
     "message": "Seleção detectada"
   },
   "ignore": {
-    "message": "ignorar"
+    "message": "Ignorar"
   },
   "selectionHint": {
-    "message": "Dica: destaque o texto na página para recortar uma seleção precisa como uma nota."
+    "message": "Dica: destaque um texto na página para salvar só esse trecho."
   },
   "clipSelection": {
     "message": "Clipar seleção"
@@ -75,13 +75,13 @@
     "message": "Salvar apenas link"
   },
   "pageNotAccessible": {
-    "message": "Não é possível recortar aqui – esta página bloqueia o acesso à extensão."
+    "message": "Esta página não pode ser salva: aqui o navegador bloqueia as extensões."
   },
   "errLoginRequired": {
-    "message": "Faça login no Memento neste navegador primeiro."
+    "message": "Primeiro entre no Memento neste navegador."
   },
   "errLoadNotebooks": {
-    "message": "Não foi possível carregar os notebooks. Tente reconectar."
+    "message": "Não foi possível carregar seus cadernos. Confira o endereço e tente de novo."
   },
   "notebooksLoaded": {
     "message": "Cadernos carregados"
@@ -99,7 +99,7 @@
     }
   },
   "restrictedPage": {
-    "message": "Página restrita – recorte por meio da barra de ferramentas do Memento ou do painel lateral."
+    "message": "Esta é uma página do próprio navegador. Abra um site para salvá-lo."
   },
   "destinationNotebook": {
     "message": "Caderno de destino"
@@ -123,16 +123,16 @@
     "message": "Voltar"
   },
   "analyzingSource": {
-    "message": "Analisando fonte"
+    "message": "Lendo a página"
   },
   "statusAnalyzing": {
-    "message": "Analisando…"
+    "message": "Lendo…"
   },
   "statusSaving": {
     "message": "Salvando…"
   },
   "processingDetail": {
-    "message": "Geração de tags, resumo semântico e incorporações."
+    "message": "O Memento está preparando o título e o resumo."
   },
   "noteSaved": {
     "message": "Nota salva"
@@ -147,34 +147,34 @@
     }
   },
   "viewInMemento": {
-    "message": "Ver em Memento"
+    "message": "Ver no Memento"
   },
   "clipAnother": {
-    "message": "Clipar outra página"
+    "message": "Salvar outra página"
   },
   "failure": {
-    "message": "Não foi possível concluir"
+    "message": "Não deu certo"
   },
   "genericError": {
-    "message": "Algo deu errado ao chegar à sua instância do Memento."
+    "message": "O seu Memento não respondeu."
   },
   "retry": {
-    "message": "Tentar novamente"
+    "message": "Tentar de novo"
   },
   "errNoSelection": {
-    "message": "Selecione o texto primeiro ou recorte a página inteira."
+    "message": "Selecione um texto primeiro ou salve a página inteira."
   },
   "errAnalyzeFailed": {
-    "message": "Não foi possível analisar esta página."
+    "message": "Não foi possível ler esta página."
   },
   "errSaveFailed": {
     "message": "Não foi possível salvar sua nota."
   },
   "errNetwork": {
-    "message": "Problema de rede – verifique sua conexão e URL do Memento."
+    "message": "Problema de rede: confira sua conexão e o endereço do seu Memento."
   },
   "bannerPickText": {
-    "message": "Destaque o texto na página ou recorte a página inteira."
+    "message": "Destaque um texto na página ou salve a página inteira pelo painel."
   },
   "errLoginHintUrl": {
     "message": "Conectado a: $URL$",
@@ -189,5 +189,23 @@
   },
   "summaryLabel": {
     "message": "Resumo"
+  },
+  "contentScriptMissing": {
+    "message": "O Memento ainda não consegue ler esta página. Recarregue-a e tente de novo."
+  },
+  "tabAccessNeeded": {
+    "message": "O Memento ainda não consegue ler esta guia. Clique no ícone do Memento a partir desta página ou permita o acesso a todos os sites (opcional)."
+  },
+  "allowAllSites": {
+    "message": "Permitir em todos os sites"
+  },
+  "allowAllSitesHint": {
+    "message": "Opcional. Nada é enviado ao Memento até você clicar em um botão de salvar. Você pode retirar essa permissão nas configurações de extensões do navegador."
+  },
+  "diagnosticsTitle": {
+    "message": "Diagnóstico"
+  },
+  "copyDiagnostics": {
+    "message": "Copiar"
   }
 }
