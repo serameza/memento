@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 import { auth } from '@/auth'
-import { getServerTranslator } from '@/lib/i18n/server-translator'
+import { boardLanguage, noteRefLine } from '@/lib/brainstorm/board-language'
 
 export async function POST(
   request: NextRequest,
@@ -48,64 +48,62 @@ export async function POST(
       }
     }
 
+    const { code: language, t } = await boardLanguage(brainstormSession.seedIdea)
     const waveLabels: Record<number, string> = {
-      1: '🔄 Variations',
-      2: '🔗 Analogies',
-      3: '💥 Disruptions',
+      1: `🔄 ${t('brainstorm.legendWave1')}`,
+      2: `🔗 ${t('brainstorm.legendWave2')}`,
+      3: `💥 ${t('brainstorm.legendWave3')}`,
     }
 
     const activeIdeas = brainstormSession.ideas.filter((i) => i.status !== 'dismissed')
     const convertedIdeas = brainstormSession.ideas.filter((i) => i.status === 'converted')
     const dismissedCount = brainstormSession.ideas.filter((i) => i.status === 'dismissed').length
 
-    let markdown = `# Brainstorm: ${brainstormSession.seedIdea}\n\n`
-    markdown += `> Generated on ${brainstormSession.createdAt.toLocaleDateString()}\n\n`
+    let markdown = `# ${brainstormSession.seedIdea}\n\n`
+    markdown += `> ${brainstormSession.createdAt.toLocaleDateString(language, { dateStyle: 'long' })}\n\n`
     markdown += `---\n\n`
-    markdown += `**Summary**: ${activeIdeas.length} active ideas, ${convertedIdeas.length} converted to notes, ${dismissedCount} dismissed.\n\n`
+    markdown += `- **${t('brainstorm.pptxGenerated')}** — ${activeIdeas.length}\n`
+    markdown += `- **${t('brainstorm.pptxConvertedNotes')}** — ${convertedIdeas.length}\n`
+    markdown += `- **${t('brainstorm.pptxRejected')}** — ${dismissedCount}\n\n`
 
     for (let wave = 1; wave <= 3; wave++) {
       const waveIdeas = activeIdeas.filter((i) => i.waveNumber === wave)
       if (waveIdeas.length === 0) continue
 
-      markdown += `## ${waveLabels[wave] || `Wave ${wave}`}\n\n`
+      markdown += `## ${waveLabels[wave]}\n\n`
       for (const idea of waveIdeas) {
         const statusIcon =
           idea.status === 'converted' ? '✅' : idea.status === 'dismissed' ? '❌' : '💡'
         markdown += `### ${statusIcon} ${idea.title}\n`
         markdown += `${idea.description}\n\n`
-        markdown += `- **Connection**: ${idea.connectionToSeed || 'N/A'}\n`
-        markdown += `- **Novelty**: ${idea.noveltyScore || 'N/A'}/10\n`
+        if (idea.connectionToSeed) {
+          markdown += `- **${t('brainstorm.originConnection')}** — ${idea.connectionToSeed}\n`
+        }
+        if (idea.noveltyScore) {
+          markdown += `- **${t('brainstorm.novelty')}** — ${idea.noveltyScore}/10\n`
+        }
 
         const validRefs = (idea.noteRefs || []).filter((r) => r.noteId && r.note)
         if (validRefs.length > 0) {
-          markdown += `- **Origin**:\n`
+          markdown += `- **${t('brainstorm.ideaOrigin')}**\n`
           for (const ref of validRefs) {
-            const relLabel =
-              {
-                derived_from: 'Derived from',
-                opposes: 'Opposes',
-                extends: 'Extends',
-                synthesizes: 'Synthesizes',
-                transposes: 'Transposes',
-              }[ref.relation] || 'Related to'
-            markdown += `  - ${relLabel} [${ref.note?.title || 'Untitled'}](note:${ref.noteId}): ${ref.explanation}\n`
+            markdown += `  ${noteRefLine(ref, t)}\n`
           }
         }
 
         if (idea.convertedToNoteId) {
-          markdown += `- **→ Converted to note**: ${idea.convertedToNoteId}\n`
+          markdown += `- **${t('brainstorm.convertedToNoteStatus')}** — [${idea.title}](note:${idea.convertedToNoteId})\n`
         }
         if (idea.parentIdeaId) {
           const parent = brainstormSession.ideas.find((i) => i.id === idea.parentIdeaId)
           if (parent) {
-            markdown += `- **Parent idea**: ${parent.title}\n`
+            markdown += `- **${t('brainstorm.respondsTo')}** — ${parent.title}\n`
           }
         }
         markdown += `\n`
       }
     }
 
-    const t = await getServerTranslator()
     const allReferencedNoteIds = new Set<string>()
     for (const idea of brainstormSession.ideas) {
       for (const ref of idea.noteRefs || []) {
@@ -126,18 +124,14 @@ export async function POST(
         const accepted = refsForNote.filter((r) => r.verdict === 'accepted').length
         const dismissed = refsForNote.filter((r) => r.verdict === 'dismissed').length
         const verdictStr =
-          accepted > 0
-            ? `✅ ${accepted} idea(s) accepted`
-            : dismissed > 0
-              ? `❌ all dismissed`
-              : '⏳ unresolved'
-        markdown += `- [${note.title || 'Untitled'}](note:${note.id}) — ${verdictStr}\n`
+          accepted > 0 ? `✅ ${accepted}` : dismissed > 0 ? `❌ ${dismissed}` : '⏳'
+        markdown += `- [${note.title || t('notes.untitled')}](note:${note.id}) — ${verdictStr}\n`
       }
       markdown += `\n`
     }
 
     if (convertedIdeas.length > 0) {
-      markdown += `## Converted Notes\n\n`
+      markdown += `## ${t('brainstorm.pptxConvertedNotes')}\n\n`
       const convertedNoteIds = convertedIdeas
         .map((i) => i.convertedToNoteId)
         .filter(Boolean) as string[]
@@ -148,7 +142,7 @@ export async function POST(
           select: { id: true, title: true },
         })
         for (const note of notes) {
-          markdown += `- [${note.title || 'Untitled'}](note:${note.id})\n`
+          markdown += `- [${note.title || t('notes.untitled')}](note:${note.id})\n`
         }
       }
     }

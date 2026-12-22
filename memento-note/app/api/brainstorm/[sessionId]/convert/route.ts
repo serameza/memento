@@ -4,6 +4,7 @@ import { auth } from '@/auth'
 import { z } from 'zod'
 import { logActivity, verifyParticipant } from '@/lib/brainstorm-collab'
 import { emitToSession } from '@/lib/socket-emit'
+import { boardLanguage, noteRefLine } from '@/lib/brainstorm/board-language'
 
 const convertSchema = z.object({
   ideaId: z.string().min(1),
@@ -55,7 +56,7 @@ export async function POST(
       return NextResponse.json({ error: 'Already converted' }, { status: 400 })
     }
 
-    let sourceSection = ''
+    let sourceNote: { id: string; title: string | null; notebookId: string | null } | null = null
     let targetNotebookId: string | null = null
 
     if (brainstormSession.exportedNoteId) {
@@ -69,12 +70,11 @@ export async function POST(
     }
 
     if (!targetNotebookId && brainstormSession.sourceNoteId) {
-      const sourceNote = await prisma.note.findFirst({
+      sourceNote = await prisma.note.findFirst({
         where: { id: brainstormSession.sourceNoteId, userId: session.user.id },
         select: { title: true, id: true, notebookId: true },
       })
       if (sourceNote) {
-        sourceSection = `\n\n**Source note**: [${sourceNote.title || 'Untitled'}](note:${sourceNote.id})`
         targetNotebookId = sourceNote.notebookId
       }
     }
@@ -98,24 +98,30 @@ export async function POST(
       targetNotebookId = notebook.id
     }
 
-    let originSection = ''
+    const { t } = await boardLanguage(brainstormSession.seedIdea)
     const validRefs = idea.noteRefs.filter((r) => r.noteId && r.note)
-    if (validRefs.length > 0) {
-      originSection = '\n\n## Origin\n'
-      for (const ref of validRefs) {
-        const relLabel =
-          {
-            derived_from: 'Derived from',
-            opposes: 'In opposition with',
-            extends: 'Extends',
-            synthesizes: 'Synthesizes',
-            transposes: 'Transposes',
-          }[ref.relation] || 'Related to'
-        originSection += `- **${relLabel}** [${ref.note?.title || 'Untitled'}](note:${ref.noteId}): ${ref.explanation}\n`
-      }
-    }
+    const facts = [
+      idea.connectionToSeed && [t('brainstorm.originConnection'), idea.connectionToSeed],
+      idea.noveltyScore && [t('brainstorm.novelty'), `${idea.noveltyScore}/10`],
+      [t('brainstorm.seedLabel'), brainstormSession.seedIdea],
+      sourceNote && [
+        t('brainstorm.linkedNotes'),
+        `[${sourceNote.title || t('notes.untitled')}](note:${sourceNote.id})`,
+      ],
+    ].filter((fact) => !!fact)
 
-    const noteContent = `# ${idea.title}\n\n${idea.description}\n\n---\n\n**Connection to seed**: ${idea.connectionToSeed || 'N/A'}\n**Novelty score**: ${idea.noveltyScore || 'N/A'}/10\n\n**Source brainstorm**: "${brainstormSession.seedIdea}"${sourceSection}${originSection}`
+    const noteContent = [
+      `# ${idea.title}`,
+      idea.description,
+      '---',
+      facts.map(([label, value]) => `- **${label}** — ${value}`).join('\n'),
+      ...(validRefs.length > 0
+        ? [
+            `## ${t('brainstorm.ideaOrigin')}`,
+            validRefs.map((ref) => noteRefLine(ref, t)).join('\n'),
+          ]
+        : []),
+    ].join('\n\n')
 
     const note = await prisma.note.create({
       data: {

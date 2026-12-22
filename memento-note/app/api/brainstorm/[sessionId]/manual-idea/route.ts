@@ -15,6 +15,8 @@ import { runLaneForUser } from '@/lib/ai/provider-for-user'
 import { getSystemConfig } from '@/lib/config'
 import { emitToSession } from '@/lib/socket-emit'
 import { markAiUsage } from '@/lib/ai/usage/context'
+import { boardLanguage, writtenLanguage } from '@/lib/brainstorm/board-language'
+import { LANGUAGE_NAMES } from '@/lib/ai/language-names'
 
 const manualSchema = z.object({
   title: z.string().min(1),
@@ -73,6 +75,8 @@ export async function POST(
     const angle = (existingIdeas % 4) * ((2 * Math.PI) / 4) + Math.random() * 0.5
     const radius = wave * 200 + Math.random() * 50
 
+    const board = await boardLanguage(brainstormSession.seedIdea, locale)
+
     const idea = await prisma.brainstormIdea.create({
       data: {
         sessionId,
@@ -80,8 +84,8 @@ export async function POST(
         title,
         description: description || '',
         connectionToSeed: parentIdea
-          ? `Manual response to "${(parentIdea.title || '').substring(0, 40)}"`
-          : 'Manual idea added by participant',
+          ? `${board.t('brainstorm.respondsTo')} — ${(parentIdea.title || '').substring(0, 40)}`
+          : null,
         noveltyScore: null,
         parentIdeaId: parentIdeaId || null,
         createdBy: session.user.id,
@@ -180,7 +184,7 @@ export async function POST(
       details: { ideaTitle: title, ideaId: idea.id },
     })
 
-    await captureSnapshot(sessionId, `Manual idea: ${title}`).catch(() => {})
+    await captureSnapshot(sessionId, `+ ${title}`).catch(() => {})
 
     // Answer right away; the AI enrichment runs in the background
     // and the client hears about it by socket: idea:ai_processing → idea:ai_completed | idea:ai_failed
@@ -191,6 +195,9 @@ export async function POST(
 
     // Capture values before the async closure (session.user may be undefined later)
     const requestingUserId = session.user!.id
+    // The language the idea was typed in; the board's when a few words do not tell.
+    const typed = writtenLanguage(`${title} ${description ?? ''}`)
+    const lang = typed ? LANGUAGE_NAMES[typed] : board.name
 
     const enrichAsync = async () => {
       if (enrichBlocked) {
@@ -211,27 +218,6 @@ export async function POST(
         })
 
         const config = await getSystemConfig()
-        const lang =
-          locale === 'fr'
-            ? 'French'
-            : locale === 'es'
-              ? 'Spanish'
-              : locale === 'de'
-                ? 'German'
-                : locale === 'it'
-                  ? 'Italian'
-                  : locale === 'pt'
-                    ? 'Portuguese'
-                    : locale === 'ja'
-                      ? 'Japanese'
-                      : locale === 'ko'
-                        ? 'Korean'
-                        : locale === 'zh'
-                          ? 'Chinese'
-                          : locale === 'ar'
-                            ? 'Arabic'
-                            : "the user's language"
-
         const enrichPrompt = `You are an idea enrichment assistant. Given a user's raw brainstorm idea and context, produce a JSON object with:
 - "enrichedTitle": a polished, concise version of the title (max 60 chars)
 - "enrichedDescription": an expanded 2-3 sentence description that develops the idea further
@@ -258,7 +244,7 @@ Respond ONLY with the JSON object, no markdown.`
 
         const enrichedTitle = enriched.enrichedTitle?.substring(0, 60) || title
         const enrichedDescription = enriched.enrichedDescription || description || ''
-        const connectionToSeed = enriched.connectionToSeed || 'Manual idea added by participant'
+        const connectionToSeed = enriched.connectionToSeed || null
         const noveltyScore = enriched.noveltyScore || null
 
         await prisma.brainstormIdea.update({

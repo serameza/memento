@@ -9,12 +9,14 @@ import type { ReactNode } from 'react'
 interface AdminProvidersWrapperProps {
   children: ReactNode
   initialLanguage?: string
+  languageFromAccount?: boolean
   initialTranslations?: Translations
 }
 
 export function AdminProvidersWrapper({
   children,
   initialLanguage = 'en',
+  languageFromAccount = false,
   initialTranslations,
 }: AdminProvidersWrapperProps) {
   return (
@@ -22,6 +24,7 @@ export function AdminProvidersWrapper({
       <NoteRefreshProvider>
         <LanguageProvider
           initialLanguage={initialLanguage as any}
+          languageFromAccount={languageFromAccount}
           initialTranslations={initialTranslations}
         >
           {children}

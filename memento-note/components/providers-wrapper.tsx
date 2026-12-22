@@ -28,6 +28,7 @@ function DirWrapper({ children }: { children: ReactNode }) {
 interface ProvidersWrapperProps {
   children: ReactNode
   initialLanguage?: string
+  languageFromAccount?: boolean
   initialTranslations?: Translations
   initialAiProcessingConsent?: boolean
   showLabs?: boolean
@@ -36,6 +37,7 @@ interface ProvidersWrapperProps {
 export function ProvidersWrapper({
   children,
   initialLanguage = 'en',
+  languageFromAccount = false,
   initialTranslations,
   initialAiProcessingConsent = false,
   showLabs = false,
@@ -45,6 +47,7 @@ export function ProvidersWrapper({
       <NoteRefreshProvider>
         <LanguageProvider
           initialLanguage={initialLanguage as any}
+          languageFromAccount={languageFromAccount}
           initialTranslations={initialTranslations}
         >
           <NotebooksProvider>

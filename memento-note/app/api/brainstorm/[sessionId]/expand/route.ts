@@ -16,6 +16,8 @@ import {
 } from '@/lib/brainstorm-collab'
 import { emitToSession } from '@/lib/socket-emit'
 import { markAiUsage } from '@/lib/ai/usage/context'
+import { boardLanguage } from '@/lib/brainstorm/board-language'
+import { fallbackIdeas } from '@/lib/brainstorm/fallback-ideas'
 
 const expandSchema = z.object({
   ideaId: z.string().min(1),
@@ -101,34 +103,13 @@ async function getParentContext(
   return { notes, noteIds }
 }
 
-function localeToLanguageName(locale?: string): string {
-  const map: Record<string, string> = {
-    en: 'English',
-    fr: 'French',
-    es: 'Spanish',
-    de: 'German',
-    it: 'Italian',
-    pt: 'Portuguese',
-    nl: 'Dutch',
-    ru: 'Russian',
-    zh: 'Chinese',
-    ja: 'Japanese',
-    ko: 'Korean',
-    ar: 'Arabic',
-    fa: 'Farsi',
-    hi: 'Hindi',
-    pl: 'Polish',
-  }
-  return map[locale ?? ''] ?? 'English'
-}
-
 function buildExpandPromptV2(
   parentTitle: string,
   parentDesc: string,
   seedIdea: string,
   parentRefs: ParentNoteRef[],
   extraNotes: { id: string; title: string; snippet: string }[],
-  locale?: string,
+  language: string,
 ): string {
   let notesSection = ''
   const allNotes = [
@@ -188,7 +169,7 @@ RESPOND ONLY with a valid JSON array of 9 objects:
 
   CRITICAL: Each idea MUST have at least 1 noteRef when notes are provided.
 
-LANGUAGE: You MUST write ALL titles, descriptions, connectionToSeed, and explanation fields in ${localeToLanguageName(locale)}.`
+LANGUAGE: You MUST write ALL titles, descriptions, connectionToSeed, and explanation fields in ${language}, even when the notes are written in another language.`
 }
 
 export async function POST(
@@ -262,13 +243,14 @@ export async function POST(
 
     const config = await getSystemConfig()
 
+    const board = await boardLanguage(brainstormSession.seedIdea, locale)
     const prompt = buildExpandPromptV2(
       parentIdea.title,
       parentIdea.description,
       brainstormSession.seedIdea,
       parentRefs,
       extraNotes,
-      locale,
+      board.name,
     )
 
     const { result: llmResponse } = await runLaneForUser('tags', config, usageOwnerId, (provider) =>
@@ -284,86 +266,7 @@ export async function POST(
       newIdeas = JSON.parse(cleaned)
       if (!Array.isArray(newIdeas)) throw new Error('Not an array')
     } catch {
-      const pickNote = (idx: number) => {
-        const n = extraNotes[idx % extraNotes.length]
-        return n
-          ? { noteId: n.id, relation: 'extends' as const, explanation: `Related to "${n.title}"` }
-          : { noteId: null, relation: 'extends' as const, explanation: 'Purely generative' }
-      }
-      newIdeas = [
-        {
-          wave: 1,
-          title: 'Sub-variation A',
-          description: 'Direct expansion.',
-          connectionToSeed: 'Expansion',
-          noveltyScore: 4,
-          noteRefs: [pickNote(0)],
-        },
-        {
-          wave: 1,
-          title: 'Sub-variation B',
-          description: 'Another angle.',
-          connectionToSeed: 'Detail',
-          noveltyScore: 5,
-          noteRefs: [pickNote(1)],
-        },
-        {
-          wave: 1,
-          title: 'Sub-variation C',
-          description: 'Implementation detail.',
-          connectionToSeed: 'Implementation',
-          noveltyScore: 3,
-          noteRefs: [pickNote(2)],
-        },
-        {
-          wave: 2,
-          title: 'Sub-analogy A',
-          description: 'Cross-domain parallel.',
-          connectionToSeed: 'Analogy',
-          noveltyScore: 7,
-          noteRefs: [pickNote(0)],
-        },
-        {
-          wave: 2,
-          title: 'Sub-analogy B',
-          description: 'From another field.',
-          connectionToSeed: 'Parallel',
-          noveltyScore: 6,
-          noteRefs: [pickNote(1)],
-        },
-        {
-          wave: 2,
-          title: 'Sub-analogy C',
-          description: 'Inspired by nature.',
-          connectionToSeed: 'Bio-inspired',
-          noveltyScore: 7,
-          noteRefs: [pickNote(2)],
-        },
-        {
-          wave: 3,
-          title: 'Sub-disruption A',
-          description: 'Challenge assumption.',
-          connectionToSeed: 'Inversion',
-          noveltyScore: 9,
-          noteRefs: [{ ...pickNote(0), relation: 'opposes' as const }],
-        },
-        {
-          wave: 3,
-          title: 'Sub-disruption B',
-          description: 'Remove constraint.',
-          connectionToSeed: 'Removal',
-          noveltyScore: 8,
-          noteRefs: [{ ...pickNote(1), relation: 'synthesizes' as const }],
-        },
-        {
-          wave: 3,
-          title: 'Sub-disruption C',
-          description: 'Radical reframe.',
-          connectionToSeed: 'Reframe',
-          noveltyScore: 10,
-          noteRefs: [pickNote(2)],
-        },
-      ]
+      newIdeas = fallbackIdeas(extraNotes, board.t)
     }
 
     const validNoteIds = new Set(extraNotes.map((n) => n.id))
@@ -386,7 +289,7 @@ export async function POST(
         data: {
           sessionId,
           waveNumber: idea.wave || Math.floor(idx / 3) + 1,
-          title: idea.title || `Idea ${idx + 1}`,
+          title: idea.title || board.t('notes.untitled'),
           description: idea.description || '',
           connectionToSeed: idea.connectionToSeed || null,
           noveltyScore: idea.noveltyScore || null,
@@ -457,7 +360,7 @@ export async function POST(
     // Trigger refetch for all participants
     await emitToSession(sessionId, 'idea:added', {})
 
-    await captureSnapshot(sessionId, `Wave expanded: ${parentIdea.title}`).catch(() => {})
+    await captureSnapshot(sessionId, parentIdea.title).catch(() => {})
 
     return NextResponse.json({ success: true, data: updatedSession })
   } catch (error: any) {

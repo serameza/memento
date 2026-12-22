@@ -4,6 +4,7 @@ import { ProvidersWrapper } from '@/components/providers-wrapper'
 import { auth } from '@/auth'
 import { headers } from 'next/headers'
 import { detectUserLanguage, parseAcceptLanguage } from '@/lib/i18n/detect-user-language'
+import { isSupportedLanguage } from '@/lib/i18n/languages'
 import { loadTranslations, getTranslationValue } from '@/lib/i18n/load-translations'
 import { getAISettings } from '@/app/actions/ai-settings'
 import { ensureWelcomeNotes } from '@/lib/onboarding/welcome-notes'
@@ -20,7 +21,13 @@ export default async function MainLayout({
   const headersList = await headers()
   const browserLang = parseAcceptLanguage(headersList.get('accept-language'))
 
-  const [session, initialLanguage] = await Promise.all([auth(), detectUserLanguage(browserLang)])
+  const session = await auth()
+  const aiSettings = session?.user?.id ? await getAISettings(session.user.id) : null
+  const chosenLanguage = aiSettings?.preferredLanguage
+  const languageFromAccount = isSupportedLanguage(chosenLanguage)
+  const initialLanguage = languageFromAccount
+    ? chosenLanguage
+    : await detectUserLanguage(browserLang)
 
   const user = session?.user as { id?: string; onboardingCompleted?: boolean } | undefined
   if (user?.id && user.onboardingCompleted === false) {
@@ -29,13 +36,13 @@ export default async function MainLayout({
 
   const initialTranslations = await loadTranslations(initialLanguage)
 
-  const aiSettings = session?.user?.id ? await getAISettings(session.user.id) : null
   const showAIAssistant = aiSettings?.paragraphRefactor !== false
   const showLabs = aiSettings?.showLabs === true
 
   return (
     <ProvidersWrapper
       initialLanguage={initialLanguage}
+      languageFromAccount={languageFromAccount}
       initialTranslations={initialTranslations}
       initialAiProcessingConsent={aiSettings?.aiProcessingConsent === true}
       showLabs={showLabs}

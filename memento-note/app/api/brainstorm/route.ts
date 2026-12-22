@@ -8,6 +8,8 @@ import { embeddingService } from '@/lib/ai/services/embedding.service'
 import { logActivity, captureSnapshot } from '@/lib/brainstorm-collab'
 import { hasUserAiConsent, aiConsentForbiddenResponse } from '@/lib/consent/server-consent'
 import { markAiUsage } from '@/lib/ai/usage/context'
+import { boardLanguage } from '@/lib/brainstorm/board-language'
+import { fallbackIdeas } from '@/lib/brainstorm/fallback-ideas'
 
 const waveSchema = z.object({
   seedIdea: z.string().min(1, 'Seed idea is required'),
@@ -108,31 +110,10 @@ Respond ONLY with a valid JSON array of objects:
   }
 }
 
-function localeToLanguageName(locale?: string): string {
-  const map: Record<string, string> = {
-    en: 'English',
-    fr: 'French',
-    es: 'Spanish',
-    de: 'German',
-    it: 'Italian',
-    pt: 'Portuguese',
-    nl: 'Dutch',
-    ru: 'Russian',
-    zh: 'Chinese',
-    ja: 'Japanese',
-    ko: 'Korean',
-    ar: 'Arabic',
-    fa: 'Farsi',
-    hi: 'Hindi',
-    pl: 'Polish',
-  }
-  return map[locale ?? ''] ?? 'English'
-}
-
 function buildPromptV2(
   seedIdea: string,
   classifiedNotes: ClassifiedNote[],
-  locale?: string,
+  language: string,
 ): string {
   const supportNotes = classifiedNotes.filter((n) => n.category === 'SUPPORT')
   const tensionNotes = classifiedNotes.filter((n) => n.category === 'TENSION')
@@ -198,103 +179,7 @@ RESPOND ONLY with a valid JSON array of 9 objects:
 
   CRITICAL: Each idea MUST have at least 1 noteRef. Only use null noteId if genuinely no note connects to that idea.
 
-LANGUAGE: You MUST write ALL titles, descriptions, connectionToSeed, and explanation fields in ${localeToLanguageName(locale)}.`
-}
-
-function buildFallbackIdeas(classifiedNotes: ClassifiedNote[]): any[] {
-  const support = classifiedNotes.filter((n) => n.category === 'SUPPORT')
-  const tension = classifiedNotes.filter((n) => n.category === 'TENSION')
-  const extension = classifiedNotes.filter((n) => n.category === 'EXTENSION')
-
-  const pickNote = (list: ClassifiedNote[], idx: number) => {
-    if (list.length === 0)
-      return {
-        noteId: null,
-        relation: 'extends' as const,
-        explanation: 'Purely generative idea, no direct note link',
-      }
-    const n = list[idx % list.length]
-    return {
-      noteId: n.id,
-      relation: 'extends' as const,
-      explanation: `Inspired by your note "${n.title}"`,
-    }
-  }
-
-  return [
-    {
-      wave: 1,
-      title: 'Variation A',
-      description: 'A direct variation of the seed idea.',
-      connectionToSeed: 'Direct extension',
-      noveltyScore: 3,
-      noteRefs: [pickNote(support, 0)],
-    },
-    {
-      wave: 1,
-      title: 'Variation B',
-      description: 'Another angle on the seed idea.',
-      connectionToSeed: 'Reformulation',
-      noveltyScore: 4,
-      noteRefs: [pickNote(tension, 0)],
-    },
-    {
-      wave: 1,
-      title: 'Variation C',
-      description: 'A sub-aspect of the seed.',
-      connectionToSeed: 'Sub-component',
-      noveltyScore: 5,
-      noteRefs: [pickNote(support, 1)],
-    },
-    {
-      wave: 2,
-      title: 'Analogy A',
-      description: 'Inspired by biological systems.',
-      connectionToSeed: 'Cross-domain analogy',
-      noveltyScore: 6,
-      noteRefs: [pickNote(extension, 0)],
-    },
-    {
-      wave: 2,
-      title: 'Analogy B',
-      description: 'Drawn from technology patterns.',
-      connectionToSeed: 'Tech parallel',
-      noveltyScore: 7,
-      noteRefs: [pickNote(extension, 1)],
-    },
-    {
-      wave: 2,
-      title: 'Analogy C',
-      description: 'Based on natural phenomena.',
-      connectionToSeed: 'Nature metaphor',
-      noveltyScore: 6,
-      noteRefs: [pickNote(classifiedNotes, 0)],
-    },
-    {
-      wave: 3,
-      title: 'Disruption A',
-      description: 'What if we inverted the core assumption?',
-      connectionToSeed: 'Inversion',
-      noveltyScore: 9,
-      noteRefs: [{ ...pickNote(support, 0), relation: 'opposes' as const }],
-    },
-    {
-      wave: 3,
-      title: 'Disruption B',
-      description: 'A provocative reframing.',
-      connectionToSeed: 'Challenge premise',
-      noveltyScore: 8,
-      noteRefs: [{ ...pickNote(tension, 0), relation: 'synthesizes' as const }],
-    },
-    {
-      wave: 3,
-      title: 'Disruption C',
-      description: 'Removing a key constraint entirely.',
-      connectionToSeed: 'Constraint removal',
-      noveltyScore: 10,
-      noteRefs: [pickNote(extension, 2)],
-    },
-  ]
+LANGUAGE: You MUST write ALL titles, descriptions, connectionToSeed, and explanation fields in ${language}, even when the notes are written in another language.`
 }
 
 export async function POST(request: NextRequest) {
@@ -318,7 +203,8 @@ export async function POST(request: NextRequest) {
 
     const classifiedNotes = await autoContextSearch(userId, seedIdea, contextNoteIds)
 
-    const prompt = buildPromptV2(seedIdea, classifiedNotes, locale)
+    const board = await boardLanguage(seedIdea, locale)
+    const prompt = buildPromptV2(seedIdea, classifiedNotes, board.name)
     const { result: llmResponse } = await runLaneForUser('tags', config, userId, (provider) =>
       provider.generateText(prompt),
     )
@@ -332,7 +218,7 @@ export async function POST(request: NextRequest) {
       ideas = JSON.parse(cleaned)
       if (!Array.isArray(ideas)) throw new Error('Not an array')
     } catch {
-      ideas = buildFallbackIdeas(classifiedNotes)
+      ideas = fallbackIdeas(classifiedNotes, board.t)
     }
 
     const validNoteIds = new Set(classifiedNotes.map((n) => n.id))
@@ -385,7 +271,7 @@ export async function POST(request: NextRequest) {
         data: {
           sessionId: brainstormSession.id,
           waveNumber: idea.wave || Math.floor(idx / 3) + 1,
-          title: idea.title || `Idea ${idx + 1}`,
+          title: idea.title || board.t('notes.untitled'),
           description: idea.description || '',
           connectionToSeed: idea.connectionToSeed || null,
           noveltyScore: idea.noveltyScore || null,
@@ -446,10 +332,9 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    await captureSnapshot(
-      brainstormSession.id,
-      `Initial wave: ${brainstormSession.seedIdea.substring(0, 30)}`,
-    ).catch(() => {})
+    await captureSnapshot(brainstormSession.id, brainstormSession.seedIdea.substring(0, 30)).catch(
+      () => {},
+    )
 
     return NextResponse.json(
       {

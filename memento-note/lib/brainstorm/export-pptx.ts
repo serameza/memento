@@ -1,6 +1,5 @@
 import type PptxGenJSModule from 'pptxgenjs'
-import { detectUserLanguage } from '@/lib/i18n/detect-user-language'
-import { loadTranslations, getTranslationValue } from '@/lib/i18n/load-translations'
+import { boardLanguage, type BoardTranslate as Translate } from '@/lib/brainstorm/board-language'
 
 let _PptxGenJS: (new () => PptxGenJSModule) | null = null
 async function getPptxGenClass(): Promise<new () => PptxGenJSModule> {
@@ -30,7 +29,6 @@ const WAVE_LABELS: Record<number, { icon: string; key: string }> = {
   3: { icon: '💥', key: 'brainstorm.legendDisruptions' },
 }
 
-type Translate = (key: string) => string
 type Slide = ReturnType<PptxGenJSModule['addSlide']>
 
 const WAVE_COLORS: Record<number, string> = {
@@ -556,9 +554,7 @@ export async function generateBrainstormPptx(
   session: SessionLike,
 ): Promise<{ buffer: Buffer; filename: string }> {
   const PptxGenJS = await getPptxGenClass()
-  const language = await detectUserLanguage()
-  const translations = await loadTranslations(language)
-  const t: Translate = (key) => getTranslationValue(translations, key)
+  const { code: language, t } = await boardLanguage(session.seedIdea)
   const pres = withWatermark(new PptxGenJS())
 
   pres.layout = 'LAYOUT_WIDE'

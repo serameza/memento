@@ -65,7 +65,7 @@ export async function POST(
       details: { ideaTitle: idea.title, ideaId },
     })
 
-    await captureSnapshot(sessionId, `Dismissed: ${idea.title}`).catch(() => {})
+    await captureSnapshot(sessionId, `✕ ${idea.title}`).catch(() => {})
 
     return NextResponse.json({ success: true })
   } catch (error: any) {

@@ -6,27 +6,7 @@ import { runLaneForUser } from '@/lib/ai/provider-for-user'
 import { getSystemConfig } from '@/lib/config'
 import { usageOwnerFromSession, verifyParticipant } from '@/lib/brainstorm-collab'
 import { runWithAiUsage } from '@/lib/ai/usage/context'
-
-function localeToLanguageName(locale?: string): string {
-  const map: Record<string, string> = {
-    en: 'English',
-    fr: 'French',
-    es: 'Spanish',
-    de: 'German',
-    it: 'Italian',
-    pt: 'Portuguese',
-    nl: 'Dutch',
-    ru: 'Russian',
-    zh: 'Chinese',
-    ja: 'Japanese',
-    ko: 'Korean',
-    ar: 'Arabic',
-    fa: 'Farsi',
-    hi: 'Hindi',
-    pl: 'Polish',
-  }
-  return map[locale ?? ''] ?? 'English'
-}
+import { boardLanguage } from '@/lib/brainstorm/board-language'
 
 export async function POST(
   request: NextRequest,
@@ -44,7 +24,6 @@ export async function POST(
   try {
     const { sessionId } = await params
     const body = await request.json().catch(() => ({}))
-    const locale: string = body.locale || 'en'
 
     const brainstormSession = await prisma.brainstormSession.findFirst({
       where: { id: sessionId },
@@ -82,7 +61,7 @@ export async function POST(
         ? `\nStarred/favorite ideas: ${starredIdeas.map((i) => i.title).join(', ')}`
         : ''
 
-    const language = localeToLanguageName(locale)
+    const { name: language } = await boardLanguage(brainstormSession.seedIdea, body.locale)
 
     const prompt = `You are summarizing a brainstorming session. Respond in ${language}.
 
