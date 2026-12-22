@@ -1,0 +1,10 @@
+node_modules
+.next
+package-lock.json
+memento-note/locales
+memento-note/public
+memento-note/prisma/migrations
+memento-note/extension/lib
+memento-note/extension/_locales
+memento-note/extension/i18n/translations.json
+memento-note/next-env.d.ts

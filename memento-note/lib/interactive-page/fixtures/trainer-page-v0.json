@@ -1,0 +1,509 @@
+{
+  "schemaVersion": 1,
+  "id": "page.retention-des-consignes-de-securite-diag",
+  "lang": "fr",
+  "hero": {
+    "kicker": "EXPLAINER INTERACTIF",
+    "title": "Rétention des consignes de sécurité : diagnostic et remédiation",
+    "subtitle": "Pourquoi 40 % des stagiaires oublient les consignes en deux semaines, et comment un format espacé avec rappels porte la rétention à 85 %.",
+    "meta": "Généré depuis votre note"
+  },
+  "overview": {
+    "lead": "Une enquête interne (212 réponses) montre que 40 % des stagiaires oublient les trois consignes de sécurité principales deux semaines après une session unique de 7 heures. Trois causes sont identifiées : surcharge informationnelle, absence de rappel, exemples trop éloignés du poste. Un dispositif testé — trois sessions de 2 heures espacées d'une semaine, rappels SMS à J+3 et J+10, photos de site — atteint 85 % de rétention à deux semaines sur un groupe test de 35 personnes, contre 60 % pour le groupe témoin.",
+    "cards": [
+      {
+        "badge": "PROBLÈME",
+        "title": "Oubli massif après une session unique",
+        "body": "40 % des stagiaires ne restituent pas les trois consignes principales deux semaines après la formation (enquête interne de mars, 212 réponses). La session de 7 heures concentre trop d'information en une fois.",
+        "intent": "warning"
+      },
+      {
+        "badge": "CAUSES",
+        "title": "Surcharge, absence de rappel, exemples hors contexte",
+        "body": "Trois facteurs se cumulent : volume informationnel trop élevé en une seule session, aucun rappel après la formation, et exemples trop éloignés du poste de travail réel.",
+        "intent": "highlight"
+      },
+      {
+        "badge": "APPROCHE",
+        "title": "Espacement, rappels SMS, ancrage terrain",
+        "body": "Découpage en trois sessions de 2 heures espacées d'une semaine, rappels par SMS à J+3 et J+10 avec une question, et photos prises sur les sites pour ancrer les consignes dans le contexte de travail.",
+        "intent": "flow"
+      },
+      {
+        "badge": "RÉSULTAT",
+        "title": "85 % de rétention contre 60 % pour le témoin",
+        "body": "Sur le groupe test de 35 personnes, la rétention à deux semaines atteint 85 %, contre 60 % pour le groupe témoin. Prochaines étapes : étendre à deux autres sites, mesurer à trois mois, calculer le coût par stagiaire des deux formats.",
+        "intent": "output"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "s1",
+      "title": "Le constat : 40 % d'oubli en deux semaines",
+      "blocks": [
+        {
+          "type": "prose",
+          "md": "L'atelier de jeudi avec l'équipe formation d'un industriel part d'un constat simple : les participants ne retiennent pas les consignes de sécurité après la session. L'enquête interne de mars, menée auprès de **212 stagiaires**, chiffre l'ampleur du phénomène : **40 % oublient les trois consignes principales au bout de deux semaines**. Autrement dit, à peine plus d'un stagiaire sur deux est encore capable de les restituer quinze jours après la formation."
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "value": "40 %",
+              "label": "des stagiaires oublient les consignes à 2 semaines",
+              "intent": "warning"
+            },
+            {
+              "value": "60 %",
+              "label": "de rétention à 2 semaines (formation actuelle)",
+              "intent": "highlight"
+            },
+            { "value": "212", "label": "réponses à l'enquête interne de mars", "intent": "output" }
+          ]
+        },
+        {
+          "type": "demo",
+          "demo": {
+            "schemaVersion": 1,
+            "id": "demo.oubli-vs-retention",
+            "lang": "fr",
+            "disclaimer": "Valeurs issues de l'enquête interne de mars (212 réponses) ; le graphique illustre la répartition oubli / rétention à deux semaines.",
+            "scene": {
+              "id": "scene.oubli",
+              "panels": [
+                {
+                  "id": "chart.repartition",
+                  "type": "chart",
+                  "payload": {
+                    "chartType": "bar",
+                    "series": [{ "id": "s1", "values": [1, 2, 3], "intent": "highlight" }]
+                  }
+                }
+              ]
+            },
+            "acts": [
+              {
+                "id": "a1",
+                "title": "Ce que révèle l'enquête",
+                "pattern": "chartBuild",
+                "steps": [
+                  {
+                    "id": "a1.s1",
+                    "speak": "Sur **212 réponses**, l'enquête de mars mesure ce qui reste des consignes deux semaines après la session.",
+                    "pattern": "chartBuild"
+                  },
+                  {
+                    "id": "a1.s2",
+                    "speak": "**40 %** des stagiaires ont oublié les trois consignes principales : c'est le problème à résoudre.",
+                    "pattern": "chartBuild"
+                  },
+                  {
+                    "id": "a1.s3",
+                    "speak": "À l'inverse, **60 %** les retiennent encore : la formation actuelle n'est donc pas nulle, mais elle perd 4 stagiaires sur 10.",
+                    "pattern": "chartBuild"
+                  },
+                  {
+                    "id": "a1.s4",
+                    "speak": "Retenir **60 %** à deux semaines, c'est le point de départ à battre pour toute remédiation.",
+                    "pattern": "overview",
+                    "reveal": [{ "ids": ["*"], "scope": "act" }]
+                  }
+                ]
+              }
+            ]
+          },
+          "caption": "Répartition oubli / rétention à deux semaines — formation actuelle (enquête interne de mars, 212 réponses)."
+        },
+        {
+          "type": "callout",
+          "kind": "note",
+          "title": "Ce que ce chiffre implique",
+          "md": "Un oubli de **40 %** en deux semaines signifie que la session de 7 heures, à elle seule, ne suffit pas à ancrer les consignes. C'est ce constat qui motive les pistes testées ensuite : découpage en trois sessions de 2 heures, rappels SMS à J+3 et J+10, et photos prises sur les sites."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Trois causes qui se cumulent",
+      "blocks": [
+        {
+          "type": "prose",
+          "md": "L'atelier avec l'équipe formation de l'industriel pointe un constat simple : **40 % des stagiaires oublient les trois consignes principales au bout de deux semaines** (enquête interne de mars, 212 réponses). La session unique de **7 heures** concentre trois défauts qui se renforcent : trop d'information d'un coup, aucun rappel après la formation, et des exemples trop éloignés du poste de travail."
+        },
+        {
+          "type": "callout",
+          "kind": "definition",
+          "title": "Les trois causes, et leur levier",
+          "md": "- **Surcharge informationnelle** (7 h en une fois) → découper en **trois sessions de 2 heures** espacées d'une semaine.\n- **Aucun rappel** après la formation → envoyer un **rappel par SMS à J+3 et J+10** avec une question.\n- **Exemples hors contexte** → utiliser des **photos prises sur les sites**."
+        },
+        {
+          "type": "demo",
+          "demo": {
+            "schemaVersion": 1,
+            "id": "demo.trois-causes",
+            "lang": "fr",
+            "disclaimer": "Schéma pédagogique — les trois causes et les trois leviers sont issus de la note ; les liens sont illustratifs.",
+            "scene": {
+              "id": "scene.causes",
+              "panels": [
+                {
+                  "id": "panel.causes",
+                  "type": "svg-scene",
+                  "payload": {
+                    "nodes": [
+                      {
+                        "id": "surcharge",
+                        "label": "Surcharge\n7 h d'un coup",
+                        "intent": "warning"
+                      },
+                      {
+                        "id": "sansrappel",
+                        "label": "Aucun rappel\naprès la session",
+                        "intent": "warning"
+                      },
+                      {
+                        "id": "horscontexte",
+                        "label": "Exemples hors\nposte de travail",
+                        "intent": "warning"
+                      },
+                      { "id": "oubli", "label": "Oubli\n40 % à 2 semaines", "intent": "warning" },
+                      { "id": "espacement", "label": "Espacement\n3 × 2 h", "intent": "highlight" },
+                      { "id": "sms", "label": "Rappels SMS\nJ+3 et J+10", "intent": "highlight" },
+                      { "id": "photos", "label": "Photos\nde site", "intent": "highlight" },
+                      {
+                        "id": "retention",
+                        "label": "Rétention\n85 % à 2 semaines",
+                        "intent": "output"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "id": "e_sur_oubli",
+                        "from": "surcharge",
+                        "to": "oubli",
+                        "style": "solid",
+                        "intent": "warning"
+                      },
+                      {
+                        "id": "e_rap_oubli",
+                        "from": "sansrappel",
+                        "to": "oubli",
+                        "style": "solid",
+                        "intent": "warning"
+                      },
+                      {
+                        "id": "e_ctx_oubli",
+                        "from": "horscontexte",
+                        "to": "oubli",
+                        "style": "solid",
+                        "intent": "warning"
+                      },
+                      {
+                        "id": "e_esp_ret",
+                        "from": "espacement",
+                        "to": "retention",
+                        "style": "solid",
+                        "intent": "highlight"
+                      },
+                      {
+                        "id": "e_sms_ret",
+                        "from": "sms",
+                        "to": "retention",
+                        "style": "solid",
+                        "intent": "highlight"
+                      },
+                      {
+                        "id": "e_pho_ret",
+                        "from": "photos",
+                        "to": "retention",
+                        "style": "solid",
+                        "intent": "highlight"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "acts": [
+              {
+                "id": "a1",
+                "title": "Avant : trois causes convergent vers l'oubli",
+                "pattern": "compareBeforeAfter",
+                "steps": [
+                  {
+                    "id": "a1.s1",
+                    "speak": "Une seule session de **7 heures** concentre toute l'information : c'est la **surcharge**.",
+                    "pattern": "spotlightTour",
+                    "pointTo": ["surcharge"],
+                    "reveal": [{ "ids": ["surcharge", "e_sur_oubli"], "scope": "act" }]
+                  },
+                  {
+                    "id": "a1.s2",
+                    "speak": "Après la session, **aucun rappel** : ce qui n'est pas revu s'efface.",
+                    "pattern": "spotlightTour",
+                    "pointTo": ["sansrappel"],
+                    "reveal": [{ "ids": ["sansrappel", "e_rap_oubli"], "scope": "act" }]
+                  },
+                  {
+                    "id": "a1.s3",
+                    "speak": "Les exemples sont **hors du poste** : le stagiaire ne fait pas le lien avec son quotidien.",
+                    "pattern": "spotlightTour",
+                    "pointTo": ["horscontexte"],
+                    "reveal": [{ "ids": ["horscontexte", "e_ctx_oubli"], "scope": "act" }]
+                  },
+                  {
+                    "id": "a1.s4",
+                    "speak": "Les trois causes se cumulent : **40 %** oublient les consignes à deux semaines.",
+                    "pattern": "overview",
+                    "pointTo": ["oubli"],
+                    "reveal": [{ "ids": ["oubli"], "scope": "act" }]
+                  }
+                ]
+              },
+              {
+                "id": "a2",
+                "title": "Après : trois leviers convergent vers la rétention",
+                "pattern": "compareBeforeAfter",
+                "steps": [
+                  {
+                    "id": "a2.s1",
+                    "speak": "On découpe en **trois sessions de 2 heures** espacées d'une semaine : c'est l'**espacement**.",
+                    "pattern": "spotlightTour",
+                    "pointTo": ["espacement"],
+                    "reveal": [{ "ids": ["espacement", "e_esp_ret"], "scope": "act" }]
+                  },
+                  {
+                    "id": "a2.s2",
+                    "speak": "Un **rappel SMS à J+3 et J+10** avec une question force la réactivation.",
+                    "pattern": "spotlightTour",
+                    "pointTo": ["sms"],
+                    "reveal": [{ "ids": ["sms", "e_sms_ret"], "scope": "act" }]
+                  },
+                  {
+                    "id": "a2.s3",
+                    "speak": "Des **photos prises sur les sites** ancrent la consigne dans le poste réel.",
+                    "pattern": "spotlightTour",
+                    "pointTo": ["photos"],
+                    "reveal": [{ "ids": ["photos", "e_pho_ret"], "scope": "act" }]
+                  },
+                  {
+                    "id": "a2.s4",
+                    "speak": "Sur le groupe test (35 personnes), la rétention passe à **85 %** contre **60 %** pour le témoin.",
+                    "pattern": "overview",
+                    "pointTo": ["retention"],
+                    "reveal": [{ "ids": ["retention"], "scope": "act" }]
+                  }
+                ]
+              }
+            ]
+          },
+          "caption": "À gauche, les trois causes qui mènent à l'oubli ; à droite, les trois leviers qui mènent à la rétention."
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "value": "40 %",
+              "label": "oublient les 3 consignes à 2 semaines (enquête de mars, 212 réponses)",
+              "intent": "warning"
+            },
+            { "value": "7 h", "label": "durée de la session unique", "intent": "warning" },
+            {
+              "value": "85 %",
+              "label": "rétention à 2 semaines, groupe test (35 personnes)",
+              "intent": "output"
+            },
+            {
+              "value": "60 %",
+              "label": "rétention à 2 semaines, groupe témoin",
+              "intent": "warning"
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "tip",
+          "title": "La phrase à retenir",
+          "md": "> On retient ce qu'on revoit, pas ce qu'on a entendu une fois.\n> — Marie, responsable formation"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Le dispositif testé : espacement, rappels, ancrage terrain",
+      "blocks": [
+        {
+          "type": "prose",
+          "md": "Le format actuel — **une seule session de 7 heures** — est identifié comme la première cause d'oubli. La piste testée le remplace par **trois sessions de 2 heures espacées d'une semaine**, complétées par deux **rappels SMS à J+3 et J+10** contenant une question, et par des **photos prises sur les sites** pour rapprocher les exemples du poste de travail."
+        },
+        {
+          "type": "steps",
+          "title": "Chronologie du dispositif sur deux semaines",
+          "steps": [
+            {
+              "tex": "\\text{Session 1} \\;\\rightarrow\\; J{=}0 \\quad (2\\,\\text{h})",
+              "rule": "on pose le point de départ",
+              "speak": "Tout commence par la première session de deux heures, au jour zéro."
+            },
+            {
+              "tex": "J{=}0 \\;\\rightarrow\\; J{=}3 : \\;\\text{SMS de rappel avec une question}",
+              "rule": "on insère le premier rappel",
+              "speak": "Trois jours plus tard, un SMS pose une question : c'est le premier rappel actif."
+            },
+            {
+              "tex": "J{=}3 \\;\\rightarrow\\; J{=}7 : \\;\\text{Session 2} \\quad (2\\,\\text{h})",
+              "rule": "on espace d'une semaine",
+              "speak": "La deuxième session arrive une semaine après la première, pas avant."
+            },
+            {
+              "tex": "J{=}7 \\;\\rightarrow\\; J{=}10 : \\;\\text{SMS de rappel avec une question}",
+              "rule": "on répète le rappel",
+              "speak": "Le même mécanisme de rappel revient à J+10, après la session 2."
+            },
+            {
+              "tex": "J{=}10 \\;\\rightarrow\\; J{=}14 : \\;\\text{Session 3} \\quad (2\\,\\text{h})",
+              "rule": "on referme le cycle",
+              "speak": "La troisième session clôt le cycle, deux semaines après le début."
+            },
+            {
+              "tex": "J{=}14 : \\;\\text{mesure de rétention} \\;=\\; 85\\,\\% \\;\\text{(groupe test, } n{=}35)",
+              "rule": "on mesure le résultat",
+              "speak": "La rétention est mesurée à J+14 : 85 % pour le groupe test, contre 60 % pour le témoin."
+            }
+          ],
+          "caption": "Chaque étape du dispositif est datée : session, rappel, session, rappel, session, puis mesure."
+        },
+        {
+          "type": "table",
+          "columns": ["Élément du dispositif", "Rôle", "Repère temporel"],
+          "rows": [
+            ["Session 1 (2 h)", "Poser les consignes de sécurité", "J+0"],
+            ["SMS de rappel avec une question", "Réactiver la mémoire entre deux sessions", "J+3"],
+            ["Session 2 (2 h)", "Approfondir et corriger", "J+7"],
+            ["SMS de rappel avec une question", "Second réactivation", "J+10"],
+            ["Session 3 (2 h)", "Consolider et ancrer", "J+14"],
+            [
+              "Photos prises sur les sites",
+              "Rapprocher les exemples du poste de travail",
+              "Pendant les sessions"
+            ],
+            ["Mesure de rétention", "Comparer test et témoin", "J+14"]
+          ],
+          "caption": "Le dispositif combine espacement, rappels actifs et ancrage terrain."
+        },
+        {
+          "type": "callout",
+          "kind": "note",
+          "title": "Ce que dit le premier résultat",
+          "md": "Sur le groupe test ($n = 35$), la rétention à deux semaines atteint **85 %**, contre **60 %** pour le groupe témoin. C'est cohérent avec la citation de Marie : « On retient ce qu'on revoit, pas ce qu'on a entendu une fois. » Le dispositif mise donc sur la **répétition espacée** plutôt que sur la densité d'une session unique."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Résultats et prochaines étapes",
+      "blocks": [
+        {
+          "type": "prose",
+          "md": "Le premier test du format remanié — trois sessions de 2 heures espacées d'une semaine, rappels SMS à J+3 et J+10, photos prises sur les sites — donne un résultat net sur le groupe test de **35 personnes** : **85 % de rétention à deux semaines**, contre **60 % pour le groupe témoin**. La citation de Marie résume l'intuition : *« On retient ce qu'on revoit, pas ce qu'on a entendu une fois. »*"
+        },
+        {
+          "type": "stats",
+          "items": [
+            {
+              "value": "85 %",
+              "label": "rétention à 2 semaines — groupe test (35 pers.)",
+              "intent": "highlight"
+            },
+            {
+              "value": "60 %",
+              "label": "rétention à 2 semaines — groupe témoin",
+              "intent": "warning"
+            },
+            { "value": "+25 pts", "label": "écart test − témoin", "intent": "output" },
+            { "value": "35", "label": "stagiaires dans le groupe test", "intent": "compute" }
+          ]
+        },
+        {
+          "type": "demo",
+          "demo": {
+            "schemaVersion": 1,
+            "id": "demo.retention-compare",
+            "lang": "fr",
+            "disclaimer": "Valeurs issues du premier test (35 personnes) ; le groupe témoin n'a pas de taille renseignée dans la note.",
+            "scene": {
+              "id": "scene.retention",
+              "panels": [
+                {
+                  "id": "panel.chart",
+                  "type": "chart",
+                  "payload": {
+                    "chartType": "bar",
+                    "series": [{ "id": "s1", "values": [1, 2, 3], "intent": "highlight" }]
+                  }
+                }
+              ]
+            },
+            "acts": [
+              {
+                "id": "a1",
+                "title": "Lire le résultat",
+                "pattern": "chartBuild",
+                "steps": [
+                  {
+                    "id": "a1.s1",
+                    "speak": "Le groupe **test** réunit **35 personnes** formées avec le nouveau format."
+                  },
+                  {
+                    "id": "a1.s2",
+                    "speak": "À deux semaines, la rétention atteint **85 %** dans le groupe test."
+                  },
+                  {
+                    "id": "a1.s3",
+                    "speak": "Le groupe **témoin** plafonne à **60 %** : l'écart est de **25 points**."
+                  },
+                  {
+                    "id": "a1.s4",
+                    "speak": "Prochaines étapes : **étendre** à deux sites, **mesurer à trois mois**, chiffrer le **coût par stagiaire**.",
+                    "pattern": "overview",
+                    "reveal": [{ "ids": ["*"], "scope": "act" }]
+                  }
+                ]
+              }
+            ]
+          },
+          "caption": "Rétention à deux semaines : 85 % (test, 35 pers.) vs 60 % (témoin)."
+        },
+        {
+          "type": "steps",
+          "title": "Feuille de route proposée",
+          "steps": [
+            {
+              "tex": "\\text{1. Étendre le test à deux autres sites}",
+              "rule": "élargir l'échantillon",
+              "speak": "On réplique le format sur deux sites supplémentaires pour vérifier la robustesse."
+            },
+            {
+              "tex": "\\text{2. Mesurer à trois mois}",
+              "rule": "allonger l'horizon",
+              "speak": "La rétention à deux semaines ne dit rien de la persistance : on mesure à trois mois."
+            },
+            {
+              "tex": "\\text{3. Calculer le coût par stagiaire des deux formats}",
+              "rule": "comparer économiquement",
+              "speak": "Enfin, on chiffre le coût par stagiaire pour arbitrer entre les deux formats."
+            }
+          ],
+          "caption": "Trois actions pour transformer le test en décision."
+        },
+        {
+          "type": "callout",
+          "kind": "tip",
+          "title": "Ce qu'il faut retenir",
+          "md": "Le gain de **+25 points** à deux semaines est le signal fort de l'atelier. Mais la note reste prudente : il faut **étendre** (deux sites), **mesurer à trois mois** et **chiffrer le coût par stagiaire** avant de généraliser."
+        }
+      ]
+    }
+  ]
+}

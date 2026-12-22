@@ -1,0 +1,193 @@
+{
+  "extName": {
+    "message": "Memento · Web Clipper"
+  },
+  "extDescription": {
+    "message": "Capture páginas web y texto resaltado en sus cuadernos Memento: se conecta a su propio servidor Memento."
+  },
+  "extActionTitle": {
+    "message": "Clipar a Memento"
+  },
+  "webClipper": {
+    "message": "Web Clipper"
+  },
+  "connected": {
+    "message": "Conectado"
+  },
+  "disconnected": {
+    "message": "No conectado"
+  },
+  "instanceSettings": {
+    "message": "URL del memento"
+  },
+  "instanceUrlLabel": {
+    "message": "La URL de tu instancia de Memento"
+  },
+  "applyReconnect": {
+    "message": "Aplicar y reconectar"
+  },
+  "openMemento": {
+    "message": "Memento abierto"
+  },
+  "settingsHint": {
+    "message": "Pegue la URL HTTPS (o LAN) de su servidor Memento. Las cookies en este navegador controlan el inicio de sesión."
+  },
+  "footerVersion": {
+    "message": "Memento Web Clipper <<<VERSIÓN>>>"
+  },
+  "errPermissionDenied": {
+    "message": "Memento no puede acceder a esta pestaña. Verifique los permisos de extensión del sitio/teclado o abra el Panel lateral."
+  },
+  "notebookUnnamed": {
+    "message": "Cuaderno sin título"
+  },
+  "noNotebooks": {
+    "message": "Aún no hay cuadernos"
+  },
+  "readingTimeOne": {
+    "message": "~1 minuto de lectura"
+  },
+  "readingTimeOther": {
+    "message": "Aprox. <<<CONTAR>>> lectura mínima (Approx. $COUNT$ min read)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "selectionDetected": {
+    "message": "Selección detectada"
+  },
+  "ignore": {
+    "message": "ignorar"
+  },
+  "selectionHint": {
+    "message": "Consejo: resalte el texto en la página para recortar una selección precisa como nota."
+  },
+  "clipSelection": {
+    "message": "Clipar selección"
+  },
+  "clipPage": {
+    "message": "Clipar esta página"
+  },
+  "saveLinkOnly": {
+    "message": "Guardar enlace solamente"
+  },
+  "pageNotAccessible": {
+    "message": "No se puede recortar aquí: esta página bloquea el acceso a la extensión."
+  },
+  "errLoginRequired": {
+    "message": "Primero inicie sesión en Memento en este navegador."
+  },
+  "errLoadNotebooks": {
+    "message": "No se pudieron cargar los cuadernos. Intente volver a conectarse."
+  },
+  "notebooksLoaded": {
+    "message": "Cuadernos cargados"
+  },
+  "connecting": {
+    "message": "Conectando…"
+  },
+  "connectedToUrl": {
+    "message": "Conectado a $URL$",
+    "placeholders": {
+      "URL": {
+        "content": "$1",
+        "example": "https://notes.example.com"
+      }
+    }
+  },
+  "restrictedPage": {
+    "message": "Página restringida: recorte mediante la barra de herramientas de Memento o el panel lateral."
+  },
+  "destinationNotebook": {
+    "message": "Cuaderno de destino"
+  },
+  "activePage": {
+    "message": "Página activa"
+  },
+  "previewBeforeSave": {
+    "message": "Revisar antes de guardar"
+  },
+  "noteTitleLabel": {
+    "message": "Título"
+  },
+  "excerptLabel": {
+    "message": "Extracto"
+  },
+  "saveToMemento": {
+    "message": "Guardar en memento"
+  },
+  "back": {
+    "message": "Atrás"
+  },
+  "analyzingSource": {
+    "message": "Analizando fuente"
+  },
+  "statusAnalyzing": {
+    "message": "Analizando…"
+  },
+  "statusSaving": {
+    "message": "Ahorro…"
+  },
+  "processingDetail": {
+    "message": "Generación de etiquetas, resumen semántico e incrustaciones."
+  },
+  "noteSaved": {
+    "message": "Nota guardada"
+  },
+  "sentToNotebook": {
+    "message": "Guardado en $NOTEBOOK$",
+    "placeholders": {
+      "NOTEBOOK": {
+        "content": "$1",
+        "example": "Read later"
+      }
+    }
+  },
+  "viewInMemento": {
+    "message": "Ver en memento"
+  },
+  "clipAnother": {
+    "message": "Clipar otra página"
+  },
+  "failure": {
+    "message": "No se pudo completar"
+  },
+  "genericError": {
+    "message": "Algo salió mal al llegar a tu instancia de Memento."
+  },
+  "retry": {
+    "message": "Rever"
+  },
+  "errNoSelection": {
+    "message": "Seleccione el texto primero o recorte la página completa."
+  },
+  "errAnalyzeFailed": {
+    "message": "No se pudo analizar esta página."
+  },
+  "errSaveFailed": {
+    "message": "No se pudo guardar tu nota."
+  },
+  "errNetwork": {
+    "message": "Problema de red: verifique su conexión y la URL de Memento."
+  },
+  "bannerPickText": {
+    "message": "Resalte el texto de la página o recorte toda la página."
+  },
+  "errLoginHintUrl": {
+    "message": "Conectado a: $URL$",
+    "placeholders": {
+      "URL": {
+        "content": "$1"
+      }
+    }
+  },
+  "bannerDismiss": {
+    "message": "Cerrar"
+  },
+  "summaryLabel": {
+    "message": "Resumen"
+  }
+}

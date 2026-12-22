@@ -1,0 +1,42 @@
+{
+  "name": "memento-mcp-server",
+  "version": "3.2.0",
+  "description": "MCP server for the Memento note-taking app: 37 tools for notes, notebooks, labels, reminders and links between notes.",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "start:http": "node index-sse.js",
+    "start:sse": "node index-sse.js",
+    "dev": "MCP_LOG_LEVEL=debug node index-sse.js",
+    "test": "vitest run",
+    "validate": "node scripts/validate-config.js",
+    "sync-schema": "node scripts/sync-schema.js && prisma generate"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "@prisma/client": "^5.22.0",
+    "cors": "^2.8.5",
+    "express": "^4.22.1",
+    "isomorphic-dompurify": "3.12.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "prisma": "^5.22.0",
+    "vitest": "^2.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "memento",
+    "notes",
+    "ai",
+    "robust",
+    "observability",
+    "rate-limiting"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "SUL-1.0"
+}

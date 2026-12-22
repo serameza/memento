@@ -1,0 +1,193 @@
+{
+  "extName": {
+    "message": "Memento · Web Clipper"
+  },
+  "extDescription": {
+    "message": "Cattura pagine web e testo evidenziato nei tuoi taccuini Memento: si connette al tuo server Memento."
+  },
+  "extActionTitle": {
+    "message": "Clippa in Memento"
+  },
+  "webClipper": {
+    "message": "Web Clipper"
+  },
+  "connected": {
+    "message": "Collegato"
+  },
+  "disconnected": {
+    "message": "Non connesso"
+  },
+  "instanceSettings": {
+    "message": "URL del memento"
+  },
+  "instanceUrlLabel": {
+    "message": "L'URL dell'istanza di Memento"
+  },
+  "applyReconnect": {
+    "message": "Applicare e riconnettersi"
+  },
+  "openMemento": {
+    "message": "Memento aperto"
+  },
+  "settingsHint": {
+    "message": "Incolla l'URL HTTPS (o LAN) del tuo server Memento. I cookie in questo browser gestiscono l'accesso."
+  },
+  "footerVersion": {
+    "message": "Memento Web Clipper <<<VERSIONE>>>"
+  },
+  "errPermissionDenied": {
+    "message": "Memento non può accedere a questa scheda. Controlla le autorizzazioni per tastiera/estensione del sito oppure apri il pannello laterale."
+  },
+  "notebookUnnamed": {
+    "message": "Taccuino senza titolo"
+  },
+  "noNotebooks": {
+    "message": "Nessun taccuino ancora"
+  },
+  "readingTimeOne": {
+    "message": "~1 minuto di lettura"
+  },
+  "readingTimeOther": {
+    "message": "ca. $COUNT$ min letto",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "selectionDetected": {
+    "message": "Selezione rilevata"
+  },
+  "ignore": {
+    "message": "ignorare"
+  },
+  "selectionHint": {
+    "message": "Suggerimento: evidenzia il testo sulla pagina per clipparlo come nota precisa."
+  },
+  "clipSelection": {
+    "message": "Clippa selezione"
+  },
+  "clipPage": {
+    "message": "Clippa questa pagina"
+  },
+  "saveLinkOnly": {
+    "message": "Salva solo il collegamento"
+  },
+  "pageNotAccessible": {
+    "message": "Impossibile clippare qui: questa pagina blocca l'accesso alle estensioni."
+  },
+  "errLoginRequired": {
+    "message": "Accedi prima a Memento in questo browser."
+  },
+  "errLoadNotebooks": {
+    "message": "Impossibile caricare i taccuini. Prova a riconnetterti."
+  },
+  "notebooksLoaded": {
+    "message": "Taccuini caricati"
+  },
+  "connecting": {
+    "message": "Connessione…"
+  },
+  "connectedToUrl": {
+    "message": "Connesso a $URL$",
+    "placeholders": {
+      "URL": {
+        "content": "$1",
+        "example": "https://notes.example.com"
+      }
+    }
+  },
+  "restrictedPage": {
+    "message": "Pagina limitata — clippa tramite la barra degli strumenti Memento o il pannello laterale."
+  },
+  "destinationNotebook": {
+    "message": "Taccuino di destinazione"
+  },
+  "activePage": {
+    "message": "Pagina attiva"
+  },
+  "previewBeforeSave": {
+    "message": "Rivedi prima di salvare"
+  },
+  "noteTitleLabel": {
+    "message": "Titolo"
+  },
+  "excerptLabel": {
+    "message": "Estratto"
+  },
+  "saveToMemento": {
+    "message": "Salva su Memento"
+  },
+  "back": {
+    "message": "Indietro"
+  },
+  "analyzingSource": {
+    "message": "Analisi della fonte"
+  },
+  "statusAnalyzing": {
+    "message": "Analizzando..."
+  },
+  "statusSaving": {
+    "message": "Risparmio…"
+  },
+  "processingDetail": {
+    "message": "Generazione di tag, riepilogo semantico e incorporamenti."
+  },
+  "noteSaved": {
+    "message": "Nota salvata"
+  },
+  "sentToNotebook": {
+    "message": "Salvato in $NOTEBOOK$",
+    "placeholders": {
+      "NOTEBOOK": {
+        "content": "$1",
+        "example": "Read later"
+      }
+    }
+  },
+  "viewInMemento": {
+    "message": "Visualizza in Memento"
+  },
+  "clipAnother": {
+    "message": "Clippa un'altra pagina"
+  },
+  "failure": {
+    "message": "Impossibile completare"
+  },
+  "genericError": {
+    "message": "Qualcosa è andato storto nel raggiungere la tua istanza Memento."
+  },
+  "retry": {
+    "message": "Riprova"
+  },
+  "errNoSelection": {
+    "message": "Seleziona prima il testo o ritaglia l'intera pagina."
+  },
+  "errAnalyzeFailed": {
+    "message": "Impossibile analizzare questa pagina."
+  },
+  "errSaveFailed": {
+    "message": "Impossibile salvare la nota."
+  },
+  "errNetwork": {
+    "message": "Problema di rete: controlla la connessione e l'URL Memento."
+  },
+  "bannerPickText": {
+    "message": "Evidenzia il testo sulla pagina o ritaglia l'intera pagina."
+  },
+  "errLoginHintUrl": {
+    "message": "Connesso a: $URL$",
+    "placeholders": {
+      "URL": {
+        "content": "$1"
+      }
+    }
+  },
+  "bannerDismiss": {
+    "message": "Chiudi"
+  },
+  "summaryLabel": {
+    "message": "Riepilogo"
+  }
+}

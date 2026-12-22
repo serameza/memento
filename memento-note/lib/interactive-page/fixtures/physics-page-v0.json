@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 1,
+  "id": "page.loi-d-ohm-puissance-et-associations-de-r",
+  "lang": "fr",
+  "hero": {
+    "kicker": "EXPLAINER INTERACTIF",
+    "title": "Loi d'Ohm, puissance et associations de résistances",
+    "subtitle": "Comprendre la relation entre tension, intensité et résistance, calculer la puissance dissipée et combiner des résistances en série et en parallèle.",
+    "meta": "Généré depuis votre note"
+  },
+  "overview": {
+    "lead": "La loi d'Ohm établit que la tension $U$ aux bornes d'un conducteur ohmique est proportionnelle à l'intensité $I$ qui le traverse : $U = R \\times I$, où $R$ est la résistance en ohms. La puissance dissipée par effet Joule vaut $P = U \\times I = R \\times I^2$. Les résistances peuvent être associées en série (les valeurs s'additionnent) ou en parallèle (les inverses s'additionnent).",
+    "cards": [
+      {
+        "badge": "LOI",
+        "title": "Loi d'Ohm",
+        "body": "La tension $U$ (en volts) aux bornes d'une résistance $R$ (en ohms) est égale au produit de la résistance par l'intensité $I$ (en ampères) : $U = R \\times I$.",
+        "intent": "highlight"
+      },
+      {
+        "badge": "PUISSANCE",
+        "title": "Puissance dissipée",
+        "body": "La puissance $P$ (en watts) dissipée par effet Joule vaut $P = U \\times I = R \\times I^2$. Pour $R = 100\\,\\Omega$ et $I = 0,2\\,A$, on a $U = 20\\,V$ et $P = 4\\,W$.",
+        "intent": "compute"
+      },
+      {
+        "badge": "SÉRIE",
+        "title": "Résistances en série",
+        "body": "En série, les résistances s'additionnent : $R = R_1 + R_2$. Le courant est le même dans chaque résistance, les tensions s'additionnent.",
+        "intent": "flow"
+      },
+      {
+        "badge": "PARALLÈLE",
+        "title": "Résistances en parallèle",
+        "body": "En parallèle, les inverses s'additionnent : $\\frac{1}{R} = \\frac{1}{R_1} + \\frac{1}{R_2}$. La tension est la même aux bornes de chaque résistance, les courants s'additionnent. Deux résistances de $100\\,\\Omega$ en parallèle donnent $50\\,\\Omega$.",
+        "intent": "flow"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "s1",
+      "title": "La loi d'Ohm : relation fondamentale",
+      "blocks": [
+        {
+          "type": "prose",
+          "md": "La **loi d'Ohm** énonce que la tension $U$ aux bornes d'un conducteur ohmique est **proportionnelle** à l'intensité $I$ du courant qui le traverse. Le coefficient de proportionnalité est la **résistance** $R$, exprimée en ohms ($\\Omega$). Autrement dit, doubler l'intensité double la tension ; la résistance fixe le rapport entre les deux."
+        },
+        {
+          "type": "formula",
+          "tex": "U = R \\times I",
+          "caption": "Loi d'Ohm : $U$ en volts (V), $R$ en ohms ($\\Omega$), $I$ en ampères (A)."
+        },
+        {
+          "type": "callout",
+          "kind": "definition",
+          "title": "Proportionnalité",
+          "md": "Dire que $U$ est proportionnelle à $I$ signifie que le quotient $\\dfrac{U}{I}$ reste constant : il vaut précisément $R$. Cette constante est une propriété du conducteur ohmique, indépendante de la tension appliquée."
+        },
+        {
+          "type": "steps",
+          "title": "Calcul de la tension pour $R = 100\\,\\Omega$ et $I = 0{,}2\\,A$",
+          "steps": [
+            {
+              "tex": "U = R \\times I",
+              "rule": "on part de la loi d'Ohm",
+              "speak": "La loi d'Ohm relie directement la tension au produit de la résistance par l'intensité."
+            },
+            {
+              "tex": "U = 100 \\times 0{,}2",
+              "rule": "on remplace $R$ et $I$ par leurs valeurs",
+              "speak": "On substitue la résistance de 100 ohms et l'intensité de 0,2 ampère."
+            },
+            {
+              "tex": "U = 20\\,V",
+              "rule": "on effectue le produit",
+              "speak": "Le produit donne 20 volts : c'est la tension aux bornes de la résistance."
+            }
+          ],
+          "caption": "Chaque étape conserve l'égalité : seule l'écriture change."
+        },
+        {
+          "type": "callout",
+          "kind": "tip",
+          "title": "Vérification par la puissance",
+          "md": "La puissance dissipée par effet Joule vaut $P = U \\times I = R \\times I^2$. Avec $U = 20\\,V$ et $I = 0{,}2\\,A$, on retrouve $P = 20 \\times 0{,}2 = 4\\,W$, ce qui confirme la cohérence du calcul précédent."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Puissance dissipée par effet Joule",
+      "blocks": [
+        {
+          "type": "prose",
+          "md": "La puissance dissipée par effet Joule dans un conducteur ohmique s'exprime de deux façons équivalentes : $P = U \\times I$ et $P = R \\times I^2$. La première utilise la tension et l'intensité, la seconde ne fait intervenir que la résistance et l'intensité. Pour une résistance de $100\\,\\Omega$ traversée par $0{,}2\\,A$, la loi d'Ohm donne $U = 20\\,V$ et la puissance vaut $4\\,W$."
+        },
+        {
+          "type": "formula",
+          "tex": "P = U \\times I = R \\times I^2",
+          "caption": "Puissance dissipée par effet Joule"
+        },
+        {
+          "type": "steps",
+          "title": "Calcul de la puissance pour $R = 100\\,\\Omega$ et $I = 0{,}2\\,A$",
+          "steps": [
+            {
+              "tex": "U = R \\times I",
+              "rule": "on part de la loi d'Ohm",
+              "speak": "La loi d'Ohm relie la tension à la résistance et à l'intensité."
+            },
+            {
+              "tex": "U = 100 \\times 0{,}2 = 20\\,V",
+              "rule": "on remplace R et I par leurs valeurs",
+              "speak": "Avec $100\\,\\Omega$ et $0{,}2\\,A$, la tension vaut $20\\,V$."
+            },
+            {
+              "tex": "P = U \\times I",
+              "rule": "on utilise la formule de la puissance",
+              "speak": "La puissance dissipée est le produit de la tension par l'intensité."
+            },
+            {
+              "tex": "P = 20 \\times 0{,}2 = 4\\,W",
+              "rule": "on calcule",
+              "speak": "On obtient $4\\,W$."
+            },
+            {
+              "tex": "P = R \\times I^2",
+              "rule": "on vérifie avec l'autre expression",
+              "speak": "On peut vérifier avec la formule qui ne fait intervenir que R et I."
+            },
+            {
+              "tex": "P = 100 \\times (0{,}2)^2 = 100 \\times 0{,}04 = 4\\,W",
+              "rule": "on calcule",
+              "speak": "Le résultat est bien $4\\,W$ : les deux formules sont cohérentes."
+            }
+          ],
+          "caption": "Les deux chemins de calcul donnent la même puissance."
+        },
+        {
+          "type": "callout",
+          "kind": "tip",
+          "title": "Choisir la bonne formule",
+          "md": "Si l'on connaît $U$ et $I$, on utilise $P = U \\times I$. Si l'on connaît $R$ et $I$, on utilise $P = R \\times I^2$. Les deux formules sont équivalentes grâce à la loi d'Ohm $U = R \\times I$."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Association de résistances : série et parallèle",
+      "blocks": [
+        {
+          "type": "prose",
+          "md": "Deux résistances peuvent se monter de deux façons. **En série**, elles se suivent sur le même chemin : le courant qui traverse l'une traverse l'autre. **En parallèle**, elles offrent deux chemins au courant : la tension à leurs bornes est la même. Ces deux montages ne donnent pas la même résistance équivalente."
+        },
+        {
+          "type": "formula",
+          "tex": "R_{\\text{série}} = R_1 + R_2 \\qquad \\frac{1}{R_{\\text{parallèle}}} = \\frac{1}{R_1} + \\frac{1}{R_2}",
+          "caption": "En série, les résistances s'additionnent ; en parallèle, ce sont leurs inverses."
+        },
+        {
+          "type": "callout",
+          "kind": "tip",
+          "title": "Application numérique : deux résistances de 100 Ω",
+          "md": "En série : $R = 100 + 100 = 200\\,\\Omega$. En parallèle : $\\frac{1}{R} = \\frac{1}{100} + \\frac{1}{100} = \\frac{2}{100}$, donc $R = 50\\,\\Omega$. Le montage en parallèle **divise** la résistance par deux, le montage en série la **double**."
+        },
+        {
+          "type": "demo",
+          "demo": {
+            "schemaVersion": 1,
+            "id": "demo.resistances-serie-parallele",
+            "lang": "fr",
+            "disclaimer": "Schéma pédagogique — valeurs illustratives (deux résistances de 100 Ω).",
+            "scene": {
+              "id": "scene.reseaux",
+              "panels": [
+                {
+                  "id": "panel.reseaux",
+                  "type": "svg-scene",
+                  "payload": {
+                    "nodes": [
+                      {
+                        "id": "serie",
+                        "label": "Montage série\n$R = R_1 + R_2$",
+                        "intent": "highlight"
+                      },
+                      { "id": "r1s", "label": "$R_1 = 100\\,\\Omega$", "intent": "compute" },
+                      { "id": "r2s", "label": "$R_2 = 100\\,\\Omega$", "intent": "compute" },
+                      {
+                        "id": "reqs",
+                        "label": "$R_{\\text{eq}} = 200\\,\\Omega$",
+                        "intent": "output"
+                      },
+                      {
+                        "id": "parallele",
+                        "label": "Montage parallèle\n$\\frac{1}{R} = \\frac{1}{R_1} + \\frac{1}{R_2}$",
+                        "intent": "highlight"
+                      },
+                      { "id": "r1p", "label": "$R_1 = 100\\,\\Omega$", "intent": "compute" },
+                      { "id": "r2p", "label": "$R_2 = 100\\,\\Omega$", "intent": "compute" },
+                      {
+                        "id": "reqp",
+                        "label": "$R_{\\text{eq}} = 50\\,\\Omega$",
+                        "intent": "output"
+                      }
+                    ],
+                    "edges": [
+                      {
+                        "id": "e.s1",
+                        "from": "serie",
+                        "to": "r1s",
+                        "style": "solid",
+                        "intent": "flow"
+                      },
+                      {
+                        "id": "e.s2",
+                        "from": "r1s",
+                        "to": "r2s",
+                        "style": "solid",
+                        "intent": "flow"
+                      },
+                      {
+                        "id": "e.s3",
+                        "from": "r2s",
+                        "to": "reqs",
+                        "style": "solid",
+                        "intent": "flow"
+                      },
+                      {
+                        "id": "e.p1",
+                        "from": "parallele",
+                        "to": "r1p",
+                        "style": "solid",
+                        "intent": "flow"
+                      },
+                      {
+                        "id": "e.p2",
+                        "from": "parallele",
+                        "to": "r2p",
+                        "style": "solid",
+                        "intent": "flow"
+                      },
+                      {
+                        "id": "e.p3",
+                        "from": "r1p",
+                        "to": "reqp",
+                        "style": "solid",
+                        "intent": "flow"
+                      },
+                      {
+                        "id": "e.p4",
+                        "from": "r2p",
+                        "to": "reqp",
+                        "style": "solid",
+                        "intent": "flow"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "acts": [
+              {
+                "id": "a1",
+                "title": "Série et parallèle",
+                "pattern": "compareBeforeAfter",
+                "steps": [
+                  {
+                    "id": "a1.s1",
+                    "speak": "En série, le courant suit un seul chemin : les résistances **s'additionnent**.",
+                    "pattern": "spotlightTour",
+                    "pointTo": ["serie"],
+                    "reveal": [{ "ids": ["serie", "r1s", "r2s", "e.s1", "e.s2"], "scope": "act" }]
+                  },
+                  {
+                    "id": "a1.s2",
+                    "speak": "Deux résistances de $100\\,\\Omega$ en série donnent $R_{\\text{eq}} = 200\\,\\Omega$.",
+                    "pattern": "spotlightTour",
+                    "pointTo": ["reqs"],
+                    "reveal": [{ "ids": ["reqs", "e.s3"], "scope": "act" }]
+                  },
+                  {
+                    "id": "a1.s3",
+                    "speak": "En parallèle, deux chemins s'offrent au courant : les **inverses** s'additionnent.",
+                    "pattern": "spotlightTour",
+                    "pointTo": ["parallele"],
+                    "reveal": [
+                      { "ids": ["parallele", "r1p", "r2p", "e.p1", "e.p2"], "scope": "act" }
+                    ]
+                  },
+                  {
+                    "id": "a1.s4",
+                    "speak": "Deux résistances de $100\\,\\Omega$ en parallèle donnent $R_{\\text{eq}} = 50\\,\\Omega$.",
+                    "pattern": "spotlightTour",
+                    "pointTo": ["reqp"],
+                    "reveal": [{ "ids": ["reqp", "e.p3", "e.p4"], "scope": "act" }]
+                  },
+                  {
+                    "id": "a1.s5",
+                    "speak": "Série : la résistance double. Parallèle : elle est divisée par deux.",
+                    "pattern": "overview"
+                  }
+                ]
+              }
+            ]
+          },
+          "caption": "Deux résistances de 100 Ω : 200 Ω en série, 50 Ω en parallèle."
+        },
+        {
+          "type": "steps",
+          "title": "Calcul de la résistance équivalente en parallèle",
+          "steps": [
+            {
+              "tex": "\\frac{1}{R} = \\frac{1}{R_1} + \\frac{1}{R_2}",
+              "rule": "on part de la formule des inverses",
+              "speak": "En parallèle, ce sont les inverses des résistances qui s'additionnent."
+            },
+            {
+              "tex": "\\frac{1}{R} = \\frac{1}{100} + \\frac{1}{100}",
+              "rule": "on remplace $R_1$ et $R_2$ par 100 Ω",
+              "speak": "On remplace chaque résistance par sa valeur : 100 ohms."
+            },
+            {
+              "tex": "\\frac{1}{R} = \\frac{2}{100}",
+              "rule": "on additionne les fractions",
+              "speak": "La somme des inverses vaut deux centièmes."
+            },
+            {
+              "tex": "R = \\frac{100}{2} = 50\\,\\Omega",
+              "rule": "on inverse les deux membres",
+              "speak": "En inversant, on trouve une résistance équivalente de 50 ohms."
+            }
+          ],
+          "caption": "La résistance équivalente en parallèle est toujours plus petite que la plus petite des résistances."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Exercice d'application : le radiateur",
+      "blocks": [
+        {
+          "type": "prose",
+          "md": "Un radiateur de **2000 W** est branché sur le secteur à **230 V**. On cherche l'intensité $I$ du courant qui le traverse, puis sa résistance $R$. On dispose de deux relations : la puissance $P = U \\times I$ et la loi d'Ohm $U = R \\times I$."
+        },
+        {
+          "type": "steps",
+          "title": "Résolution pas à pas",
+          "steps": [
+            {
+              "tex": "P = U \\times I",
+              "rule": "on part de la formule de puissance",
+              "speak": "La puissance dissipée par le radiateur vaut $P = U \\times I$."
+            },
+            {
+              "tex": "I = \\dfrac{P}{U}",
+              "rule": "on isole l'intensité",
+              "speak": "On isole $I$ en divisant la puissance par la tension."
+            },
+            {
+              "tex": "I = \\dfrac{2000}{230} \\approx 8{,}7\\ \\text{A}",
+              "rule": "on remplace par les valeurs",
+              "speak": "Avec 2000 W et 230 V, l'intensité vaut environ 8,7 A."
+            },
+            {
+              "tex": "U = R \\times I",
+              "rule": "on écrit la loi d'Ohm",
+              "speak": "La loi d'Ohm relie la tension, la résistance et l'intensité."
+            },
+            {
+              "tex": "R = \\dfrac{U}{I}",
+              "rule": "on isole la résistance",
+              "speak": "On isole $R$ en divisant la tension par l'intensité."
+            },
+            {
+              "tex": "R = \\dfrac{230}{8{,}7} \\approx 26{,}5\\ \\Omega",
+              "rule": "on remplace par les valeurs",
+              "speak": "La résistance du radiateur vaut donc environ 26,5 ohms."
+            }
+          ],
+          "caption": "Deux étapes clés : $I = P/U \\approx 8{,}7\\,A$, puis $R = U/I \\approx 26{,}5\\,\\Omega$."
+        },
+        {
+          "type": "callout",
+          "kind": "tip",
+          "title": "Vérification",
+          "md": "On peut contrôler le résultat avec $P = R \\times I^2$ : $26{,}5 \\times 8{,}7^2 \\approx 2000\\ \\text{W}$. Les deux valeurs sont cohérentes avec la puissance annoncée."
+        }
+      ]
+    }
+  ]
+}

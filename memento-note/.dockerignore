@@ -1,0 +1,23 @@
+# Dependencies and build output
+node_modules
+.next
+coverage
+*.log
+*.tsbuildinfo
+
+# Secrets
+.env*
+
+# Uploads and backups (Docker volumes)
+data
+public/vendor
+
+# Not needed in the image
+.git
+.gitignore
+Dockerfile*
+.dockerignore
+extension
+tests
+vitest.config.ts
+knip.json

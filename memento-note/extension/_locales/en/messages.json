@@ -1,0 +1,193 @@
+{
+  "extName": {
+    "message": "Memento Web Clipper"
+  },
+  "extDescription": {
+    "message": "Capture web pages and highlighted text into your Memento notebooks — connects to your own Memento server."
+  },
+  "extActionTitle": {
+    "message": "Clip to Memento"
+  },
+  "webClipper": {
+    "message": "Web Clipper"
+  },
+  "connected": {
+    "message": "Connected"
+  },
+  "disconnected": {
+    "message": "Not connected"
+  },
+  "instanceSettings": {
+    "message": "Memento URL"
+  },
+  "instanceUrlLabel": {
+    "message": "Your Memento instance URL"
+  },
+  "applyReconnect": {
+    "message": "Apply and reconnect"
+  },
+  "openMemento": {
+    "message": "Open Memento"
+  },
+  "settingsHint": {
+    "message": "Paste the HTTPS (or LAN) URL of your Memento server. Cookies in this browser handle sign-in."
+  },
+  "footerVersion": {
+    "message": "Memento Web Clipper 0.5.0"
+  },
+  "errPermissionDenied": {
+    "message": "Memento can't access this tab. Check keyboard/site extension permissions — or open the Side Panel."
+  },
+  "notebookUnnamed": {
+    "message": "Untitled notebook"
+  },
+  "noNotebooks": {
+    "message": "No notebooks yet"
+  },
+  "readingTimeOne": {
+    "message": "~1 minute read"
+  },
+  "readingTimeOther": {
+    "message": "Approx. $COUNT$ min read",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "selectionDetected": {
+    "message": "Selection detected"
+  },
+  "ignore": {
+    "message": "ignore"
+  },
+  "selectionHint": {
+    "message": "Tip: highlight text on the page to clip a precise selection as a note."
+  },
+  "clipSelection": {
+    "message": "Clip selection"
+  },
+  "clipPage": {
+    "message": "Clip this page"
+  },
+  "saveLinkOnly": {
+    "message": "Save link only"
+  },
+  "pageNotAccessible": {
+    "message": "Can't clip here — this page blocks extension access."
+  },
+  "errLoginRequired": {
+    "message": "Please sign in to Memento in this browser first."
+  },
+  "errLoadNotebooks": {
+    "message": "Could not load notebooks. Try reconnecting."
+  },
+  "notebooksLoaded": {
+    "message": "Notebooks loaded"
+  },
+  "connecting": {
+    "message": "Connecting…"
+  },
+  "connectedToUrl": {
+    "message": "Connected to $URL$",
+    "placeholders": {
+      "URL": {
+        "content": "$1",
+        "example": "https://notes.example.com"
+      }
+    }
+  },
+  "restrictedPage": {
+    "message": "Restricted page — clip via the Memento toolbar or Side Panel."
+  },
+  "destinationNotebook": {
+    "message": "Destination notebook"
+  },
+  "activePage": {
+    "message": "Active page"
+  },
+  "previewBeforeSave": {
+    "message": "Review before saving"
+  },
+  "noteTitleLabel": {
+    "message": "Title"
+  },
+  "excerptLabel": {
+    "message": "Excerpt"
+  },
+  "saveToMemento": {
+    "message": "Save to Memento"
+  },
+  "back": {
+    "message": "Back"
+  },
+  "analyzingSource": {
+    "message": "Analyzing source"
+  },
+  "statusAnalyzing": {
+    "message": "Analyzing…"
+  },
+  "statusSaving": {
+    "message": "Saving…"
+  },
+  "processingDetail": {
+    "message": "Generating tags, a semantic summary, and embeddings."
+  },
+  "noteSaved": {
+    "message": "Note saved"
+  },
+  "sentToNotebook": {
+    "message": "Saved to $NOTEBOOK$",
+    "placeholders": {
+      "NOTEBOOK": {
+        "content": "$1",
+        "example": "Read later"
+      }
+    }
+  },
+  "viewInMemento": {
+    "message": "View in Memento"
+  },
+  "clipAnother": {
+    "message": "Clip another page"
+  },
+  "failure": {
+    "message": "Could not complete"
+  },
+  "genericError": {
+    "message": "Something went wrong reaching your Memento instance."
+  },
+  "retry": {
+    "message": "Retry"
+  },
+  "errNoSelection": {
+    "message": "Select text first, or clip the full page."
+  },
+  "errAnalyzeFailed": {
+    "message": "Could not analyze this page."
+  },
+  "errSaveFailed": {
+    "message": "Could not save your note."
+  },
+  "errNetwork": {
+    "message": "Network issue — check your connection and Memento URL."
+  },
+  "bannerPickText": {
+    "message": "Highlight text on the page, or clip the whole page."
+  },
+  "errLoginHintUrl": {
+    "message": "Connected to: $URL$",
+    "placeholders": {
+      "URL": {
+        "content": "$1"
+      }
+    }
+  },
+  "bannerDismiss": {
+    "message": "Dismiss"
+  },
+  "summaryLabel": {
+    "message": "Summary"
+  }
+}

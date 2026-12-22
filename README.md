@@ -1,0 +1,195 @@
+<h1 align="center">Memento</h1>
+
+<p align="center">
+  The notebook that finds what you forgot.<br>
+  Free to install at home, with AI only if you want it.
+</p>
+
+<p align="center">
+  <a href="https://memento-note.com">Hosted version</a> ·
+  <a href="#install">Install</a> ·
+  <a href="memento-note/content/help/README.md">User guide</a> ·
+  <a href="#connect-claude-cursor-or-any-mcp-client">MCP server</a>
+</p>
+
+<p align="center">
+  <img src="docs/home.png" width="760" alt="The home page of Memento, with a few example notes">
+</p>
+
+You wrote it down months ago, and now you cannot remember which word you used. Memento searches by
+meaning, and while you write, it brings back your older notes on the same subject.
+
+<p align="center">
+  <img src="docs/search.png" width="760" alt="Searching the notes">
+</p>
+
+## What it does
+
+- **Finds by meaning.** Look for “trip budget” and the note called “Lisbon expenses” comes up.
+- **Memory Echo.** While you write, related older notes appear beside the page.
+- **Answers from your notes.** Ask a question; the answer comes with the notes it was taken from.
+- **Notebooks your way.** As a list, gallery, table or kanban board, with sub-notebooks, labels and reminders.
+- **Remembers with you.** Flashcards made from your notes, with spaced repetition.
+- **Thinks with you.** Brainstorms on a canvas, drawings, diagrams and slides.
+- **Publishes.** A note or a whole notebook becomes a web page.
+- **Leaves when you do.** Import from Evernote, Notion and Markdown; export everything to Markdown, attachments included.
+- **Speaks 15 languages**, right-to-left ones included.
+
+Notes, notebooks, import, export and publishing work without any AI. Add OpenAI, Mistral, OpenRouter,
+DeepSeek or any OpenAI-compatible service with your own key, or run the models at home with Ollama or
+LM Studio. Nothing is sent to an AI service until each person agrees to it in their settings, with one
+exception: when a provider is set up, it checks the text of a page before that page is published.
+
+The [user guide](memento-note/content/help/README.md) explains every feature with screenshots. It is also in the app,
+behind the **?** at the bottom of the sidebar.
+
+## Install
+
+Memento runs in Docker, on Linux, on Windows and in WSL. The first build needs about 4 GB of free memory,
+10 GB of disk and, depending on the machine, 5 to 15 minutes. After that it starts in seconds.
+
+### Linux
+
+You need [Docker Engine](https://docs.docker.com/engine/install/) with the Compose plugin, and Git.
+
+```bash
+git clone https://github.com/serameza/memento.git memento
+cd memento
+./setup.sh
+```
+
+### Windows
+
+You need [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/), started, and
+[Git](https://git-scm.com/download/win). In PowerShell:
+
+```powershell
+git clone https://github.com/serameza/memento.git memento
+cd memento
+powershell -ExecutionPolicy Bypass -File setup.ps1
+```
+
+### WSL
+
+Follow the Linux steps in your WSL terminal. Docker can be either Docker Desktop, with your distribution
+switched on in _Settings → Resources → WSL integration_, or Docker Engine installed inside WSL. Clone into your
+Linux home folder rather than under `/mnt/c`: the build is much faster there.
+
+### Then
+
+Open <http://localhost:3000> and create your account. **The first account is the administrator.** Every new
+account starts with a _First steps_ notebook of three short notes, in its own language.
+
+The administrator manages the other accounts:
+
+- _Admin → Users_: add a person, give them a new password, make them an administrator, delete an account.
+- _Admin → Settings_: close sign-ups, so that only the administrator adds people.
+
+The setup script writes a `.env` file with random secrets, builds the images and starts everything. To use another
+address or port, say so the first time:
+
+```bash
+MEMENTO_URL=https://notes.example.com APP_PORT=3000 ./setup.sh
+```
+
+```powershell
+powershell -ExecutionPolicy Bypass -File setup.ps1 -Url https://notes.example.com -Port 3000
+```
+
+Put a reverse proxy with HTTPS (Caddy, nginx, Traefik) in front of it before you open it to the internet.
+
+### Add AI
+
+Everything is in _Admin → Settings_: choose a provider and paste a key. To keep it all on your machine:
+
+```bash
+docker compose --profile ollama up -d
+docker compose exec ollama ollama pull embeddinggemma   # search by meaning
+docker compose exec ollama ollama pull qwen3:4b         # answers, titles, labels
+```
+
+Then choose _Ollama_ in _Admin → Settings_, with the address `http://ollama:11434`. Vectors of up to 1536
+dimensions are supported. If you change the embedding model later, each person indexes their notes
+again from _Settings → Data_.
+
+### Update
+
+```bash
+git pull
+docker compose up -d --build
+```
+
+The database is saved to the `backups` volume before each migration.
+
+### Back up and restore
+
+These commands are the same on every system. This one writes the database to `memento.dump`:
+
+```bash
+docker compose exec postgres pg_dump -U memento -Fc -f /tmp/memento.dump memento
+docker compose cp postgres:/tmp/memento.dump memento.dump
+```
+
+Uploaded files are in the `uploads` volume, and your secrets in `.env`. Keep both with the database: without
+`MASTER_ENCRYPTION_KEY`, the AI keys that people saved cannot be read again.
+
+To restore:
+
+```bash
+docker compose stop app mcp
+docker compose cp memento.dump postgres:/tmp/memento.dump
+docker compose exec postgres pg_restore -U memento -d memento --clean --if-exists /tmp/memento.dump
+docker compose start app mcp
+```
+
+### If something goes wrong
+
+- `docker compose ps` shows what runs, and `docker compose logs app --tail 100` what the app says.
+- _Port 3000 is already in use_: change `APP_PORT` and `NEXTAUTH_URL` in `.env`, then run
+  `docker compose up -d` again.
+- Sign-in sends you back to the sign-in page: `NEXTAUTH_URL` in `.env` must be exactly the address you type in the
+  browser.
+- `docker compose down` stops everything and keeps your notes. **Adding `-v` deletes them.**
+
+## Connect Claude, Cursor or any MCP client
+
+Memento includes an [MCP](https://modelcontextprotocol.io) server with 37 tools: search, read, write,
+organise, set reminders. Create a key in _Settings → AI tools (MCP)_, then:
+
+```bash
+claude mcp add --transport http memento http://localhost:3000/mcp --header "x-api-key: YOUR_KEY"
+```
+
+A key only opens the notes of the person who created it.
+
+## Rather not run a server?
+
+[memento-note.com](https://memento-note.com) is the same Memento, hosted, updated and backed up for you.
+The free plan has unlimited notes. **Pro costs €9.90 a month** and includes the AI, with no key to manage.
+Subscriptions are what pays for the work on this project.
+
+## Good to know
+
+- Live cursors in shared brainstorms need the separate realtime server (`socket-server.ts`), which the
+  Compose file does not start yet. Everything else works without it.
+- Without an SMTP server, forgotten passwords cannot be reset by e-mail. Give the person a new one in
+  _Admin → Users_ or, for the only administrator, from the server:
+  `docker compose exec app node scripts/reset-password.mjs person@example.com`
+- Memento does not encrypt your notes in the database. Protect the server and its backups.
+
+## Contributing
+
+Bug reports, translations and code are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). For a
+vulnerability, see [SECURITY.md](SECURITY.md).
+
+Built with Next.js, PostgreSQL with pgvector, Prisma, Tiptap and Excalidraw.
+
+## Licence
+
+The code of Memento is public, under the [Sustainable Use License](LICENSE):
+
+- You can install it, use it and change it for free, at home or inside your company.
+- You cannot sell it, nor offer it to other people as a paid service.
+- The licence covers the code, not the Memento name and logo.
+
+For any other use, write to contact@memento-note.com.

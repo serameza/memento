@@ -1,0 +1,3001 @@
+@import 'tailwindcss';
+@plugin "@tailwindcss/typography";
+@import 'tw-animate-css';
+@import 'vazirmatn/Vazirmatn-font-face.css';
+@import 'katex/dist/katex.min.css';
+
+/* Match .dark itself and its descendants */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Anti-flash safety net: dark background as soon as html has .dark, even before
+   Tailwind has applied dark: on a child. */
+html.dark {
+  color-scheme: dark;
+  background-color: #202020;
+}
+
+html.dark body {
+  color-scheme: dark;
+  background-color: #202020;
+  color: #ffffff;
+}
+
+/* ── Global UX fixes ───────────────────────────────────────────────────── */
+
+/* prefers-reduced-motion disables all animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Default visible focus on every interactive element. In a layer, so that a component's
+   own outline-none + ring utilities win without !important. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-brand-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Desktop breakpoints */
+@theme {
+  --breakpoint-desktop: 1024px;
+  --breakpoint-large-desktop: 1440px;
+  --breakpoint-ultra-wide: 1920px;
+
+  /* Memento palette */
+  --color-memento-desk: #e5e2d9;
+  --color-memento-paper: #f2f0e9;
+  --color-memento-sidebar: #f6f4f0;
+  --color-memento-ink: #1c1c1c;
+  --color-primary: #acb995;
+  --color-memento-accent: #d4a373;
+  --color-brand-accent: #a47148;
+  /* Text on accent fills: set per mode by lib/theme/accent-palette.ts (white or ink). */
+  --color-brand-accent-foreground: #ffffff;
+  --color-memento-blue: var(--color-brand-accent);
+  --color-memento-paper-elevated: #faf9f5;
+  --color-background-light: var(--color-memento-paper);
+  --color-background-dark: #202020;
+
+  /* Design tokens */
+  --color-ink: var(--ink);
+  /* Fixed AI colour (never the user's accent): bg-ai, text-ai, border-ai… */
+  --color-ai: var(--ai-accent);
+  --color-ai-soft: var(--ai-accent-soft);
+  --color-ai-foreground: var(--ai-accent-foreground);
+  /* Used as dark:text-dark-ink across the app: same ink, which already adapts to dark mode. */
+  --color-dark-ink: var(--foreground);
+  --color-paper: var(--paper);
+  --color-muted-ink: var(--muted-ink);
+  --color-concrete: var(--concrete);
+  --color-blueprint: var(--color-brand-accent);
+  --color-ochre: #d4a373;
+  --color-sage: #a3b18a;
+  --color-rust: #9b2226;
+  --color-glass: rgba(255, 255, 255, 0.4);
+
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-memento-serif), ui-serif, Georgia, 'Times New Roman', serif;
+  --shadow-level-1: 0 2px 4px rgba(0, 0, 0, 0.04), 0 4px 8px rgba(0, 0, 0, 0.06);
+  --shadow-level-2: 0 2px 8px rgba(0, 0, 0, 0.06), 0 8px 16px rgba(0, 0, 0, 0.08);
+  --shadow-level-3: 0 4px 8px rgba(0, 0, 0, 0.04), 0 16px 32px rgba(0, 0, 0, 0.12);
+  --shadow-acrylic: 0 8px 32px rgba(0, 0, 0, 0.08);
+  --shadow-card-rest: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 4px rgba(0, 0, 0, 0.04);
+  --shadow-card-hover: 0 2px 8px rgba(0, 0, 0, 0.08), 0 8px 16px rgba(0, 0, 0, 0.06);
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Font family overrides — toggled on <html> by ThemeInitializer (lib/theme/note-font.ts) */
+.font-system {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* Font of the notes' text. next/font declares its variables on <body>: resolve the stacks there. */
+body {
+  --note-font: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html.font-literata body {
+  --note-font: var(--font-literata), Georgia, 'Times New Roman', serif;
+}
+
+html.font-atkinson body {
+  --note-font: var(--font-atkinson), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html.font-jetbrains body {
+  --note-font: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html.font-system body {
+  --note-font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.notion-editor-wrapper .ProseMirror,
+.fullpage-editor .ProseMirror,
+.fullpage-editor textarea.editor-body {
+  font-family: var(--note-font);
+}
+
+/* Thin scrollbars */
+::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(28, 28, 28, 0.05);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(28, 28, 28, 0.15);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Win11 Acrylic / Mica blur utilities */
+@utility acrylic {
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+@utility font-memento-serif {
+  font-family: var(--font-memento-serif), ui-serif, Georgia, 'Times New Roman', serif;
+}
+
+/* Text serif for small serif text (empty states, card titles…): Playfair Display is kept for 28 px and more. */
+@utility font-reading {
+  font-family: var(--font-literata), Georgia, 'Times New Roman', serif;
+}
+
+@utility editor-body {
+  font-size: var(--editor-body-size, 17px);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(28, 28, 28, 0.08);
+  border-radius: 10px;
+}
+
+.custom-scrollbar:hover::-webkit-scrollbar-thumb {
+  background: rgba(28, 28, 28, 0.2);
+}
+
+.dashboard-action-strip {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-brand-accent) 45%, transparent) transparent;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+}
+.dashboard-action-strip::-webkit-scrollbar {
+  height: 4px;
+}
+.dashboard-action-strip::-webkit-scrollbar-track {
+  background: transparent;
+}
+.dashboard-action-strip::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-brand-accent) 40%, transparent);
+  border-radius: 999px;
+}
+
+/* ──────────────────────────────────────────────
+   Design token aliases
+   Compatible with shadcn token system
+   ────────────────────────────────────────────── */
+
+/* CSS aliases: ink = foreground, paper = background */
+:root {
+  --ink: var(--foreground);
+  --paper: var(--background);
+  --muted-ink: var(--muted-foreground);
+}
+
+/* Custom Prose overrides for compact notes */
+@utility prose-compact {
+  & :where(h1, h2, h3, h4) {
+    margin-top: 0.5rem;
+    margin-bottom: 0.25rem;
+  }
+
+  & :where(p, ul, ol, li) {
+    margin-top: 0.25rem;
+    margin-bottom: 0.25rem;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  /* Brand serif for every font-serif usage (it fell back to Georgia/Times: only font-memento-serif loaded Playfair) */
+  --font-serif: var(--font-memento-serif), ui-serif, Georgia, 'Times New Roman', serif;
+  --font-mono:
+    var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, 'Cascadia Code', 'Source Code Pro',
+    Menlo, Monaco, Consolas, monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-shell: var(--shell);
+  --color-shell-hover: var(--shell-hover);
+  --color-shell-active: var(--shell-active);
+  --color-shell-guide: var(--shell-guide);
+  --color-canvas: var(--canvas);
+  --color-canvas-border: var(--canvas-border);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-faint-foreground: var(--faint-foreground);
+  --color-body-ink: var(--body-ink);
+  --shadow-warm: var(--warm-elevation);
+  --shadow-canvas: var(--canvas-shadow);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+}
+
+/* ──────────────────────────────────────────────
+   Appearance tokens — 4 backgrounds, independent of the accent
+   (WCAG 2.2 AA contrast on every background)
+   - Papier (default light, no data-theme) · Blanc ([data-theme='white'])
+   - Sombre chaud (.dark) · Noir ([data-theme='black'], with .dark)
+   Text ≥ 4.5:1, secondary text ≥ 4.5:1, field outlines ≥ 3:1 on every surface.
+   The action colour is the user's accent (--color-brand-accent, normalised for contrast
+   by lib/theme/accent-palette.ts); --primary follows it. AI has its own fixed colour.
+   ────────────────────────────────────────────── */
+
+:root {
+  --radius: 0.5rem;
+  --memento-desk: #e5e2d9;
+  --background: #f2f0e9;
+  --foreground: #1c1c1c;
+  --card: #fbfaf6;
+  --card-foreground: #1c1c1c;
+  --popover: #fbfaf6;
+  --popover-foreground: #1c1c1c;
+  --primary: var(--color-brand-accent);
+  --primary-foreground: var(--color-brand-accent-foreground, #ffffff);
+  --secondary: #e8e5dc;
+  --secondary-foreground: #1c1c1c;
+  --muted: #e8e5dc;
+  --muted-foreground: #5e5a53;
+  --accent: #ebe8e0;
+  --accent-foreground: #1c1c1c;
+  --destructive: #b4232a;
+  --destructive-foreground: #ffffff;
+  /* State colours: ≥ 4.5:1 on every surface, text on fills ≥ 4.5:1. */
+  --success: #276b4a;
+  --success-foreground: #ffffff;
+  --warning: #8a5006;
+  --warning-foreground: #ffffff;
+  --border: #ddd8cc;
+  --input: #8e897f;
+  --ring: var(--color-brand-accent);
+  --ai-accent: #356664;
+  --ai-accent-soft: #e3efee;
+  --ai-accent-foreground: #ffffff;
+  --pinned-gold: #b45309;
+  --sage-green: #2f7a55;
+  --concrete: #67635b;
+
+  --sidebar: #f6f4f0;
+  --sidebar-foreground: #1c1c1c;
+  --sidebar-primary: #1c1c1c;
+  --sidebar-primary-foreground: #f9f8f6;
+  --sidebar-accent: #ebe8e0;
+  --sidebar-accent-foreground: #1c1c1c;
+  --sidebar-border: #e3ded3;
+  --sidebar-ring: var(--color-brand-accent);
+  --thumb-lightness-1: 94%;
+  --thumb-lightness-2: 87%;
+}
+
+html:not(.dark) {
+  --memento-sidebar-glow: color-mix(in oklab, #ffffff 72%, #f2f0e9 28%);
+}
+
+html.dark {
+  --memento-sidebar-glow: color-mix(in oklab, var(--color-brand-accent) 18%, transparent);
+}
+
+[data-theme='white'] {
+  --memento-desk: #ededeb;
+  --background: #fafaf9;
+  --card: #ffffff;
+  --popover: #ffffff;
+  --secondary: #f0f0ee;
+  --muted: #f0f0ee;
+  --muted-foreground: #5e5e5a;
+  --accent: #f2f2f0;
+  --border: #e4e4e1;
+  --input: #8d8d88;
+  --concrete: #6a6a66;
+  --sidebar: #f4f4f2;
+  --sidebar-accent: #eaeae7;
+  --sidebar-border: #e4e4e1;
+}
+
+/* Dark text on light reads better for most people; dark mode avoids pure black on pure white. */
+.dark {
+  --memento-desk: #141311;
+  --background: #1c1b19;
+  --foreground: #e8e4da;
+  --card: #252320;
+  --card-foreground: #e8e4da;
+  --popover: #252320;
+  --popover-foreground: #e8e4da;
+  --secondary: #2e2b27;
+  --secondary-foreground: #e8e4da;
+  --muted: #2e2b27;
+  --muted-foreground: #ada79c;
+  --accent: #33302b;
+  --accent-foreground: #e8e4da;
+  --destructive: #f0857d;
+  --destructive-foreground: #1a1714;
+  --success: #7ccb9f;
+  --success-foreground: #1a1714;
+  --warning: #f5b14c;
+  --warning-foreground: #1a1714;
+  --border: #3a3631;
+  --input: #7a746b;
+  --ai-accent: #7fc3bf;
+  --ai-accent-soft: #1d2e2d;
+  --ai-accent-foreground: #10201f;
+  --pinned-gold: #f5b14c;
+  --sage-green: #7ccb9f;
+  --concrete: #9f998e;
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: #191816;
+  --sidebar-foreground: #e8e4da;
+  --sidebar-primary: #e8e4da;
+  --sidebar-primary-foreground: #1c1b19;
+  --sidebar-accent: #2e2b27;
+  --sidebar-accent-foreground: #e8e4da;
+  --sidebar-border: #33302b;
+  --thumb-lightness-1: 15%;
+  --thumb-lightness-2: 10%;
+}
+
+[data-theme='black'].dark {
+  --memento-desk: #000000;
+  --background: #000000;
+  --foreground: #e6e6e6;
+  --card: #121212;
+  --card-foreground: #e6e6e6;
+  --popover: #121212;
+  --popover-foreground: #e6e6e6;
+  --secondary: #1c1c1c;
+  --secondary-foreground: #e6e6e6;
+  --muted: #1c1c1c;
+  --muted-foreground: #a3a3a3;
+  --accent: #1f1f1f;
+  --accent-foreground: #e6e6e6;
+  --border: #2a2a2a;
+  --input: #707070;
+  --concrete: #949494;
+  --sidebar: #0a0a0a;
+  --sidebar-foreground: #e6e6e6;
+  --sidebar-accent: #1c1c1c;
+  --sidebar-border: #222222;
+}
+
+/* ──────────────────────────────────────────────
+   Memento app design system
+   Scoped to the signed-in app: `.app-ui` sits on the app layout and on <html>
+   while an app route is mounted (portals: menus, dialogs, popovers follow).
+   Public and admin pages keep the tokens above.
+   Principles: warm, low-saturation neutrals · structure felt not seen
+   (hairlines, no drop shadows) · navigation recedes, content leads ·
+   one accent for actions, one fixed colour for AI.
+   ────────────────────────────────────────────── */
+.app-ui {
+  /* App frame */
+  --shell: #f2eee8;
+  --shell-hover: rgb(36 30 24 / 0.045);
+  --shell-active: rgb(36 30 24 / 0.07);
+  --shell-guide: rgb(36 30 24 / 0.12);
+  --canvas: #fcfaf7;
+  --canvas-border: rgb(36 30 24 / 0.08);
+  --canvas-shadow: 0 1px 2px rgb(36 30 24 / 0.04);
+  --surface-subtle: #f6f2ec;
+  --surface-sunken: #efeae3;
+  /* Soft warm elevation for cards that float (hover, featured) */
+  --warm-elevation: 0 10px 28px -14px rgb(36 30 24 / 0.22);
+
+  /* shadcn roles */
+  --background: #fcfaf7;
+  --foreground: #1c1a17;
+  --card: #ffffff;
+  --card-foreground: #1c1a17;
+  --popover: #ffffff;
+  --popover-foreground: #1c1a17;
+  --secondary: #f3eee7;
+  --secondary-foreground: #1c1a17;
+  --muted: #f3eee7;
+  --muted-foreground: #5e5a55;
+  --faint-foreground: #8a857e;
+  --accent: #f1ece5;
+  --accent-foreground: #1c1a17;
+  --border: #e8e2d9;
+  --input: #8e897f;
+  --concrete: #5e5a55;
+  --body-ink: #3a3835;
+
+  --sidebar: var(--shell);
+  --sidebar-foreground: #1c1a17;
+  --sidebar-accent: rgb(36 30 24 / 0.07);
+  --sidebar-accent-foreground: #1c1a17;
+  --sidebar-border: #e3dcd2;
+
+  --paper: var(--background);
+  --color-paper: var(--background);
+  --ink: var(--foreground);
+  --muted-ink: var(--muted-foreground);
+  --memento-desk: var(--shell);
+
+  /* Theme vars resolved at :root must be re-pointed here to follow the scope. */
+  --color-ink: var(--foreground);
+  --color-dark-ink: var(--foreground);
+  --color-muted-ink: var(--muted-foreground);
+  --color-concrete: var(--concrete);
+  --font-memento-serif: var(--font-newsreader);
+  --font-heading: var(--font-newsreader), ui-serif, Georgia, serif;
+  --radius: 0.5rem;
+}
+
+/* next/font declares its variables on <body>: re-point the display serif there too (portals). */
+html.app-ui body {
+  --font-memento-serif: var(--font-newsreader);
+  --font-heading: var(--font-newsreader), ui-serif, Georgia, serif;
+}
+
+[data-theme='white'].app-ui,
+[data-theme='white'] .app-ui {
+  --shell: #f4f4f3;
+  --surface-subtle: #fafaf9;
+  --surface-sunken: #f4f4f3;
+  --secondary: #f4f4f3;
+  --muted: #f4f4f3;
+  --muted-foreground: #66666a;
+  --faint-foreground: #8c8c90;
+  --accent: #f0f0ef;
+  --border: #e7e7e5;
+  --concrete: #66666a;
+  --sidebar-border: #e2e2e0;
+}
+
+.dark.app-ui,
+.dark .app-ui {
+  --shell: #131210;
+  --shell-hover: rgb(255 250 240 / 0.05);
+  --shell-active: rgb(255 250 240 / 0.085);
+  --shell-guide: rgb(255 250 240 / 0.1);
+  --canvas: #1b1a18;
+  --canvas-border: rgb(255 250 240 / 0.07);
+  --canvas-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+  --surface-subtle: #201f1c;
+  --surface-sunken: #171614;
+  --warm-elevation: 0 10px 28px -14px rgb(0 0 0 / 0.6);
+  --body-ink: #d9d4cc;
+
+  --background: #1b1a18;
+  --foreground: #ece8e1;
+  --card: #1f1e1b;
+  --card-foreground: #ece8e1;
+  --popover: #232220;
+  --popover-foreground: #ece8e1;
+  --secondary: #272623;
+  --secondary-foreground: #ece8e1;
+  --muted: #272623;
+  --muted-foreground: #a8a398;
+  --faint-foreground: #85807a;
+  --accent: #2a2926;
+  --accent-foreground: #ece8e1;
+  --border: #302e2a;
+  --input: #7a746b;
+  --concrete: #a8a398;
+
+  --sidebar-foreground: #ece8e1;
+  --sidebar-accent: rgb(255 250 240 / 0.085);
+  --sidebar-accent-foreground: #ece8e1;
+  --sidebar-border: #2a2825;
+}
+
+[data-theme='black'].dark.app-ui,
+[data-theme='black'].dark .app-ui {
+  --shell: #0a0a0c;
+  --shell-hover: rgb(255 255 255 / 0.05);
+  --shell-active: rgb(255 255 255 / 0.085);
+  --shell-guide: rgb(255 255 255 / 0.1);
+  --canvas: #111113;
+  --canvas-border: rgb(255 255 255 / 0.07);
+  --surface-subtle: #151517;
+  --surface-sunken: #0d0d0f;
+
+  --background: #111113;
+  --foreground: #ededed;
+  --card: #141416;
+  --card-foreground: #ededed;
+  --popover: #18181b;
+  --popover-foreground: #ededed;
+  --secondary: #1c1c1f;
+  --muted: #1c1c1f;
+  --muted-foreground: #a1a1a6;
+  --faint-foreground: #7c7c82;
+  --accent: #1f1f23;
+  --border: #26262a;
+  --input: #707070;
+  --concrete: #a1a1a6;
+  --sidebar-border: #202024;
+}
+
+/* Inside the floating panel, every legacy bg-background / bg-paper resolves to the canvas. */
+.app-canvas {
+  --background: var(--canvas);
+  --paper: var(--canvas);
+  --color-paper: var(--canvas);
+}
+
+.app-ui body,
+body.app-ui {
+  background-color: var(--shell);
+}
+
+/* Inter, crisper: open digits + disambiguated forms. */
+.app-ui {
+  font-feature-settings: 'cv01', 'cv05', 'cv11', 'ss03';
+}
+
+/* Display serif for titles: optical size follows the font size. */
+.app-ui .font-serif {
+  font-optical-sizing: auto;
+  letter-spacing: -0.012em;
+}
+
+/* System font mode — override Inter with native OS fonts.
+   Must be outside @layer base to win over next/font's generated class. */
+html.font-system {
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+}
+
+html.font-system body,
+html.font-system * {
+  font-family: inherit !important;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  /* Set base font size on html element - this affects all rem units */
+  html {
+    font-size: var(--user-font-size, 16px);
+  }
+
+  /* Editor body size — used for textarea and ProseMirror content */
+  :root {
+    /* Notes read one step larger than the interface: 17 px by default. */
+    --editor-body-size: calc(var(--user-font-size, 16px) + 1px);
+  }
+
+  body {
+    @apply text-foreground;
+    background-color: var(--memento-desk);
+  }
+
+  html.dark body {
+    background-color: var(--background);
+  }
+
+  /* Latin languages use default (inherits from html) */
+  [lang='en'] body,
+  [lang='fr'] body {
+    font-size: 1rem;
+    /* Uses html font size */
+  }
+
+  /* Persian/Farsi font with larger size for better readability */
+  [lang='fa'] body {
+    font-family: 'Vazirmatn', var(--font-sans), sans-serif !important;
+    /* Base 110% for Persian = 1.1rem */
+    font-size: calc(1.1rem * var(--user-font-size-factor, 1));
+  }
+
+  /* Ensure Persian text uses Vazirmatn even in nested elements */
+  [lang='fa'] * {
+    font-family: 'Vazirmatn', sans-serif !important;
+  }
+
+  /* Persian / Arabic interface: serif titles keep Newsreader for Latin letters (« Atelier Dupont »);
+     Persian and Arabic letters come from Vazirmatn. Its face below is limited to the Arabic
+     script, so it can come first: it never takes Latin letters, and Newsreader's metric fallback
+     (a local Times New Roman, which has Arabic glyphs) never takes Arabic ones. Same layer as the rule above, higher specificity: it wins for .font-serif. */
+  :is([lang='fa'], [lang='ar']) :is(.font-serif, .font-serif *) {
+    font-family:
+      'Vazirmatn Arabic Script', var(--font-newsreader), ui-serif, Georgia, serif !important;
+  }
+}
+
+/* Vazirmatn restricted to the Arabic script: serif fallback for Persian and Arabic titles. */
+@font-face {
+  font-family: 'Vazirmatn Arabic Script';
+  src: url('../node_modules/vazirmatn/fonts/webfonts/Vazirmatn-Regular.woff2') format('woff2');
+  font-weight: 100 450;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: 'Vazirmatn Arabic Script';
+  src: url('../node_modules/vazirmatn/fonts/webfonts/Vazirmatn-Medium.woff2') format('woff2');
+  font-weight: 451 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+/* ============================================
+   Toast Notifications - Fix UI Blocking Issue
+   ============================================ */
+/* Ensure the toaster container doesn't block clicks on the page underneath */
+[data-sonner-toaster] {
+  pointer-events: none !important;
+}
+
+/* Ensure all children of toaster don't block except the toast itself */
+[data-sonner-toaster] > * {
+  pointer-events: none !important;
+}
+
+/* But allow interaction with the toast itself (buttons, close, etc) */
+[data-sonner-toast] {
+  pointer-events: auto !important;
+}
+
+/* Also ensure any overlay or background doesn't block */
+[data-sonner-toaster]::before,
+[data-sonner-toaster]::after {
+  pointer-events: none !important;
+}
+
+/* Force URLs/links to render LTR even in RTL mode */
+[dir='rtl'] .prose a {
+  direction: ltr;
+  unicode-bidi: embed;
+  display: inline-block;
+}
+
+/* ============================================
+   Notion-like Rich Text Editor (TipTap)
+   ============================================ */
+
+/* --- Editor Wrapper --- */
+.notion-editor-wrapper {
+  position: relative;
+}
+
+/* --- Drag Handle (Novel / global-drag-handle) --- */
+/* Quiet: faint dots, a soft hover surface, never a coloured box. */
+.drag-handle {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.125rem;
+  height: 1.5rem;
+  border-radius: 4px;
+  color: var(--faint-foreground, var(--muted-foreground));
+  opacity: 0.7;
+  z-index: 50;
+  cursor: grab;
+  user-select: none;
+  transition:
+    opacity 0.15s ease-out,
+    background-color 0.15s ease-out,
+    color 0.15s ease-out;
+}
+
+/* The editor hides the handle when the pointer goes to anything else: the icon must not count
+   as something else, nor the thin gap between the handle and the text. */
+.drag-handle * {
+  pointer-events: none;
+}
+
+.drag-handle::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 0 -4px;
+}
+
+.drag-handle:hover {
+  opacity: 1;
+  background-color: var(--accent);
+  color: var(--foreground);
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+.drag-handle.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (pointer: coarse) {
+  .drag-handle {
+    display: none !important;
+  }
+}
+
+/* Cursor while dragging a block */
+.notion-editor-wrapper .ProseMirror.dragging {
+  cursor: grabbing;
+}
+
+/* No node highlight while dragging */
+.notion-editor-wrapper .ProseMirror:not(.dragging) .ProseMirror-selectednode,
+.notion-editor-wrapper .ProseMirror:not(.dragging) .ProseMirror-selectednoderange {
+  outline: none !important;
+}
+
+/* --- Block Action Menu (popover surface of the design system) --- */
+.block-action-menu {
+  min-width: 200px;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 8px 24px rgb(0 0 0 / 0.08);
+  animation: blockMenuIn 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .block-action-menu {
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
+}
+
+@keyframes blockMenuIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.block-action-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 30px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.12s ease-out;
+  white-space: nowrap;
+}
+
+.block-action-item svg {
+  width: 15px;
+  height: 15px;
+  color: var(--muted-foreground);
+  flex-shrink: 0;
+}
+
+.block-action-item:hover,
+.block-action-item:focus-visible {
+  background: var(--accent);
+  color: var(--accent-foreground);
+  outline: none;
+}
+
+.smart-paste-menu {
+  min-width: 240px;
+  padding: 8px 4px 4px;
+}
+
+.smart-paste-menu__hint {
+  margin: 0 8px 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+
+.smart-paste-menu__source {
+  margin: 0 8px 8px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.block-action-separator {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--border);
+}
+
+.block-action-submenu-trigger {
+  position: relative;
+}
+
+/* Danger item (Delete): same specificity as .block-action-item:hover and declared after it. */
+.block-action-item--danger:hover {
+  background: color-mix(in oklab, var(--destructive) 10%, transparent);
+  color: var(--destructive);
+}
+.block-action-item--danger:hover svg {
+  color: var(--destructive);
+}
+
+/* Submenu wrapper keeps the hover alive */
+.block-action-submenu-wrap {
+  position: relative;
+}
+
+.block-action-submenu {
+  position: absolute;
+  inset-inline-start: 100%;
+  top: 0;
+  margin-inline-start: 4px;
+  min-width: 180px;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 8px 24px rgb(0 0 0 / 0.08);
+  animation: blockMenuIn 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .block-action-submenu {
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
+}
+
+/* --- Selected Node (atom blocks, images, embeds) --- */
+.notion-editor-wrapper .ProseMirror-selectednode,
+.notion-editor-wrapper .ProseMirror-selectednoderange {
+  position: relative;
+  outline: none !important;
+  background-color: color-mix(in oklab, var(--primary) 6%, transparent) !important;
+  border-radius: 6px;
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--primary) 35%, transparent) !important;
+}
+
+.notion-editor-wrapper .ProseMirror-selectednode::before,
+.notion-editor-wrapper .ProseMirror-selectednoderange::before {
+  content: '';
+  position: absolute;
+  inset: -0.25rem;
+  background-color: transparent;
+  border-radius: 0.25rem;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* --- Drag target line (Dropcursor) --- */
+.notion-editor-wrapper .ProseMirror-dropcursor {
+  background-color: var(--primary) !important;
+  height: 2px !important;
+  border-radius: 2px;
+}
+
+/* --- ProseMirror Base --- */
+.notion-editor-wrapper .ProseMirror {
+  outline: none;
+  min-height: 120px;
+  /* Left gutter for the global drag handle */
+  padding: 4px 0 4px 3rem;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  caret-color: var(--foreground);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.notion-editor-wrapper .ProseMirror > *:first-child {
+  margin-top: 0;
+}
+
+/* Placeholder */
+.notion-editor-wrapper .ProseMirror p.is-editor-empty:first-child::before,
+.notion-editor-wrapper .ProseMirror p.is-empty::before {
+  content: attr(data-placeholder);
+  float: inline-start;
+  color: var(--faint-foreground, var(--muted-foreground));
+  pointer-events: none;
+  height: 0;
+}
+
+/* --- Paragraphs --- */
+.notion-editor-wrapper .ProseMirror p {
+  margin: 0.2em 0;
+}
+
+/* --- Headings: display serif for H1–H2, Inter for H3 --- */
+.notion-editor-wrapper .ProseMirror h1 {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 500;
+  margin: 1.2em 0 0.25em;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.notion-editor-wrapper .ProseMirror h2 {
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-weight: 500;
+  margin: 1em 0 0.2em;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.notion-editor-wrapper .ProseMirror h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  margin: 0.9em 0 0.15em;
+  line-height: 1.35;
+}
+
+/* --- Lists --- */
+/* TipTap wraps list item text in <p> (block). Block <p> forces the marker onto its own line. */
+.notion-editor-wrapper .ProseMirror ul:not([data-type='taskList']),
+.fullpage-editor .notion-editor-wrapper .ProseMirror ul:not([data-type='taskList']) {
+  list-style-type: disc;
+  list-style-position: outside;
+  padding-inline-start: 1.5rem;
+  margin: 0.25em 0;
+}
+
+.notion-editor-wrapper .ProseMirror ol,
+.fullpage-editor .notion-editor-wrapper .ProseMirror ol {
+  list-style-type: decimal;
+  list-style-position: outside;
+  padding-inline-start: 1.5rem;
+  margin: 0.25em 0;
+}
+
+.notion-editor-wrapper .ProseMirror ul:not([data-type='taskList']) > li,
+.notion-editor-wrapper .ProseMirror ol > li,
+.fullpage-editor .notion-editor-wrapper .ProseMirror ul:not([data-type='taskList']) > li,
+.fullpage-editor .notion-editor-wrapper .ProseMirror ol > li {
+  display: list-item;
+}
+
+.notion-editor-wrapper .ProseMirror li > p,
+.fullpage-editor .notion-editor-wrapper .ProseMirror li > p,
+.fullpage-editor .ProseMirror li > p {
+  display: inline;
+  margin: 0;
+  padding-inline-start: 0;
+}
+
+.notion-editor-wrapper .ProseMirror li > ul,
+.notion-editor-wrapper .ProseMirror li > ol {
+  margin: 0.1em 0;
+}
+
+/* --- Task / Todo List --- */
+.notion-editor-wrapper .ProseMirror ul[data-type='taskList'] {
+  list-style: none;
+  padding-inline-start: 0;
+}
+
+.notion-editor-wrapper .ProseMirror ul[data-type='taskList'] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin: 0.2em 0;
+}
+
+.notion-editor-wrapper .ProseMirror ul[data-type='taskList'] li > label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  margin-top: 2px;
+}
+
+.notion-editor-wrapper .ProseMirror ul[data-type='taskList'] li > label input[type='checkbox'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--input);
+  border-radius: 4px;
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+  transition: all 0.15s ease;
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.notion-editor-wrapper
+  .ProseMirror
+  ul[data-type='taskList']
+  li
+  > label
+  input[type='checkbox']:checked {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.notion-editor-wrapper
+  .ProseMirror
+  ul[data-type='taskList']
+  li
+  > label
+  input[type='checkbox']::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  transform: scale(0);
+  transition: 120ms transform ease-in-out;
+  box-shadow: inset 1em 1em var(--primary-foreground);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+.notion-editor-wrapper
+  .ProseMirror
+  ul[data-type='taskList']
+  li
+  > label
+  input[type='checkbox']:checked::before {
+  transform: scale(1);
+}
+
+.notion-editor-wrapper .ProseMirror ul[data-type='taskList'] li[data-checked='true'] > div > p {
+  color: var(--muted-foreground);
+  text-decoration: line-through;
+}
+
+/* --- Blockquote: a quiet rule, readable text (no italic grey wash) --- */
+.notion-editor-wrapper .ProseMirror blockquote {
+  border-inline-start: 2px solid color-mix(in oklab, var(--foreground) 22%, transparent);
+  padding-block: 0.1em;
+  padding-inline-start: 1em;
+  padding-inline-end: 0;
+  margin: 0.75em 0;
+  color: color-mix(in oklab, var(--foreground) 82%, transparent);
+}
+
+/* --- Clipped RTL content (Persian, Arabic) --- */
+.notion-editor-wrapper .ProseMirror .clip-article--rtl,
+.notion-editor-wrapper .ProseMirror [dir='rtl'],
+.fullpage-editor .ProseMirror .clip-article--rtl,
+.fullpage-editor .ProseMirror [dir='rtl'] {
+  direction: rtl;
+  text-align: right;
+  font-family: 'Vazirmatn', var(--font-sans), sans-serif !important;
+  line-height: 1.85;
+}
+
+.notion-editor-wrapper .ProseMirror p[dir='rtl'],
+.notion-editor-wrapper .ProseMirror h1[dir='rtl'],
+.notion-editor-wrapper .ProseMirror h2[dir='rtl'],
+.notion-editor-wrapper .ProseMirror h3[dir='rtl'],
+.notion-editor-wrapper .ProseMirror blockquote[dir='rtl'],
+.fullpage-editor .ProseMirror p[dir='rtl'],
+.fullpage-editor .ProseMirror h1[dir='rtl'],
+.fullpage-editor .ProseMirror h2[dir='rtl'],
+.fullpage-editor .ProseMirror h3[dir='rtl'],
+.fullpage-editor .ProseMirror blockquote[dir='rtl'] {
+  direction: rtl;
+  text-align: right;
+  font-family: 'Vazirmatn', var(--font-sans), sans-serif !important;
+  line-height: 1.85;
+}
+
+.notion-editor-wrapper .ProseMirror .clip-article--rtl p,
+.notion-editor-wrapper .ProseMirror .clip-article--rtl li,
+.notion-editor-wrapper .ProseMirror .clip-article--rtl h1,
+.notion-editor-wrapper .ProseMirror .clip-article--rtl h2,
+.notion-editor-wrapper .ProseMirror .clip-article--rtl h3,
+.fullpage-editor .ProseMirror .clip-article--rtl p,
+.fullpage-editor .ProseMirror .clip-article--rtl li,
+.fullpage-editor .ProseMirror .clip-article--rtl h1,
+.fullpage-editor .ProseMirror .clip-article--rtl h2,
+.fullpage-editor .ProseMirror .clip-article--rtl h3 {
+  direction: rtl;
+  text-align: right;
+  font-family: 'Vazirmatn', var(--font-sans), sans-serif !important;
+}
+
+/* Headings inside list items (clipped news pages: ul > li > h2) */
+.notion-editor-wrapper .ProseMirror .clip-article--rtl li > h1,
+.notion-editor-wrapper .ProseMirror .clip-article--rtl li > h2,
+.notion-editor-wrapper .ProseMirror .clip-article--rtl li > h3,
+.notion-editor-wrapper .ProseMirror li[dir='rtl'] > h1,
+.notion-editor-wrapper .ProseMirror li[dir='rtl'] > h2,
+.notion-editor-wrapper .ProseMirror li[dir='rtl'] > h3,
+.fullpage-editor .ProseMirror .clip-article--rtl li > h1,
+.fullpage-editor .ProseMirror .clip-article--rtl li > h2,
+.fullpage-editor .ProseMirror .clip-article--rtl li > h3,
+.fullpage-editor .ProseMirror li[dir='rtl'] > h1,
+.fullpage-editor .ProseMirror li[dir='rtl'] > h2,
+.fullpage-editor .ProseMirror li[dir='rtl'] > h3 {
+  direction: rtl;
+  text-align: right;
+  font-family: 'Vazirmatn', var(--font-sans), sans-serif !important;
+  letter-spacing: 0;
+}
+
+.notion-editor-wrapper .ProseMirror .clip-article--rtl blockquote,
+.fullpage-editor .ProseMirror .clip-article--rtl blockquote {
+  border-inline-start: none;
+  border-inline-end: 3px solid var(--primary);
+  padding-inline-start: 0;
+  padding-inline-end: 1em;
+}
+
+/* RTL lists: bullets on the right */
+.notion-editor-wrapper .ProseMirror .clip-article--rtl ul,
+.notion-editor-wrapper .ProseMirror .clip-article--rtl ol,
+.fullpage-editor .ProseMirror .clip-article--rtl ul,
+.fullpage-editor .ProseMirror .clip-article--rtl ol,
+.notion-editor-wrapper .ProseMirror ul[dir='rtl'],
+.notion-editor-wrapper .ProseMirror ol[dir='rtl'],
+.fullpage-editor .ProseMirror ul[dir='rtl'],
+.fullpage-editor .ProseMirror ol[dir='rtl'],
+.notion-editor-wrapper .ProseMirror ul:has(> li[dir='rtl']),
+.notion-editor-wrapper .ProseMirror ol:has(> li[dir='rtl']),
+.fullpage-editor .ProseMirror ul:has(> li[dir='rtl']),
+.fullpage-editor .ProseMirror ol:has(> li[dir='rtl']) {
+  direction: rtl;
+  text-align: right;
+  marker-side: match-parent;
+  padding-inline-start: 0;
+  padding-inline-end: 1.5rem;
+  list-style-position: outside;
+}
+
+.notion-editor-wrapper .ProseMirror .clip-article--rtl li,
+.notion-editor-wrapper .ProseMirror li[dir='rtl'],
+.fullpage-editor .ProseMirror .clip-article--rtl li,
+.fullpage-editor .ProseMirror li[dir='rtl'] {
+  direction: rtl;
+  text-align: right;
+  font-family: 'Vazirmatn', var(--font-sans), sans-serif !important;
+}
+
+.notion-editor-wrapper .ProseMirror .clip-article--rtl li > p,
+.notion-editor-wrapper .ProseMirror li[dir='rtl'] > p,
+.fullpage-editor .ProseMirror .clip-article--rtl li > p,
+.fullpage-editor .ProseMirror li[dir='rtl'] > p {
+  display: inline;
+  direction: rtl;
+  text-align: right;
+  margin: 0;
+}
+
+/* --- Code --- */
+.notion-editor-wrapper .ProseMirror code {
+  background: var(--muted);
+  padding: 0.12em 0.35em;
+  border-radius: 4px;
+  font-size: 0.875em;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  color: var(--foreground);
+}
+
+.notion-editor-wrapper .ProseMirror pre {
+  background: var(--surface-subtle, var(--muted));
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin: 0.75em 0;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+}
+
+.notion-editor-wrapper .ProseMirror pre code {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+/* --- Horizontal Rule --- */
+.notion-editor-wrapper .ProseMirror hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.5em 0;
+}
+
+/* --- Strong / Marks --- */
+.notion-editor-wrapper .ProseMirror strong {
+  font-weight: 600;
+}
+
+/* --- Images --- */
+.notion-editor-wrapper .ProseMirror img {
+  border-radius: 8px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0.75em 0;
+  transition:
+    filter 0.15s ease-out,
+    outline 0.15s ease-out;
+  cursor: pointer;
+  /* Ensure clicks select the node (not swallowed by surrounding layout) */
+  position: relative;
+  z-index: 1;
+}
+
+.notion-editor-wrapper .ProseMirror img:hover {
+  filter: brightness(97%);
+}
+
+.notion-editor-wrapper .ProseMirror img.ProseMirror-selectednode,
+.notion-editor-wrapper .ProseMirror .ProseMirror-selectednode img {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* --- Links: text colour, a quiet underline that firms up on hover --- */
+.notion-editor-wrapper .ProseMirror a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--foreground) 30%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: text-decoration-color 0.15s ease-out;
+}
+
+.notion-editor-wrapper .ProseMirror a:hover {
+  text-decoration-color: var(--foreground);
+}
+
+/* Links to another note (openNote=): a quiet page-link chip */
+.notion-editor-wrapper .ProseMirror a[href*='openNote='],
+.fullpage-editor .ProseMirror a[href*='openNote='] {
+  color: var(--foreground);
+  background: var(--muted);
+  border-radius: 4px;
+  padding: 0 4px;
+  text-decoration: none;
+  font-weight: 500;
+  border: none;
+}
+
+.notion-editor-wrapper .ProseMirror a[href*='openNote=']:hover,
+.fullpage-editor .ProseMirror a[href*='openNote=']:hover {
+  background: var(--accent);
+}
+
+/* --- Highlight (user colour: kept warm yellow, softened in dark) --- */
+.notion-editor-wrapper .ProseMirror mark {
+  background: oklch(0.92 0.1 95);
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+.dark .notion-editor-wrapper .ProseMirror mark {
+  background: oklch(0.42 0.08 90);
+}
+
+/* --- Tables: the width of the text, hairline cells, compact rows, a quiet header --- */
+.notion-editor-wrapper .ProseMirror .tableWrapper {
+  overflow-x: auto;
+  margin: 1.25em 0;
+}
+
+.notion-editor-wrapper .ProseMirror table {
+  border-collapse: collapse;
+  margin: 0;
+  overflow: hidden;
+  table-layout: fixed;
+  width: 100%;
+}
+
+.notion-editor-wrapper .ProseMirror td,
+.notion-editor-wrapper .ProseMirror th {
+  border: 1px solid var(--border);
+  box-sizing: border-box;
+  min-width: 1em;
+  padding: 6px 10px;
+  position: relative;
+  vertical-align: top;
+  font-size: 0.875em;
+  line-height: 1.5;
+}
+
+.notion-editor-wrapper .ProseMirror th {
+  background-color: transparent;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  text-align: start;
+  vertical-align: bottom;
+}
+
+.notion-editor-wrapper .ProseMirror :is(td, th) > :is(p, ul, ol) {
+  margin: 0 !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+
+.notion-editor-wrapper .ProseMirror .selectedCell:after {
+  background: color-mix(in oklab, var(--primary) 12%, transparent);
+  content: '';
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 2;
+}
+
+.notion-editor-wrapper .ProseMirror .column-resize-handle {
+  background-color: var(--primary);
+  bottom: -2px;
+  position: absolute;
+  right: -2px;
+  top: 0;
+  width: 2px;
+}
+
+.notion-editor-wrapper .ProseMirror.resize-cursor {
+  cursor: ew-resize;
+  cursor: col-resize;
+}
+
+/* ============================================
+   Bubble Menu (floating toolbar on selection) — popover surface, 8 px radius
+   ============================================ */
+.notion-bubble-menu {
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 8px 24px rgb(0 0 0 / 0.08);
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  z-index: 100;
+  font-size: 13px;
+}
+
+.dark .notion-bubble-menu {
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
+}
+
+.notion-bubble-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    background-color 0.12s ease-out,
+    color 0.12s ease-out;
+}
+
+.notion-bubble-btn:hover {
+  background: var(--accent);
+  color: var(--foreground);
+}
+
+.notion-bubble-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.notion-bubble-btn-active {
+  background: var(--accent);
+  color: var(--foreground);
+}
+
+/* AI submenu inside bubble */
+.notion-ai-submenu {
+  position: absolute;
+  top: 100%;
+  inset-inline-end: 0;
+  margin-top: 4px;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 8px 24px rgb(0 0 0 / 0.08);
+  padding: 4px;
+  min-width: 150px;
+  z-index: 110;
+}
+
+.dark .notion-ai-submenu {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.notion-ai-subitem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 30px;
+  padding: 0 8px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  text-align: start;
+  color: var(--foreground);
+  transition: background 0.15s ease;
+}
+
+.notion-ai-subitem:hover {
+  background: var(--accent);
+}
+
+.notion-ai-lang-picker {
+  border-top: 1px solid var(--border);
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 6px;
+}
+
+.notion-ai-lang-item {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--muted);
+  border: none;
+  cursor: pointer;
+  color: var(--foreground);
+  transition: background 0.1s;
+}
+
+.notion-ai-lang-item:hover {
+  background: var(--accent);
+}
+
+.notion-ai-result-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / 0.35);
+  z-index: 99998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(2px);
+}
+
+.notion-ai-result-modal {
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 16px 48px rgb(0 0 0 / 0.12);
+  padding: 20px;
+  width: min(520px, 90vw);
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.dark .notion-ai-result-modal {
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.notion-ai-result-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.notion-ai-result-section {
+  margin-bottom: 12px;
+}
+
+.notion-ai-result-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+
+/* Inline input inside bubble menu (link editor) */
+.notion-inline-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  padding: 0 6px;
+  color: var(--foreground);
+  width: 200px;
+  min-width: 120px;
+}
+
+.notion-inline-input::placeholder {
+  color: var(--faint-foreground, var(--muted-foreground));
+}
+
+/* Image insert overlay */
+.notion-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 0.3);
+}
+
+.dark .notion-overlay {
+  background: rgb(0 0 0 / 0.55);
+}
+
+.notion-image-modal {
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 16px 48px rgb(0 0 0 / 0.1);
+  padding: 16px;
+  width: 400px;
+  max-width: 90vw;
+}
+
+.dark .notion-image-modal {
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+}
+
+.notion-modal-input {
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 13px;
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.notion-modal-input:focus {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--ring) 30%, transparent);
+}
+
+.notion-modal-input::placeholder {
+  color: var(--faint-foreground, var(--muted-foreground));
+}
+
+.notion-modal-btn {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--foreground);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.notion-modal-btn:hover {
+  background: var(--accent);
+}
+
+.notion-modal-btn-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+
+.notion-modal-btn-primary:hover {
+  opacity: 0.9;
+  background: var(--primary);
+}
+
+/* ============================================
+   Slash Command Menu — popover surface, 8 px radius, 13 px text
+   ============================================ */
+.notion-slash-menu {
+  position: fixed;
+  z-index: 9999;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 12px 32px rgb(0 0 0 / 0.1);
+  padding: 4px;
+  min-width: 300px;
+  max-height: 420px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  font-size: 13px;
+  animation: slash-enter 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slash-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-2px) scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notion-slash-menu,
+  .block-action-menu,
+  .block-action-submenu {
+    animation: none;
+  }
+}
+
+.dark .notion-slash-menu {
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.5);
+}
+
+/* Header hint */
+.notion-slash-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 6px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+}
+
+/* Category tabs: a quiet segmented row */
+.notion-slash-tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 2px 6px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+}
+
+.notion-slash-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  border: none;
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition:
+    background-color 0.12s ease-out,
+    color 0.12s ease-out;
+  white-space: nowrap;
+}
+
+.notion-slash-tab:hover {
+  background: var(--accent);
+  color: var(--foreground);
+}
+
+.notion-slash-tab-active,
+.notion-slash-tab-active:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.notion-slash-tab-ai {
+  color: var(--ai-accent);
+}
+
+.notion-slash-tab-ai.notion-slash-tab-active,
+.notion-slash-tab-ai:hover {
+  background: var(--ai-accent-soft);
+  color: var(--ai-accent);
+}
+
+.notion-slash-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-weight: 400;
+  color: var(--faint-foreground, var(--muted-foreground));
+  background: transparent;
+  line-height: 1;
+}
+
+.notion-slash-tab-active .notion-slash-tab-count {
+  background: transparent;
+}
+
+.notion-slash-section + .notion-slash-section {
+  border-top: 1px solid var(--border);
+  margin-top: 4px;
+  padding-top: 4px;
+}
+
+.notion-slash-label {
+  padding: 6px 8px 2px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  user-select: none;
+}
+
+.notion-slash-label-ai {
+  color: var(--ai-accent);
+}
+
+.notion-slash-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 4px 6px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: start;
+  color: var(--foreground);
+  transition: background-color 0.1s ease-out;
+}
+
+.notion-slash-item:hover,
+.notion-slash-item-selected {
+  background: var(--accent);
+}
+
+.notion-slash-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--background);
+  color: var(--muted-foreground);
+  flex-shrink: 0;
+}
+
+.notion-slash-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.notion-slash-item-selected .notion-slash-icon,
+.notion-slash-item:hover .notion-slash-icon {
+  color: var(--foreground);
+}
+
+.notion-slash-icon-ai {
+  background: var(--ai-accent-soft);
+  border-color: transparent;
+  color: var(--ai-accent);
+}
+
+.notion-slash-item-selected .notion-slash-icon-ai,
+.notion-slash-item:hover .notion-slash-icon-ai {
+  color: var(--ai-accent);
+}
+
+/* Stacked title + description */
+.notion-slash-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 0;
+}
+
+.notion-slash-title {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.35;
+}
+
+.notion-slash-desc {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.35;
+}
+
+/* Shortcut badge */
+.notion-slash-shortcut {
+  font-size: 12px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  background: transparent;
+  color: var(--faint-foreground, var(--muted-foreground));
+  border: none;
+  border-radius: 4px;
+  padding: 0 2px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Block selection */
+.block-selected {
+  background-color: color-mix(in oklab, var(--primary) 8%, transparent) !important;
+  outline: none !important;
+  border-radius: 4px;
+  transition: background-color 0.15s ease-out;
+}
+
+/* ============================================
+   Slash Menu Preview & Favorites — Premium Design
+   ============================================ */
+.notion-slash-preview {
+  position: fixed;
+  z-index: 9999;
+  width: 280px;
+  background: var(--popover);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 12px 32px rgb(0 0 0 / 0.1);
+  padding: 12px;
+  animation: preview-enter 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.dark .notion-slash-preview {
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.5);
+}
+
+@keyframes preview-enter {
+  from {
+    opacity: 0;
+    transform: translateY(2px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.slash-preview-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.slash-preview-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--foreground);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 6px;
+}
+
+.slash-preview-tip {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Interactive preview thumbnails */
+.slash-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  background: var(--muted);
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px dashed var(--border);
+}
+
+.slash-preview-grid-header {
+  height: 14px;
+  background: hsl(var(--primary) / 0.2);
+  border-radius: 2px;
+}
+
+.slash-preview-grid-cell {
+  height: 14px;
+  background: var(--background);
+  border-radius: 2px;
+}
+
+.slash-preview-db {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  background: var(--muted);
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px dashed var(--border);
+}
+
+.slash-preview-db-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9px;
+  height: 16px;
+  background: var(--background);
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+.slash-preview-db-row.header {
+  background: hsl(var(--primary) / 0.15);
+  font-weight: 600;
+}
+
+.badge {
+  font-size: 8px;
+  padding: 1px 4px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.badge-todo {
+  background: hsl(200 80% 50% / 0.15);
+  color: hsl(200 80% 40%);
+}
+
+.badge-done {
+  background: hsl(120 80% 50% / 0.15);
+  color: hsl(120 80% 35%);
+}
+
+.slash-preview-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 48px;
+  background: var(--muted);
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px dashed var(--border);
+  gap: 6px;
+}
+
+.chart-bar {
+  flex: 1;
+  background: linear-gradient(to top, hsl(var(--primary)), hsl(var(--primary) / 0.5));
+  border-radius: 2px 2px 0 0;
+  min-height: 4px;
+  transition: height 0.3s ease;
+}
+
+.slash-preview-live {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--muted);
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px dashed var(--border);
+}
+
+.live-note {
+  font-size: 9px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 500;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.live-sync-line {
+  flex: 1;
+  height: 1px;
+  border-top: 1.5px dotted hsl(var(--primary) / 0.6);
+  margin: 0 6px;
+  position: relative;
+}
+
+.live-sync-line::after {
+  content: '⚡';
+  position: absolute;
+  font-size: 8px;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.slash-preview-excalidraw {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  background: var(--muted);
+  border-radius: 6px;
+  border: 1px dashed var(--border);
+  position: relative;
+}
+
+.excalidraw-circle {
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid hsl(var(--foreground));
+  border-radius: 50%;
+  position: absolute;
+  left: 30%;
+}
+
+.excalidraw-rect {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid hsl(var(--foreground));
+  border-radius: 3px;
+  position: absolute;
+  right: 30%;
+}
+
+.excalidraw-arrow {
+  width: 24px;
+  height: 1.5px;
+  background: hsl(var(--primary));
+  position: absolute;
+  transform: rotate(-15deg);
+}
+
+.excalidraw-arrow::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: -2.5px;
+  border-top: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+  border-left: 5px solid hsl(var(--primary));
+}
+
+.slash-preview-slides {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  background: var(--muted);
+  border-radius: 6px;
+  border: 1px dashed var(--border);
+  gap: 4px;
+}
+
+.slide-item {
+  width: 32px;
+  height: 22px;
+  background: var(--background);
+  border: 1.5px solid var(--border);
+  border-radius: 3px;
+  opacity: 0.5;
+}
+
+.slide-item.active {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--primary) / 0.1);
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.slash-preview-code {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: #1e1e1e;
+  padding: 6px;
+  border-radius: 6px;
+  height: 48px;
+}
+
+.code-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 2px;
+}
+
+.code-dot.red {
+  background: #ff5f56;
+}
+.code-dot.yellow {
+  background: #ffbd2e;
+}
+.code-dot.green {
+  background: #27c93f;
+}
+
+.code-line {
+  height: 4px;
+  border-radius: 2px;
+  width: 60%;
+}
+
+.code-line.green {
+  background: #a9ff68;
+  width: 45%;
+}
+.code-line.blue {
+  background: #54b2ff;
+  width: 70%;
+}
+
+/* Favourite items */
+.notion-slash-item-favorite {
+  position: relative;
+}
+
+.notion-slash-item-favorite::after {
+  content: '★';
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ffb700;
+  font-size: 11px;
+}
+
+.dark .notion-slash-item-favorite::after {
+  color: #ffd260;
+}
+
+/* ── Full-page editor: reading typography ────
+   Body follows the user's size (--editor-body-size, 17 px by default), 1.75 line height,
+   in the warm body ink (long text), headings in the full foreground.
+   Rhythm: paragraphs about 18 px apart; headings get room above, little below.
+   H1–H2 in the display serif (H2 27 px), H3 in Inter. */
+.fullpage-editor {
+  font-size: var(--editor-body-size, 17px);
+  line-height: 1.75;
+}
+
+.fullpage-editor .ProseMirror,
+.fullpage-editor .tiptap {
+  font-size: var(--editor-body-size, 17px);
+  line-height: 1.75;
+  color: var(--body-ink, var(--foreground));
+  outline: none;
+  padding-inline-start: 0;
+}
+
+.fullpage-editor .ProseMirror p {
+  font-size: inherit;
+  line-height: inherit;
+  margin: 0 0 1.05em;
+  color: inherit;
+}
+
+.fullpage-editor .ProseMirror > :last-child {
+  margin-bottom: 0;
+}
+
+.fullpage-editor .ProseMirror h1,
+.fullpage-editor .ProseMirror h2,
+.fullpage-editor .ProseMirror h3 {
+  color: var(--foreground);
+  text-wrap: balance;
+}
+
+.fullpage-editor .ProseMirror h1 {
+  font-family: var(--font-heading);
+  font-size: 1.9em;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.018em;
+  margin: 1.3em 0 0.4em;
+}
+
+.fullpage-editor .ProseMirror h2 {
+  font-family: var(--font-heading);
+  font-size: 1.59em; /* 27 px at the default 17 px */
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 1.2em 0 0.37em;
+}
+
+.fullpage-editor .ProseMirror h3 {
+  font-family: var(--font-sans);
+  font-size: 1.0625em;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  margin: 1.35em 0 0.3em;
+}
+
+.fullpage-editor .ProseMirror > :is(h1, h2, h3):first-child {
+  margin-top: 0;
+}
+
+/* Lists: markers in the faint ink, items close together */
+.fullpage-editor .ProseMirror ul:not([data-type='taskList']),
+.fullpage-editor .ProseMirror ol {
+  font-size: inherit;
+  line-height: inherit;
+  list-style-position: outside;
+  padding-inline-start: 1.4em;
+  margin: 0 0 0.75em;
+}
+
+.fullpage-editor .ProseMirror ul:not([data-type='taskList']) {
+  list-style-type: disc;
+}
+
+.fullpage-editor .ProseMirror ol {
+  list-style-type: decimal;
+}
+
+.fullpage-editor .ProseMirror :is(ul:not([data-type='taskList']), ol) > li {
+  display: list-item;
+  margin-bottom: 0.2em;
+  padding-inline-start: 0.15em;
+}
+
+.fullpage-editor .ProseMirror :is(ul:not([data-type='taskList']), ol) > li::marker {
+  color: var(--faint-foreground, var(--muted-foreground));
+}
+
+.fullpage-editor .ProseMirror li :is(ul, ol) {
+  margin: 0.2em 0 0;
+}
+
+/* Task items keep their flex row (checkbox + text): no paragraph margins, checkbox centred on the first line. */
+.fullpage-editor .ProseMirror ul[data-type='taskList'] {
+  margin: 0 0 0.75em;
+}
+
+/* (In the live editor, task <li> have no data-type: select them through their list.) */
+.fullpage-editor .ProseMirror ul[data-type='taskList'] > li {
+  gap: 10px;
+  margin: 0 0 0.3em;
+}
+
+.fullpage-editor .ProseMirror ul[data-type='taskList'] > li > div > p {
+  margin: 0;
+}
+
+.fullpage-editor .ProseMirror ul[data-type='taskList'] li > label {
+  margin-top: calc((1.75em - 18px) / 2);
+}
+
+/* Sober checkboxes: an ink outline, filled with the ink once done (no accent colour). */
+.fullpage-editor .ProseMirror ul[data-type='taskList'] li > label input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid color-mix(in oklab, var(--foreground) 45%, transparent);
+  border-radius: 5px;
+}
+
+.fullpage-editor .ProseMirror ul[data-type='taskList'] li > label input[type='checkbox']:checked {
+  background: var(--foreground);
+  border-color: var(--foreground);
+}
+
+.fullpage-editor .ProseMirror ul[data-type='taskList'] li > label input[type='checkbox']::before {
+  box-shadow: inset 1em 1em var(--background);
+}
+
+.fullpage-editor .ProseMirror ul[data-type='taskList'] li[data-checked='true'] > div > p {
+  color: var(--muted-foreground);
+  text-decoration-color: color-mix(in oklab, var(--muted-foreground) 70%, transparent);
+}
+
+/* Warm highlight (default colour of the highlighter) */
+.fullpage-editor .ProseMirror mark {
+  background: oklch(0.92 0.045 68);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.dark .fullpage-editor .ProseMirror mark {
+  background: oklch(0.38 0.05 60);
+}
+
+/* Callouts: the quiet surface, 12 px radius, no rule; slightly smaller text */
+.fullpage-editor .ProseMirror .callout-block {
+  margin: 0 0 1.3em;
+}
+
+.fullpage-editor .ProseMirror .callout-block .callout-content {
+  font-size: 0.885em;
+  line-height: 1.6;
+}
+
+/* Tables: hairlines between rows only, 12 px grey headers, figures in mono */
+.fullpage-editor .ProseMirror .tableWrapper {
+  margin: 1.4em 0;
+}
+
+.fullpage-editor .ProseMirror :is(td, th) {
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  padding: 9px 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.fullpage-editor .ProseMirror th {
+  padding-block: 8px;
+  border-bottom-color: color-mix(in oklab, var(--foreground) 16%, transparent);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+
+.fullpage-editor .ProseMirror :is(td, th) p {
+  color: inherit;
+}
+
+.fullpage-editor .ProseMirror td.is-numeric {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fullpage-editor .ProseMirror li > p {
+  display: inline;
+  margin: 0;
+}
+
+/* Quotes: a quiet rule, the note's font, readable */
+.fullpage-editor .ProseMirror blockquote {
+  border-inline-start: 2px solid color-mix(in oklab, var(--foreground) 22%, transparent);
+  padding-inline-start: 1em;
+  font-size: 1em;
+  font-style: normal;
+  font-family: var(--note-font);
+  color: color-mix(in oklab, var(--foreground) 82%, transparent);
+  margin: 1em 0;
+}
+
+.fullpage-editor .ProseMirror blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* Code */
+.fullpage-editor .ProseMirror code {
+  font-size: 0.85em;
+}
+
+.fullpage-editor .ProseMirror pre {
+  margin: 1em 0;
+}
+
+.fullpage-editor .ProseMirror pre code {
+  font-size: 13px;
+}
+
+.fullpage-editor .ProseMirror hr {
+  margin: 2em 0;
+}
+
+.fullpage-editor .ProseMirror p.is-editor-empty:first-child::before {
+  color: var(--faint-foreground, var(--muted-foreground));
+  content: attr(data-placeholder);
+  float: inline-start;
+  height: 0;
+  pointer-events: none;
+}
+
+/* RTL headings: override serif editorial styles (Persian digits, bidi flow) */
+.fullpage-editor .ProseMirror h1[dir='rtl'],
+.fullpage-editor .ProseMirror h2[dir='rtl'],
+.fullpage-editor .ProseMirror h3[dir='rtl'],
+.fullpage-editor .tiptap h1[dir='rtl'],
+.fullpage-editor .tiptap h2[dir='rtl'],
+.fullpage-editor .tiptap h3[dir='rtl'],
+.fullpage-editor .ProseMirror .clip-article--rtl h1,
+.fullpage-editor .ProseMirror .clip-article--rtl h2,
+.fullpage-editor .ProseMirror .clip-article--rtl h3 {
+  direction: rtl !important;
+  text-align: right !important;
+  font-family: 'Vazirmatn', var(--font-sans), sans-serif !important;
+  letter-spacing: 0 !important;
+}
+
+/* ──────────────────────────────────────────────
+   SONNER TOASTS — Architectural Grid Styling
+   ────────────────────────────────────────────── */
+.memento-toast {
+  background: color-mix(in srgb, var(--card) 85%, transparent) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  color: var(--foreground) !important;
+  border: 1px solid var(--border) !important;
+  font-family: var(--font-sans) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--shadow-level-2) !important;
+  padding: 12px 16px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.memento-toast-success {
+  border-color: var(--primary) !important;
+}
+
+.memento-toast-error {
+  border-color: #fca5a5 !important;
+  /* Soft error red */
+}
+
+.memento-toast-info {
+  border-color: var(--ai-accent) !important;
+}
+
+/* ============================================
+   Touch and mobile styles
+   ============================================ */
+@media (max-width: 767px) {
+  /* Hide the desktop bubble menu and drag handle on mobile */
+  .notion-bubble-menu,
+  .drag-handle {
+    display: none !important;
+  }
+
+  /* A more comfortable editor on mobile */
+  .notion-editor.tiptap {
+    padding-bottom: calc(
+      120px + env(safe-area-inset-bottom, 0px)
+    ) !important; /* room for the toolbar */
+  }
+}
+
+/* The note inspector is a full-screen sheet on phones: the editor toolbar hides behind it. */
+@media (max-width: 767px) {
+  body.note-inspector-open .mobile-editor-toolbar-container {
+    display: none !important;
+  }
+}
+
+/* The publish dialog covers the screen: the editor's fixed toolbar must not sit on top of its footer. */
+body[data-publish-dialog] .mobile-editor-toolbar-container {
+  display: none !important;
+}
+
+/* Fixed mobile toolbar */
+.mobile-editor-toolbar-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 150;
+  height: calc(52px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: color-mix(in srgb, var(--popover) 90%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.05);
+  display: none;
+  animation: slide-up-toolbar 0.25s ease;
+}
+
+@keyframes slide-up-toolbar {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 767px) {
+  .mobile-editor-toolbar-container {
+    display: block;
+  }
+}
+
+.mobile-editor-toolbar-scroll {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  overflow-x: auto;
+  scrollbar-width: none; /* Firefox */
+  padding: 0 12px;
+}
+
+.mobile-editor-toolbar-scroll::-webkit-scrollbar {
+  display: none; /* Safari & Chrome */
+}
+
+.mobile-toolbar-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+  touch-action: manipulation;
+}
+
+.mobile-toolbar-btn:active {
+  background: var(--accent);
+  transform: scale(0.95);
+}
+
+.mobile-toolbar-btn.active {
+  background: hsl(var(--primary) / 0.15);
+  border-color: hsl(var(--primary) / 0.2);
+  color: hsl(var(--primary));
+}
+
+.mobile-toolbar-btn.highlight-btn {
+  background: hsl(var(--primary));
+  color: white;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px hsl(var(--primary) / 0.3);
+}
+
+.mobile-toolbar-btn.highlight-btn:active {
+  background: hsl(var(--primary) / 0.9);
+}
+
+/* Touch action sheet / bottom sheet */
+.mobile-action-sheet-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 200;
+  animation: fade-in-overlay 0.2s ease;
+}
+
+.mobile-action-sheet-content {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--popover);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.15);
+  padding: 16px;
+  z-index: 210;
+  animation: slide-up-sheet 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+@keyframes fade-in-overlay {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up-sheet {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.mobile-action-sheet-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  height: 20px;
+  margin-bottom: 12px;
+}
+
+.drag-indicator {
+  width: 36px;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+}
+
+.mobile-action-sheet-header .close-btn {
+  position: absolute;
+  right: 0;
+  top: -4px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--muted);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted-foreground);
+}
+
+.mobile-action-sheet-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mobile-action-sheet-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.section-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted-foreground);
+  margin: 0;
+}
+
+.action-tile-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 64px;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--foreground);
+  cursor: pointer;
+  transition: background 0.15s ease;
+  touch-action: manipulation;
+}
+
+.action-tile-btn:active {
+  background: var(--accent);
+}
+
+.format-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--foreground);
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+
+.format-pill-btn:active {
+  background: var(--accent);
+}
+
+/* Find & Replace highlights */
+.fr-match {
+  background-color: rgba(250, 204, 21, 0.35) !important;
+  border-radius: 2px;
+  color: inherit;
+}
+
+.fr-active {
+  background-color: rgba(249, 115, 22, 0.45) !important;
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.3);
+  color: inherit;
+}
+
+/* Multi-column layout — seamless like Notion, no boxes */
+.tiptap-columns {
+  display: flex !important;
+  gap: 24px !important;
+  margin: 8px 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: none !important;
+  border-radius: 0 !important;
+}
+
+.tiptap-column {
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: none !important;
+  overflow-wrap: break-word !important;
+  word-break: break-word !important;
+}
+
+.tiptap-column > *:first-child {
+  margin-top: 0;
+}
+.tiptap-column > *:last-child {
+  margin-bottom: 0;
+}
+.tiptap-column p {
+  margin: 4px 0;
+}
+
+/* ── Editor embedded blocks ── */
+/* Node views (structured view, link preview, callout, toggle…) style themselves with Tailwind utilities.
+   The unlayered ProseMirror rules above (table cells, paragraphs, links) would win over those utilities:
+   revert-layer hands these properties back to the component classes. */
+.notion-editor-wrapper .ProseMirror .structured-view-embed-container :is(table, th, td),
+.fullpage-editor .ProseMirror .structured-view-embed-container :is(table, th, td) {
+  margin: revert-layer;
+  padding: revert-layer;
+  border: revert-layer;
+  background: revert-layer;
+  font-weight: revert-layer;
+  text-align: revert-layer;
+  vertical-align: revert-layer;
+  table-layout: auto;
+  min-width: revert-layer;
+  font-size: revert-layer;
+  line-height: revert-layer;
+  color: revert-layer;
+}
+
+.notion-editor-wrapper .ProseMirror .structured-view-embed-container p,
+.fullpage-editor .ProseMirror .structured-view-embed-container p,
+.fullpage-editor .tiptap .structured-view-embed-container p,
+.fullpage-editor .ProseMirror .link-preview-block p,
+.fullpage-editor .tiptap .link-preview-block p,
+.notion-editor-wrapper .ProseMirror .link-preview-block p {
+  font-size: revert-layer !important;
+  line-height: revert-layer !important;
+  margin: revert-layer;
+  opacity: 1;
+}
+
+.notion-editor-wrapper .ProseMirror .link-preview-block a,
+.fullpage-editor .ProseMirror .link-preview-block a {
+  color: inherit;
+  text-decoration: revert-layer;
+}
+
+/* Callouts and toggles: no paragraph gap after the last line of the box. */
+.ProseMirror .callout-block .callout-content :is(p, ul, ol, blockquote, pre, h1, h2, h3):last-child,
+.ProseMirror .toggle-block .toggle-content :is(p, ul, ol, blockquote, pre, h1, h2, h3):last-child {
+  margin-bottom: 0 !important;
+}
+.ProseMirror
+  .callout-block
+  .callout-content
+  :is(p, ul, ol, blockquote, pre, h1, h2, h3):first-child,
+.ProseMirror .toggle-block .toggle-content :is(p, ul, ol, blockquote, pre, h1, h2, h3):first-child {
+  margin-top: 0 !important;
+}
+
+/* Multi-column layout: logical properties so the column rule follows the reading direction (fa, ar).
+   (`border: none` and `padding: 0` above already clear the physical left side.) */
+.tiptap-column {
+  border-inline-start: 1px solid var(--border) !important;
+  padding-inline-start: 24px !important;
+}
+.tiptap-column:first-child {
+  border-inline-start: none !important;
+  padding-inline-start: 0 !important;
+}
+
+/* "Structure the note" preview (AI tab): the editor's blocks, outside the editor. */
+.structure-preview [data-type='callout-block'] {
+  margin: 0.75rem 0;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.6rem;
+  background: var(--color-muted);
+  border-inline-start: 3px solid color-mix(in oklab, var(--color-muted-foreground) 45%, transparent);
+}
+.structure-preview [data-callout-type='tip'] {
+  border-inline-start-color: var(--color-primary);
+}
+.structure-preview [data-callout-type='warning'] {
+  border-inline-start-color: var(--color-warning, #b7791f);
+}
+.structure-preview [data-callout-type='success'] {
+  border-inline-start-color: var(--color-success, #2f855a);
+}
+.structure-preview [data-callout-type='danger'] {
+  border-inline-start-color: var(--color-destructive);
+}
+.structure-preview [data-type='callout-block'] > :first-child {
+  margin-top: 0;
+}
+.structure-preview [data-type='callout-block'] > :last-child {
+  margin-bottom: 0;
+}
+.structure-preview [data-type='columns'] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.structure-preview [data-type='toggle-block'] {
+  margin: 0.25rem 0 0.75rem;
+  padding-inline-start: 0.75rem;
+  border-inline-start: 1px solid var(--color-border);
+  opacity: 0.8;
+}
+.structure-preview [data-type='outline-block']::before {
+  content: '≡  ' attr(data-label);
+  display: block;
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.5rem;
+  background: var(--color-muted);
+  color: var(--color-muted-foreground);
+  font-size: 0.75rem;
+}
+.structure-preview ul[data-type='taskList'] {
+  list-style: none;
+  padding-inline-start: 0;
+}
+.structure-preview li[data-type='taskItem'] {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+.structure-preview li[data-type='taskItem']::before {
+  content: '';
+  flex: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 1px solid var(--color-muted-foreground);
+  border-radius: 0.2rem;
+  transform: translateY(0.1rem);
+}
+.structure-preview li[data-type='taskItem'][data-checked='true']::before {
+  background: var(--color-foreground);
+}
+.structure-preview li[data-type='taskItem'] > p {
+  margin: 0;
+}
+
+/* ─── Right-to-left interface, left-to-right content ───
+   A French or English title in the Persian/Arabic interface keeps its own direction: it is cut at
+   its END (« Introduction au calc… », not « …duction au calcul ») and its punctuation stays put,
+   while the column stays right-aligned. Utilities (text-center…) still win: this is in the base layer. */
+@layer base {
+  .truncate:dir(rtl) {
+    unicode-bidi: plaintext;
+    text-align: right;
+  }
+}
+
+/* Each paragraph of a note takes the direction of its own text: a Persian paragraph in a French
+   note (or the reverse) is right-aligned with its punctuation in place. The editor root is dir="auto". */
+@layer base {
+  .notion-editor :is(p, h1, h2, h3, h4, h5, h6, li, blockquote, td, th) {
+    unicode-bidi: plaintext;
+  }
+}
+
+/* Persian / Arabic digits: Vazirmatn's tabular figures give « ۱ » the width of « ۸ », which splits
+   « ۷۱ » into « ۷ ۱ ». Proportional figures there; columns of numbers stay readable. */
+:is([lang='fa'], [lang='ar']) .tabular-nums {
+  font-variant-numeric: normal !important;
+}
