@@ -1,5 +1,7 @@
 [![Memento: the notebook that finds what you forgot. memento-note.com](docs/banner.png)](https://memento-note.com)
 
+**English** · [Français](README.fr.md)
+
 # Memento – The notebook that finds what you forgot
 
 A notebook that searches by meaning and brings back your older notes while you write. Run it on your own
@@ -36,6 +38,10 @@ Without installing anything: [memento-note.com](https://memento-note.com).
 
 On your own computer, Memento runs in Docker, on Linux, on Windows and in WSL. The first build needs about
 4 GB of free memory, 10 GB of disk and, depending on the machine, 5 to 15 minutes. After that it starts in seconds.
+
+**The installation on video (2 min 39 s):**
+
+[<img src="docs/install-video.jpg" alt="Watch the installation video on YouTube" width="560">](https://youtu.be/qNw-sAuf6AA)
 
 ### Linux
 
@@ -155,6 +161,7 @@ A key only opens the notes of the person who created it.
 
 - 🌐 [Memento online](https://memento-note.com): the same Memento, hosted, updated and backed up for you.
   The free plan has unlimited notes. **Pro costs €9.90 a month** and includes the AI, with no key to manage.
+- 🎬 [Installation video](https://youtu.be/qNw-sAuf6AA)
 - 📚 [User guide](memento-note/content/help/README.md)
 - 🔌 [Connect Claude, Cursor or any MCP client](#connect-claude-cursor-or-any-mcp-client)
 - 💬 [Discussions](https://github.com/serameza/memento/discussions)
