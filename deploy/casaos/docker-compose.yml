@@ -1,60 +1,59 @@
 name: memento
 
 services:
-  # Runs for a second at each start, then stops: this is normal.
-  setup:
-    image: redis:7-alpine
-    restart: 'no'
+  # Creates the passwords the first time, then starts the database.
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    networks:
+      - memento
     entrypoint: ['/bin/sh', '-c']
     command:
       - |
         cd /secrets
-        for name in database session encryption tasks; do
-          [ -s $$name ] || od -An -N32 -tx1 /dev/urandom | tr -d ' \n' > $$name
-        done
-        chmod 444 *
+        umask 022
+        [ -s database ] || od -An -N32 -tx1 /dev/urandom | tr -d ' \n' > database
+        [ -s session ] || od -An -N32 -tx1 /dev/urandom | tr -d ' \n' > session
+        [ -s encryption ] || od -An -N32 -tx1 /dev/urandom | tr -d ' \n' > encryption
+        [ -s tasks ] || od -An -N32 -tx1 /dev/urandom | tr -d ' \n' > tasks
         chown 1001:1001 /data/uploads /data/backups
-    volumes:
-      - /DATA/AppData/memento/secrets:/secrets
-      - /DATA/AppData/memento/uploads:/data/uploads
-      - /DATA/AppData/memento/backups:/data/backups
-
-  postgres:
-    image: pgvector/pgvector:pg16
-    restart: unless-stopped
+        exec docker-entrypoint.sh postgres
     environment:
       POSTGRES_USER: memento
       POSTGRES_DB: memento
       POSTGRES_PASSWORD_FILE: /secrets/database
     volumes:
-      - /DATA/AppData/memento/secrets:/secrets:ro
+      - /DATA/AppData/memento/secrets:/secrets
       - /DATA/AppData/memento/database:/var/lib/postgresql/data
+      - /DATA/AppData/memento/uploads:/data/uploads
+      - /DATA/AppData/memento/backups:/data/backups
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U memento']
+      test: ['CMD-SHELL', 'pg_isready -U memento -h 127.0.0.1']
       interval: 5s
       timeout: 5s
       retries: 20
-    depends_on:
-      setup:
-        condition: service_completed_successfully
 
   redis:
     image: redis:7-alpine
     restart: unless-stopped
-    command: redis-server --appendonly yes
+    networks:
+      - memento
+    command: ['redis-server', '--appendonly', 'yes']
     volumes:
       - /DATA/AppData/memento/redis:/data
 
   app:
     image: ghcr.io/serameza/memento:1.0.2
     restart: unless-stopped
+    networks:
+      - memento
     entrypoint: ['/bin/sh', '-c']
     command:
       - |
-        export DATABASE_URL=postgresql://memento:$$(cat /secrets/database)@postgres:5432/memento
-        export NEXTAUTH_SECRET=$$(cat /secrets/session)
-        export MASTER_ENCRYPTION_KEY=$$(cat /secrets/encryption)
-        export CRON_SECRET=$$(cat /secrets/tasks)
+        export DATABASE_URL=postgresql://memento:`cat /secrets/database`@postgres:5432/memento
+        export NEXTAUTH_SECRET=`cat /secrets/session`
+        export MASTER_ENCRYPTION_KEY=`cat /secrets/encryption`
+        export CRON_SECRET=`cat /secrets/tasks`
         exec ./docker-entrypoint.sh
     environment:
       # Address people type in their browser, for the links in e-mails and published pages.
@@ -81,10 +80,12 @@ services:
   mcp:
     image: ghcr.io/serameza/memento-mcp:1.0.2
     restart: unless-stopped
+    networks:
+      - memento
     entrypoint: ['/bin/sh', '-c']
     command:
       - |
-        export DATABASE_URL=postgresql://memento:$$(cat /secrets/database)@postgres:5432/memento
+        export DATABASE_URL=postgresql://memento:`cat /secrets/database`@postgres:5432/memento
         exec /app/start.sh
     environment:
       APP_BASE_URL: http://app:3000
@@ -95,6 +96,10 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+
+networks:
+  memento:
+    name: memento
 
 x-casaos:
   id: com.memento-note.memento
