@@ -36,8 +36,9 @@ It is also in the app, behind the **?** at the bottom of the sidebar.
 
 Without installing anything: [memento-note.com](https://memento-note.com).
 
-On your own computer, Memento runs in Docker, on Linux, on Windows and in WSL. The first build needs about
-4 GB of free memory, 10 GB of disk and, depending on the machine, 5 to 15 minutes. After that it starts in seconds.
+On your own computer, Memento runs in Docker, on Linux, on Windows and in WSL. The images are downloaded ready to
+run, for PC processors (amd64): about 500 MB for Memento, plus PostgreSQL and Redis. On ARM, Memento is built on
+your machine: about 4 GB of free memory, 10 GB of disk and 5 to 15 minutes the first time.
 
 **The installation on video (2 min 39 s):**
 
@@ -80,7 +81,7 @@ The administrator manages the other accounts:
 - _Admin → Users_: add a person, give them a new password, make them an administrator, delete an account.
 - _Admin → Settings_: close sign-ups, so that only the administrator adds people.
 
-The setup script writes a `.env` file with random secrets, builds the images and starts everything. To use another
+The setup script writes a `.env` file with random secrets, downloads the images and starts everything. To use another
 address or port, say so the first time:
 
 ```bash
@@ -111,8 +112,11 @@ again from _Settings → Data_.
 
 ```bash
 git pull
-docker compose up -d --build
+docker compose pull
+docker compose up -d
 ```
+
+On ARM, or to run your own changes: `docker compose up -d --build`.
 
 The database is saved to the `backups` volume before each migration.
 

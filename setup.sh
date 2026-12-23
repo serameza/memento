@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Writes .env with random secrets (once), then builds and starts Memento.
+# Writes .env with random secrets (once), then downloads and starts Memento.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -27,7 +27,7 @@ else
   echo ".env written for ${url%/}"
 fi
 
-docker compose up -d --build
+docker compose up -d
 echo
 echo "Memento starts in a minute or two at $(sed -n 's/^NEXTAUTH_URL=//p' .env)"
 echo "Open it and create your account: the first account is the administrator."

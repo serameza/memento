@@ -30,7 +30,9 @@ services:
       timeout: 5s
       retries: 10
 
+  # Downloaded ready to run; built on your machine when no image exists for it, or with --build.
   app:
+    image: ${MEMENTO_IMAGE:-ghcr.io/serameza/memento}:${MEMENTO_VERSION:-latest}
     build: ./memento-note
     restart: unless-stopped
     env_file: .env
@@ -53,6 +55,7 @@ services:
   # MCP server: lets Claude, Cursor and other assistants work with your notes. Reached through the
   # app at <your address>/mcp, so it publishes no port of its own.
   mcp:
+    image: ${MEMENTO_IMAGE:-ghcr.io/serameza/memento}-mcp:${MEMENTO_VERSION:-latest}
     build: ./mcp-server
     restart: unless-stopped
     environment:

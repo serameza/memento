@@ -71,7 +71,7 @@ else {
 }
 
 $ErrorActionPreference = 'Continue'
-docker compose up -d --build
+docker compose up -d
 if ($LASTEXITCODE -ne 0) { Stop-Setup 'Memento could not start. Read the messages above.' }
 
 $address = ((Get-Content $envFile) -match '^NEXTAUTH_URL=') -replace '^NEXTAUTH_URL=', ''

@@ -37,9 +37,10 @@ d’écran, dans les mêmes 15 langues. Il est aussi dans l’application, derri
 
 Sans rien installer : [memento-note.com](https://memento-note.com).
 
-Sur votre propre ordinateur, Memento tourne dans Docker, sous Linux, sous Windows et dans WSL. La première construction
-demande environ 4 Go de mémoire libre, 10 Go de disque et, selon la machine, 5 à 15 minutes. Ensuite, il démarre en
-quelques secondes.
+Sur votre propre ordinateur, Memento tourne dans Docker, sous Linux, sous Windows et dans WSL. Les images se
+téléchargent prêtes à l’emploi, pour les processeurs de PC (amd64) : environ 500 Mo pour Memento, plus PostgreSQL et
+Redis. Sur ARM, Memento est construit sur votre machine : environ 4 Go de mémoire libre, 10 Go de disque et 5 à 15
+minutes la première fois.
 
 **L’installation en vidéo (2 min 39) :**
 
@@ -82,7 +83,7 @@ L’administrateur gère les autres comptes :
 - _Administration → Utilisateurs_ : ajouter une personne, lui donner un nouveau mot de passe, la nommer administrateur, supprimer un compte.
 - _Administration → Paramètres_ : fermer les inscriptions, pour que seul l’administrateur ajoute des personnes.
 
-Le script d’installation écrit un fichier `.env` avec des secrets tirés au hasard, construit les images et démarre le
+Le script d’installation écrit un fichier `.env` avec des secrets tirés au hasard, télécharge les images et démarre le
 tout. Pour utiliser une autre adresse ou un autre port, indiquez-le la première fois :
 
 ```bash
@@ -114,8 +115,11 @@ ses notes depuis _Paramètres → Données_.
 
 ```bash
 git pull
-docker compose up -d --build
+docker compose pull
+docker compose up -d
 ```
+
+Sur ARM, ou pour lancer vos propres modifications : `docker compose up -d --build`.
 
 La base de données est enregistrée dans le volume `backups` avant chaque migration.
 
