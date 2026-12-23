@@ -253,7 +253,9 @@ export function NoteDocumentInfoPanel({
       </section>
 
       <div className="border-t border-border px-4 pb-2 pt-3 empty:hidden">
-        <NoteEditorPropertiesPanel noteId={note.id} notebookId={note.notebookId} />
+        {!note._isShared && (
+          <NoteEditorPropertiesPanel noteId={note.id} notebookId={note.notebookId} />
+        )}
       </div>
     </div>
   )
@@ -416,7 +418,8 @@ export function NoteDocumentInfoPanel({
       {embedded ? (
         <div className="flex w-full flex-col">
           {infoContent}
-          {versionsContent}
+          {/* Versions of a shared note belong to its owner. */}
+          {!note._isShared && versionsContent}
         </div>
       ) : (
         <div className="flex w-full h-full flex-col bg-background overflow-hidden">

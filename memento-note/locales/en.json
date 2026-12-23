@@ -1553,7 +1553,8 @@
     "minutesAgo": "{count}m ago",
     "hoursAgo": "{count}h ago",
     "daysAgo": "{count}d ago",
-    "today": "Today"
+    "today": "Today",
+    "tomorrow": "Tomorrow"
   },
   "mcpSettings": {
     "title": "AI tools (MCP)",
@@ -4210,6 +4211,14 @@
     "openNotebookNamed": "Open notebook “{name}”",
     "noNotes": "No notes"
   },
+  "noteTabs": {
+    "label": "Open note tabs",
+    "actions": "Tab actions",
+    "close": "Close tab",
+    "closeNamed": "Close tab “{title}”",
+    "closeOthers": "Close other tabs",
+    "unavailable": "This note is no longer available"
+  },
   "sidebarNav": {
     "pinned": "Pinned",
     "recent": "Recent",
@@ -4219,7 +4228,7 @@
     "unpin": "Unpin",
     "collapseAll": "Collapse all",
     "open": "Open",
-    "openNewTab": "Open in a new tab",
+    "openNewTab": "Open in a new browser tab",
     "moveTo": "Move to…",
     "moveToTrash": "Move to trash",
     "noteActions": "Note actions",
@@ -4545,5 +4554,48 @@
       "exchange": "In and out",
       "setup": "Set up"
     }
+  },
+  "tasks": {
+    "title": "Tasks",
+    "description": "Every checkbox from your notes, in one place.",
+    "filtersLabel": "Filter tasks",
+    "filters": {
+      "todo": "To do",
+      "overdue": "Overdue",
+      "dated": "With a date",
+      "done": "Done"
+    },
+    "groups": {
+      "overdue": "Overdue",
+      "today": "Today",
+      "upcoming": "Upcoming",
+      "undated": "No date",
+      "done": "Done"
+    },
+    "search": "Search for a task",
+    "priority": "Priority",
+    "priorityIs": "Priority: {priority}",
+    "anyPriority": "All priorities",
+    "priorities": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "dueDate": "Due date",
+    "inAWeek": "In a week",
+    "removeDate": "Remove the date",
+    "editDetails": "Date and priority",
+    "layouts": {
+      "list": "List",
+      "calendar": "Calendar"
+    },
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "showMore": "Show {count} more",
+    "emptyTitle": "No tasks yet",
+    "emptyHint": "In a note, type “/” then choose “{command}”. Your tasks will appear here.",
+    "nothingHere": "No tasks here.",
+    "noteChanged": "The note changed in the meantime. The list has just been updated, please try again.",
+    "openNote": "Open the note “{title}”"
   }
 }

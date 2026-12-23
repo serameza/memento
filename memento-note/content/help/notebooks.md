@@ -156,6 +156,8 @@ Open the note, click the share icon and type the email of a person who has an ac
 
 They accept or decline from their notifications. The note then appears in their **Shared with me**. You can remove their access from the same window at any time.
 
+With **Edit**, they can change the title and the text. The labels, the notebook and deleting the note stay with you. With **View**, the note shows **Read Only** on their side.
+
 To show a note to someone without an account, [publish it](./publishing.md).
 
 ## Archive and trash

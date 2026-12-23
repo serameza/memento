@@ -54,3 +54,18 @@ De bel boven aan de zijbalk toont de volgende herinneringen en de herinneringen 
 <p>
   <img src="../../../public/help/notifications.webp" width="720" alt="Het paneel met meldingen">
 </p>
+
+## Al je taken
+
+**Taken** in de zijbalk verzamelt de selectievakjes uit al je notities, ook uit de notities die met jou zijn gedeeld.
+
+<p>
+  <img src="../../../public/help/tasks.webp" width="720" alt="De pagina Taken">
+</p>
+
+- Vink een taak hier af, dan is die ook in de notitie afgevinkt.
+- Klik op een taak om de notitie te openen.
+- Wijs een taak aan en klik op het kalenderpictogram om een datum en een prioriteit te geven. Hetzelfde pictogram staat in de notitie, aan het eind van elke taak.
+- Met de twee pictogrammen bovenaan wissel je tussen de lijst en de kalender.
+
+Typ <kbd>/</kbd> in een notitie en kies **Takenlijst** om een taak toe te voegen.

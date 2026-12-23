@@ -102,6 +102,7 @@ export function NoteContentArea() {
           content={state.content}
           onChange={(v: string) => actions.setContentImmediate(v)}
           onChangeImmediate={(v: string) => actions.setContentImmediate(v)}
+          readOnly={readOnly}
           className="min-h-[280px]"
           onImageUpload={uploadImageFile}
           noteId={note.id}
@@ -120,6 +121,7 @@ export function NoteContentArea() {
         content={state.content}
         onChange={actions.setContent}
         onChangeImmediate={actions.setContentImmediate}
+        readOnly={readOnly}
         className="min-h-[200px]"
         onImageUpload={uploadImageFile}
         noteId={note.id}

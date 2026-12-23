@@ -44,6 +44,7 @@ De cima para baixo, a barra lateral contém:
 - **Hoje:** sua página inicial.
 - **Caixa de entrada:** as notas que ainda não estão em um caderno.
 - **Lembretes:** as notas com data.
+- **Tarefas:** as caixas de seleção de todas as suas notas.
 - **Compartilhado comigo:** as notas que outras pessoas compartilharam com você. Esse item aparece quando alguém compartilha uma.
 - **Revisar:** os cartões para rever hoje.
 - **Quatro ícones pequenos:** Agentes, Conexões, Assistente e Labs.

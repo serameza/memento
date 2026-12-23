@@ -18,6 +18,7 @@ de révision et des pages web, avec l’IA seulement si vous le voulez.
 - **Memory Echo.** Pendant que vous écrivez, vos anciennes notes sur le même sujet s’affichent à côté de la page.
 - **Il répond à partir de vos notes.** Posez une question : la réponse arrive avec les notes d’où elle vient.
 - **Des carnets à votre façon.** En liste, en galerie, en tableau ou en kanban, avec des sous-carnets, des étiquettes et des rappels.
+- **Vos tâches au même endroit.** Toutes les cases à cocher de vos notes, avec une date et une priorité, en liste ou en calendrier.
 - **Il vous aide à retenir.** Des cartes de révision tirées de vos notes, avec répétition espacée.
 - **Il réfléchit avec vous.** Du brainstorming sur un canevas, des dessins, des schémas et des diapositives.
 - **Il publie.** Une note ou un carnet entier devient une page web.

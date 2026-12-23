@@ -7,6 +7,8 @@ import { useLanguage } from '@/lib/i18n'
 import { getNoteDisplayTitle } from '@/lib/note-preview'
 import { noteInNotebookPath } from '@/lib/navigation/open-note'
 import { moveNoteToNotebook } from '@/lib/navigation/note-actions'
+import { registerOpenNote } from '@/lib/navigation/leave-note'
+import { openNextNoteInSameTab, openNoteTab } from '@/lib/navigation/note-tabs'
 import { recordRecentNote } from '@/lib/navigation/recent-notes'
 import { useNoteEditorContext } from './note-editor-context'
 
@@ -18,22 +20,43 @@ function notebookListPath(notebookId: string | null | undefined): string {
   return `/home?${params.toString()}`
 }
 
-/** Every note shown in the full-page editor goes into the "Recent" history (sidebar, ⌘K). */
+/** Every note shown in the full-page editor goes into the "Recent" history (sidebar, ⌘K) and has its tab. */
 export function useRecordOpenedNote(enabled: boolean) {
   const { note } = useNoteEditorContext()
   useEffect(() => {
     if (!enabled) return
-    recordRecentNote({
+    const opened = {
       id: note.id,
       title: getNoteDisplayTitle(
         { title: note.title ?? null, content: note.content ?? '', type: note.type ?? 'text' },
         '',
       ),
       notebookId: note.notebookId ?? null,
-    })
+    }
+    recordRecentNote(opened)
+    openNoteTab(opened)
     // Only a different note is a new entry: later title or notebook edits update it in place.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [enabled, note.id])
+}
+
+/** The tabs save the note on screen before opening another one, like the header does. */
+export function useSaveBeforeTabChange(enabled: boolean) {
+  const { state, actions, readOnly } = useNoteEditorContext()
+  const latest = useRef({ state, actions })
+  latest.current = { state, actions }
+
+  useEffect(() => {
+    if (!enabled || readOnly) return
+    return registerOpenNote(async () => {
+      // A save is already running: wait for it, so the note is up to date if its tab is reopened.
+      const giveUpAt = Date.now() + 5000
+      while (latest.current.state.isSaving && Date.now() < giveUpAt) {
+        await new Promise((resolve) => window.setTimeout(resolve, 50))
+      }
+      return latest.current.actions.flushPendingEdits()
+    })
+  }, [enabled, readOnly])
 }
 
 /**
@@ -88,6 +111,15 @@ export function useEditorNoteNav() {
     [navigate],
   )
 
+  /** Previous / next: leafing through a notebook keeps the same tab instead of piling them up. */
+  const turnToNote = useCallback(
+    (noteId: string, notebookId: string | null) => {
+      openNextNoteInSameTab(note.id, noteId)
+      return openNote(noteId, notebookId)
+    },
+    [note.id, openNote],
+  )
+
   const openNotebook = useCallback(
     (notebookId: string | null) => navigate(notebookListPath(notebookId)),
     [navigate],
@@ -111,5 +143,5 @@ export function useEditorNoteNav() {
     [flush, note.id, note.notebookId, notebooks, router, t],
   )
 
-  return { openNote, openNotebook, moveCurrentNote }
+  return { openNote, turnToNote, openNotebook, moveCurrentNote }
 }

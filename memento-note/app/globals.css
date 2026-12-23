@@ -1128,6 +1128,93 @@ html.font-system * {
   text-decoration: line-through;
 }
 
+/* Date and priority of a task (components/tiptap-task-item-extension.ts): always there once set,
+   otherwise a calendar on the line under the pointer. */
+.notion-editor-wrapper .ProseMirror ul[data-type='taskList'] li > div {
+  min-width: 0;
+}
+
+.notion-editor-wrapper .ProseMirror .task-details {
+  --task-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528'/%3E%3C/svg%3E");
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  margin-block-start: 1px;
+  padding-inline: 6px;
+  border-radius: 6px;
+  color: var(--muted-foreground);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1;
+  user-select: none;
+  transition:
+    opacity 150ms ease-out,
+    background-color 150ms ease-out;
+}
+
+.notion-editor-wrapper .ProseMirror .task-details:hover {
+  background: var(--accent);
+  color: var(--foreground);
+}
+
+.notion-editor-wrapper .ProseMirror .task-details:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.notion-editor-wrapper .ProseMirror .task-details:not([data-priority=''])::before,
+.notion-editor-wrapper .ProseMirror .task-details[data-empty='true']::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  mask: var(--task-icon) center / contain no-repeat;
+}
+
+.notion-editor-wrapper .ProseMirror .task-details[data-priority='high']::before {
+  background: var(--destructive);
+}
+
+.notion-editor-wrapper .ProseMirror .task-details[data-priority='medium']::before {
+  background: var(--warning);
+}
+
+.notion-editor-wrapper .ProseMirror .task-details[data-overdue='true'] {
+  color: var(--destructive);
+}
+
+.notion-editor-wrapper .ProseMirror .task-details[data-empty='true'] {
+  --task-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 19h6M16 2v4M19 16v6M21 12.598V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.5M3 10h18M8 2v4'/%3E%3C/svg%3E");
+  opacity: 0;
+}
+
+/* The line itself, not the task above that holds it. */
+.notion-editor-wrapper
+  .ProseMirror[contenteditable='true']
+  li:hover:not(:has(li:hover))
+  > .task-details,
+.notion-editor-wrapper .ProseMirror[contenteditable='true'] .task-details:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .notion-editor-wrapper .ProseMirror[contenteditable='true'] .task-details[data-empty='true'] {
+    opacity: 0.6;
+  }
+}
+
+.notion-editor-wrapper .ProseMirror[contenteditable='false'] .task-details {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notion-editor-wrapper .ProseMirror .task-details {
+    transition: none;
+  }
+}
+
 /* --- Blockquote: a quiet rule, readable text (no italic grey wash) --- */
 .notion-editor-wrapper .ProseMirror blockquote {
   border-inline-start: 2px solid color-mix(in oklab, var(--foreground) 22%, transparent);
@@ -2369,6 +2456,10 @@ html.font-system * {
 
 .fullpage-editor .ProseMirror ul[data-type='taskList'] li > label {
   margin-top: calc((1.75em - 18px) / 2);
+}
+
+.fullpage-editor .notion-editor-wrapper .ProseMirror .task-details {
+  margin-block-start: 3px;
 }
 
 /* Sober checkboxes: an ink outline, filled with the ink once done (no accent colour). */

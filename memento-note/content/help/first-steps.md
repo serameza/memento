@@ -44,6 +44,7 @@ From top to bottom, the sidebar holds:
 - **Today:** your home page.
 - **Inbox:** notes that are not in a notebook yet.
 - **Reminders:** notes with a date.
+- **Tasks:** the checkboxes from all your notes.
 - **Shared with me:** notes other people have shared with you. It appears once someone shares one.
 - **Review:** the cards to go through today.
 - **Four small icons:** Agents, Connections, Assistant and Labs.

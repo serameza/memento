@@ -54,3 +54,18 @@ Die Glocke oben in der Seitenleiste zeigt die nächsten und die überfälligen E
 <p>
   <img src="../../../public/help/notifications.webp" width="720" alt="Der Bereich „Benachrichtigungen“">
 </p>
+
+## Alle Ihre Aufgaben
+
+**Aufgaben** in der Seitenleiste sammelt die Kontrollkästchen aus allen Ihren Notizen, auch aus den mit Ihnen geteilten.
+
+<p>
+  <img src="../../../public/help/tasks.webp" width="720" alt="Die Seite Aufgaben">
+</p>
+
+- Haken Sie eine Aufgabe hier ab, dann ist sie auch in ihrer Notiz abgehakt.
+- Klicken Sie auf eine Aufgabe, um ihre Notiz zu öffnen.
+- Zeigen Sie auf eine Aufgabe und klicken Sie auf das Kalendersymbol, um ihr ein Datum und eine Priorität zu geben. Dasselbe Symbol finden Sie in der Notiz am Ende jeder Aufgabe.
+- Die beiden Symbole oben wechseln zwischen Liste und Kalender.
+
+Um eine Aufgabe hinzuzufügen, geben Sie in einer Notiz <kbd>/</kbd> ein und wählen Sie **Aufgabenliste**.

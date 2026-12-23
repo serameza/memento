@@ -1546,7 +1546,8 @@
     "minutesAgo": "{count} minuten geleden",
     "hoursAgo": "{count} uur geleden",
     "daysAgo": "{count} dagen geleden",
-    "today": "Vandaag"
+    "today": "Vandaag",
+    "tomorrow": "Morgen"
   },
   "mcpSettings": {
     "title": "AI-tools (MCP)",
@@ -4203,6 +4204,14 @@
     "openNotebookNamed": "Notitieboek „{name}” openen",
     "noNotes": "Geen notities"
   },
+  "noteTabs": {
+    "label": "Tabbladen van geopende notities",
+    "actions": "Tabbladacties",
+    "close": "Tabblad sluiten",
+    "closeNamed": "Tabblad ‘{title}’ sluiten",
+    "closeOthers": "Andere tabbladen sluiten",
+    "unavailable": "Deze notitie is niet meer beschikbaar"
+  },
   "sidebarNav": {
     "pinned": "Vastgezet",
     "recent": "Recent",
@@ -4212,7 +4221,7 @@
     "unpin": "Losmaken",
     "collapseAll": "Alles samenvouwen",
     "open": "Openen",
-    "openNewTab": "Openen in nieuw tabblad",
+    "openNewTab": "Openen in een nieuw browsertabblad",
     "moveTo": "Verplaatsen naar…",
     "moveToTrash": "Naar de prullenbak",
     "noteActions": "Notitieacties",
@@ -4547,5 +4556,48 @@
       "exchange": "Erin en eruit",
       "setup": "Instellen"
     }
+  },
+  "tasks": {
+    "title": "Taken",
+    "description": "Alle selectievakjes uit je notities op één plek.",
+    "filtersLabel": "Taken filteren",
+    "filters": {
+      "todo": "Te doen",
+      "overdue": "Achterstallig",
+      "dated": "Met een datum",
+      "done": "Voltooid"
+    },
+    "groups": {
+      "overdue": "Achterstallig",
+      "today": "Vandaag",
+      "upcoming": "Binnenkort",
+      "undated": "Zonder datum",
+      "done": "Voltooid"
+    },
+    "search": "Een taak zoeken",
+    "priority": "Prioriteit",
+    "priorityIs": "Prioriteit: {priority}",
+    "anyPriority": "Alle prioriteiten",
+    "priorities": {
+      "high": "Hoog",
+      "medium": "Gemiddeld",
+      "low": "Laag"
+    },
+    "dueDate": "Einddatum",
+    "inAWeek": "Over een week",
+    "removeDate": "Datum verwijderen",
+    "editDetails": "Datum en prioriteit",
+    "layouts": {
+      "list": "Lijst",
+      "calendar": "Kalender"
+    },
+    "previousMonth": "Vorige maand",
+    "nextMonth": "Volgende maand",
+    "showMore": "Nog {count} tonen",
+    "emptyTitle": "Nog geen taken",
+    "emptyHint": "Typ in een notitie “/” en kies “{command}”. Je taken verschijnen dan hier.",
+    "nothingHere": "Geen taken hier.",
+    "noteChanged": "De notitie is ondertussen gewijzigd. De lijst is zojuist bijgewerkt, probeer het opnieuw.",
+    "openNote": "De notitie “{title}” openen"
   }
 }

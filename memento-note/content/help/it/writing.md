@@ -10,6 +10,16 @@ Testo, attività, tabelle, immagini, grafici e link tra le note, tutto nella ste
 
 Non c'è nulla da salvare a mano: Memento conserva ciò che scrivi man mano. La parola **Salvato** in cima alla nota lo conferma.
 
+## Tenere aperte più note
+
+Su un computer, ogni nota che apri mantiene la sua scheda sopra il testo. Basta un clic per passare da una nota all’altra.
+
+- Chiudi una scheda con la crocetta o con il tasto centrale del mouse. La nota non viene eliminata.
+- Trascina una scheda per spostarla.
+- Fai clic con il tasto destro su una scheda, poi su **Chiudi le altre schede**, per tenere solo quella.
+
+Le schede compaiono quando sono aperte due note. Memento ne conserva fino a 12, in questo browser.
+
 ## Aggiungere un blocco
 
 Digita <kbd>/</kbd> su una riga vuota per aprire l'elenco dei blocchi.

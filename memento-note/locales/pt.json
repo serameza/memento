@@ -1546,7 +1546,8 @@
     "minutesAgo": "{count} minutos atrás",
     "hoursAgo": "{count} horas atrás",
     "daysAgo": "{count} dias atrás",
-    "today": "Hoje"
+    "today": "Hoje",
+    "tomorrow": "Amanhã"
   },
   "mcpSettings": {
     "title": "Ferramentas de IA (MCP)",
@@ -4203,6 +4204,14 @@
     "openNotebookNamed": "Abrir o caderno «{name}»",
     "noNotes": "Sem notas"
   },
+  "noteTabs": {
+    "label": "Abas das notas abertas",
+    "actions": "Ações da aba",
+    "close": "Fechar aba",
+    "closeNamed": "Fechar a aba “{title}”",
+    "closeOthers": "Fechar as outras abas",
+    "unavailable": "Esta nota não está mais disponível"
+  },
   "sidebarNav": {
     "pinned": "Fixadas",
     "recent": "Recentes",
@@ -4212,7 +4221,7 @@
     "unpin": "Desafixar",
     "collapseAll": "Recolher tudo",
     "open": "Abrir",
-    "openNewTab": "Abrir em uma nova guia",
+    "openNewTab": "Abrir em uma nova aba do navegador",
     "moveTo": "Mover para…",
     "moveToTrash": "Mover para a lixeira",
     "noteActions": "Ações da nota",
@@ -4547,5 +4556,48 @@
       "exchange": "Entrada e saída",
       "setup": "Configurar"
     }
+  },
+  "tasks": {
+    "title": "Tarefas",
+    "description": "Todas as caixas de seleção das suas notas em um só lugar.",
+    "filtersLabel": "Filtrar as tarefas",
+    "filters": {
+      "todo": "A fazer",
+      "overdue": "Atrasadas",
+      "dated": "Com data",
+      "done": "Concluídas"
+    },
+    "groups": {
+      "overdue": "Atrasadas",
+      "today": "Hoje",
+      "upcoming": "Próximas",
+      "undated": "Sem data",
+      "done": "Concluídas"
+    },
+    "search": "Buscar uma tarefa",
+    "priority": "Prioridade",
+    "priorityIs": "Prioridade: {priority}",
+    "anyPriority": "Todas as prioridades",
+    "priorities": {
+      "high": "Alta",
+      "medium": "Média",
+      "low": "Baixa"
+    },
+    "dueDate": "Data limite",
+    "inAWeek": "Em uma semana",
+    "removeDate": "Remover a data",
+    "editDetails": "Data e prioridade",
+    "layouts": {
+      "list": "Lista",
+      "calendar": "Calendário"
+    },
+    "previousMonth": "Mês anterior",
+    "nextMonth": "Próximo mês",
+    "showMore": "Ver mais {count}",
+    "emptyTitle": "Nenhuma tarefa por enquanto",
+    "emptyHint": "Em uma nota, digite “/” e escolha “{command}”. Suas tarefas aparecerão aqui.",
+    "nothingHere": "Nenhuma tarefa aqui.",
+    "noteChanged": "A nota mudou nesse meio-tempo. A lista acabou de ser atualizada, tente novamente.",
+    "openNote": "Abrir a nota “{title}”"
   }
 }

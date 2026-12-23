@@ -14,7 +14,6 @@ import Highlight from '@tiptap/extension-highlight'
 import Image from '@tiptap/extension-image'
 import TextAlign from '@tiptap/extension-text-align'
 import TaskList from '@tiptap/extension-task-list'
-import TaskItem from '@tiptap/extension-task-item'
 import { Table } from '@tiptap/extension-table'
 import { TableRow } from '@tiptap/extension-table-row'
 import { TableCell } from '@tiptap/extension-table-cell'
@@ -54,6 +53,14 @@ import { BlockActionMenu } from './block-action-menu'
 import { SmartPasteMenu } from './smart-paste-menu'
 import { SmartPasteExtendedMenu } from './smart-paste-extended-menu'
 import { MobileEditorToolbar } from './mobile-editor-toolbar'
+import {
+  TaskItemWithDetails,
+  type DescribeTask,
+  type TaskDetailsRequest,
+} from './tiptap-task-item-extension'
+import { TaskDetailsForm } from './tasks/task-details-form'
+import { Popover, PopoverAnchor, PopoverContent } from './ui/popover'
+import { dayFromNow, formatDueDay } from '@/lib/tasks/format-due'
 import { MobileActionSheet } from './mobile-action-sheet'
 import { globalDragHandleExtensions } from '@/lib/editor/global-drag-handle-extension'
 import { resolveBlockAtDragHandle } from '@/lib/editor/block-at-drag-handle'
@@ -150,6 +157,8 @@ interface RichTextEditorProps {
   noteTitle?: string
   /** Source URL of the clip, used to set the direction of right-to-left lists explicitly */
   sourceUrl?: string | null
+  /** The text can be read and copied, not changed; nothing is reported to the parent. */
+  readOnly?: boolean
 }
 
 type SlashItem = {
@@ -672,6 +681,7 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
       notebookId,
       noteTitle,
       sourceUrl,
+      readOnly = false,
     },
     ref,
   ) {
@@ -706,6 +716,15 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
     const [isMobile, setIsMobile] = useState(false)
     const [actionSheetOpen, setActionSheetOpen] = useState(false)
     const [showFindReplace, setShowFindReplace] = useState(false)
+    const [taskDetails, setTaskDetails] = useState<TaskDetailsRequest | null>(null)
+    const describeTaskRef = useRef<DescribeTask>(() => ({ label: '', title: '', overdue: false }))
+    describeTaskRef.current = ({ due, priority }) => ({
+      label: due ? formatDueDay(due, language, t('time.tomorrow')) : '',
+      title: priority
+        ? t('tasks.priorityIs', { priority: t(`tasks.priorities.${priority}`) })
+        : t('tasks.editDetails'),
+      overdue: due !== null && due < dayFromNow(0),
+    })
     const [linkPreviewUrl, setLinkPreviewUrl] = useState<string | null>(null)
 
     useEffect(() => {
@@ -921,7 +940,14 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
         CustomImage.configure({ inline: false, allowBase64: true }),
         TextAlign.configure({ types: ['heading', 'paragraph', 'image'] }),
         TaskList,
-        TaskItem.configure({ nested: true }),
+        TaskItemWithDetails.configure({
+          nested: true,
+          // The task's own words: the default is an English sentence, which also made a note that
+          // starts with a Persian or Arabic list read left to right.
+          a11y: { checkboxLabel: (node) => node.firstChild?.textContent || t('editor.taskList') },
+          onOpenDetails: setTaskDetails,
+          describe: (details) => describeTaskRef.current(details),
+        }),
         Table.configure({ resizable: true }),
         TableRow,
         TableHeader,
@@ -973,6 +999,7 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
         }),
       ],
       content: content || '',
+      editable: !readOnly,
       immediatelyRender: false,
       shouldRerenderOnTransaction: false,
       editorProps: {
@@ -1099,7 +1126,7 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
       },
       onUpdate: ({ editor: e, transaction }) => {
         // Block ids added on open are not a user edit: do not mark the note as modified.
-        if (transaction.getMeta(UNIQUE_ID_INIT_META)) return
+        if (transaction.getMeta(UNIQUE_ID_INIT_META) || !e.isEditable) return
         // Image removed → immediate parent sync so a stale content prop cannot resurrect it
         if (transaction.docChanged && (lastEmittedContent.current || '').includes('<img')) {
           const html = e.getHTML()
@@ -1110,7 +1137,6 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
         }
         // Debounced getHTML() — avoids traversing the whole doc on every keystroke
         emitContentChangeDebounced(e)
-        if (!e.isEditable) return
         const { from, empty } = e.state.selection
         if (!empty) return
         const start = Math.max(0, from - 80)
@@ -1840,7 +1866,7 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
           </BubbleMenu>
         )}
 
-        {editor && (
+        {editor && !readOnly && (
           <SlashCommandMenu
             editor={editor}
             onInsertImage={imageInsert.requestInsert}
@@ -1849,9 +1875,34 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
           />
         )}
 
-        <EditorBlockDragHandle editor={editor} onOpenMenu={openBlockActionMenu} />
+        {!readOnly && <EditorBlockDragHandle editor={editor} onOpenMenu={openBlockActionMenu} />}
 
         <EditorContent editor={editor} />
+
+        {editor && taskDetails && (
+          <Popover open onOpenChange={(open) => !open && setTaskDetails(null)}>
+            <PopoverAnchor
+              virtualRef={{ current: { getBoundingClientRect: () => taskDetails.rect } }}
+            />
+            <PopoverContent align="start" className="w-auto max-w-[calc(100vw-2rem)]">
+              <TaskDetailsForm
+                due={taskDetails.due}
+                priority={taskDetails.priority}
+                onChange={(change) => {
+                  const node = editor.state.doc.nodeAt(taskDetails.pos)
+                  if (node?.type.name !== 'taskItem') return setTaskDetails(null)
+                  setTaskDetails({ ...taskDetails, ...change })
+                  editor.view.dispatch(
+                    editor.state.tr.setNodeMarkup(taskDetails.pos, undefined, {
+                      ...node.attrs,
+                      ...change,
+                    }),
+                  )
+                }}
+              />
+            </PopoverContent>
+          </Popover>
+        )}
 
         {editor && showFindReplace && (
           <FindReplaceBar editor={editor} onClose={() => setShowFindReplace(false)} />
@@ -1961,7 +2012,7 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
           />
         )}
 
-        {editor && isMobile && (
+        {editor && isMobile && !readOnly && (
           <MobileEditorToolbar editor={editor} onOpenActionSheet={() => setActionSheetOpen(true)} />
         )}
 

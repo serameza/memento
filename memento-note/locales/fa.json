@@ -1546,7 +1546,8 @@
     "minutesAgo": "{count} دقیقه پیش",
     "hoursAgo": "{count} ساعت پیش",
     "daysAgo": "{count} روز پیش",
-    "today": "امروز"
+    "today": "امروز",
+    "tomorrow": "فردا"
   },
   "mcpSettings": {
     "title": "ابزارهای هوش مصنوعی (MCP)",
@@ -4203,6 +4204,14 @@
     "openNotebookNamed": "باز کردن دفترچه «{name}»",
     "noNotes": "بدون یادداشت"
   },
+  "noteTabs": {
+    "label": "برگه‌های یادداشت‌های باز",
+    "actions": "عملیات برگه",
+    "close": "بستن برگه",
+    "closeNamed": "بستن برگهٔ «{title}»",
+    "closeOthers": "بستن برگه‌های دیگر",
+    "unavailable": "این یادداشت دیگر در دسترس نیست"
+  },
   "sidebarNav": {
     "pinned": "سنجاق‌شده‌ها",
     "recent": "اخیر",
@@ -4212,7 +4221,7 @@
     "unpin": "برداشتن سنجاق",
     "collapseAll": "بستن همه",
     "open": "باز کردن",
-    "openNewTab": "باز کردن در برگه جدید",
+    "openNewTab": "باز کردن در برگهٔ جدید مرورگر",
     "moveTo": "انتقال به…",
     "moveToTrash": "انتقال به سطل زباله",
     "noteActions": "عملیات یادداشت",
@@ -4547,5 +4556,48 @@
       "exchange": "تبادل با بیرون",
       "setup": "تنظیم و راه‌اندازی"
     }
+  },
+  "tasks": {
+    "title": "کارها",
+    "description": "همهٔ چک‌باکس‌های یادداشت‌های شما، یک‌جا.",
+    "filtersLabel": "فیلتر کارها",
+    "filters": {
+      "todo": "برای انجام",
+      "overdue": "عقب‌افتاده",
+      "dated": "دارای تاریخ",
+      "done": "انجام‌شده"
+    },
+    "groups": {
+      "overdue": "عقب‌افتاده",
+      "today": "امروز",
+      "upcoming": "پیش رو",
+      "undated": "بدون تاریخ",
+      "done": "انجام‌شده"
+    },
+    "search": "جستجوی یک کار",
+    "priority": "اولویت",
+    "priorityIs": "اولویت: {priority}",
+    "anyPriority": "همهٔ اولویت‌ها",
+    "priorities": {
+      "high": "بالا",
+      "medium": "متوسط",
+      "low": "پایین"
+    },
+    "dueDate": "مهلت",
+    "inAWeek": "یک هفتهٔ دیگر",
+    "removeDate": "حذف تاریخ",
+    "editDetails": "تاریخ و اولویت",
+    "layouts": {
+      "list": "فهرست",
+      "calendar": "تقویم"
+    },
+    "previousMonth": "ماه قبل",
+    "nextMonth": "ماه بعد",
+    "showMore": "نمایش {count} مورد دیگر",
+    "emptyTitle": "هنوز کاری وجود ندارد",
+    "emptyHint": "در یک یادداشت «/» را تایپ کنید و سپس «{command}» را انتخاب کنید. کارهای شما اینجا نمایش داده می‌شوند.",
+    "nothingHere": "اینجا کاری نیست.",
+    "noteChanged": "یادداشت در این فاصله تغییر کرده است. فهرست همین حالا به‌روز شد، دوباره امتحان کنید.",
+    "openNote": "باز کردن یادداشت «{title}»"
   }
 }

@@ -94,6 +94,8 @@ export interface Note {
   publishedAt?: Date | null
   /** Virtual field set by the server: true when the note is shared with the current user */
   _isShared?: boolean
+  /** Avec `_isShared` : droit donné par le propriétaire de la note */
+  _sharePermission?: 'view' | 'edit'
 }
 
 export interface NoteHistoryEntry {

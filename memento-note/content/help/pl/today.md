@@ -54,3 +54,18 @@ Dzwonek na górze paska bocznego pokazuje najbliższe przypomnienia oraz zaległ
 <p>
   <img src="../../../public/help/notifications.webp" width="720" alt="Panel powiadomień">
 </p>
+
+## Wszystkie Twoje zadania
+
+**Zadania** na pasku bocznym zbierają pola wyboru ze wszystkich Twoich notatek, także z tych, które Ci udostępniono.
+
+<p>
+  <img src="../../../public/help/tasks.webp" width="720" alt="Strona Zadania">
+</p>
+
+- Zaznacz zadanie tutaj, a będzie zaznaczone także w notatce.
+- Kliknij zadanie, aby otworzyć jego notatkę.
+- Wskaż zadanie i kliknij ikonę kalendarza, aby nadać mu datę i priorytet. Ta sama ikona jest w notatce, na końcu każdego zadania.
+- Dwie ikony u góry przełączają między listą a kalendarzem.
+
+Aby dodać zadanie, wpisz <kbd>/</kbd> w notatce i wybierz **Lista zadań**.

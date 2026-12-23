@@ -156,6 +156,8 @@ _Benötigt KI._ Klicken Sie auf das Symbol mit dem Funkelstern neben **Notizbüc
 
 Die Person nimmt in ihren Benachrichtigungen an oder lehnt ab. Die Notiz erscheint dann bei ihr unter **Mit mir geteilt**. Im selben Fenster können Sie ihr den Zugriff jederzeit entziehen.
 
+Mit **Bearbeiten** kann die Person den Titel und den Text ändern. Die Etiketten, das Notizbuch und das Löschen bleiben bei Ihnen. Mit **Ansehen** zeigt die Notiz bei ihr den Hinweis **Schreibgeschützt**.
+
 Um eine Notiz jemandem ohne Konto zu zeigen, [veröffentlichen Sie sie](./publishing.md).
 
 ## Archiv und Papierkorb

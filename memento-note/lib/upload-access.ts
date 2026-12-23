@@ -75,7 +75,7 @@ export async function canAccessUploadedNoteImage(
 
     if (!userId) return false
 
-    // 4) Private note owned by user embeds this URL
+    // 4) Private note of the user, or shared with them, embeds this URL
     return noteContainsImage({ imagePath, filename, userId })
   }
 
@@ -157,7 +157,16 @@ async function noteContainsImage(opts: {
     ],
   }
   if (opts.isPublic) where.isPublic = true
-  if (opts.userId) where.userId = opts.userId
+  if (opts.userId) {
+    where.AND = [
+      {
+        OR: [
+          { userId: opts.userId },
+          { shares: { some: { userId: opts.userId, status: 'accepted' } } },
+        ],
+      },
+    ]
+  }
 
   const row = await prisma.note.findFirst({
     where,

@@ -10,6 +10,16 @@ Text, tasks, tables, images, charts and links between notes, all on the same pag
 
 There is nothing to save by hand: Memento keeps what you type as you go. The word **Saved** at the top of the note confirms it.
 
+## Keep several notes open
+
+On a computer, every note you open keeps its tab above the text. One click takes you from one note to another.
+
+- Close a tab with its cross or a middle click. The note itself is not deleted.
+- Drag a tab to move it.
+- Right-click a tab, then **Close other tabs**, to keep only that one.
+
+The tabs appear once two notes are open. Memento keeps up to 12, in this browser.
+
 ## Add a block
 
 Type <kbd>/</kbd> on an empty line to open the list of blocks.

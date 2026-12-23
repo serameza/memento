@@ -10,6 +10,16 @@ Texto, tarefas, tabelas, imagens, gráficos e links entre notas, tudo na mesma p
 
 Você não precisa salvar nada manualmente: o Memento guarda o que você digita à medida que escreve. A palavra **Salvo**, no alto da nota, confirma isso.
 
+## Manter várias notas abertas
+
+No computador, cada nota que você abre mantém a sua aba acima do texto. Um clique basta para passar de uma nota a outra.
+
+- Feche uma aba com o X ou com o botão do meio do mouse. A nota em si não é excluída.
+- Arraste uma aba para movê-la.
+- Clique com o botão direito em uma aba e depois em **Fechar as outras abas** para manter apenas ela.
+
+As abas aparecem quando duas notas estão abertas. O Memento guarda até 12, neste navegador.
+
 ## Adicionar um bloco
 
 Digite <kbd>/</kbd> em uma linha vazia para abrir a lista de blocos.

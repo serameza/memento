@@ -78,6 +78,8 @@ export function NoteEditorFullPage({ onClose }: NoteEditorFullPageProps) {
   const { placement: echoPlacement, articleShift } = useEchoPlacement(scrollRootRef, articleRef)
   // Memory Echo is on screen whatever the inspector shows, except when it already lists the
   // related notes ("Connexions" tab): never hidden for good by a panel left open.
+  // Labels and attached files of a shared note belong to its owner.
+  const ownsNote = !note._isShared
   const showEcho = !readOnly && !(state.inspectorOpen && state.inspectorTab === 'connections')
   const [scrolled, setScrolled] = useState(false)
   const [coverPickerOpen, setCoverPickerOpen] = useState(false)
@@ -141,7 +143,7 @@ export function NoteEditorFullPage({ onClose }: NoteEditorFullPageProps) {
           <NoteEditorToolbar
             mode="fullPage"
             onClose={onClose}
-            onToggleAttachments={() => setUploadTrigger((v) => v + 1)}
+            onToggleAttachments={ownsNote ? () => setUploadTrigger((v) => v + 1) : undefined}
             attachmentsCount={attachmentsCount}
             scrolled={scrolled}
             onAddCover={canAddCover ? () => setCoverPickerOpen(true) : undefined}
@@ -243,7 +245,7 @@ export function NoteEditorFullPage({ onClose }: NoteEditorFullPageProps) {
                       <span className="max-w-[16rem] truncate" dir="auto">
                         {label}
                       </span>
-                      {!readOnly && (
+                      {!readOnly && ownsNote && (
                         <button
                           type="button"
                           onClick={() => actions.handleRemoveLabel(label)}
@@ -257,7 +259,7 @@ export function NoteEditorFullPage({ onClose }: NoteEditorFullPageProps) {
                     </span>
                   )
                 })}
-                {!readOnly && (
+                {!readOnly && ownsNote && (
                   <GhostTags
                     className="mt-0 min-h-0"
                     suggestions={state.filteredSuggestions}
@@ -267,7 +269,7 @@ export function NoteEditorFullPage({ onClose }: NoteEditorFullPageProps) {
                     onDismissTag={actions.handleDismissGhostTag}
                   />
                 )}
-                {!readOnly && (
+                {!readOnly && ownsNote && (
                   <LabelManager
                     existingLabels={state.labels}
                     onUpdate={actions.setLabels}
@@ -288,12 +290,14 @@ export function NoteEditorFullPage({ onClose }: NoteEditorFullPageProps) {
               <div className="mt-8 w-full space-y-8">
                 <NoteContentArea />
 
-                <NoteAttachments
-                  noteId={note.id}
-                  onOpenDocQA={(att) => setDocQAAttachment(att)}
-                  onCountChange={setAttachmentsCount}
-                  triggerUpload={uploadTrigger}
-                />
+                {ownsNote && (
+                  <NoteAttachments
+                    noteId={note.id}
+                    onOpenDocQA={(att) => setDocQAAttachment(att)}
+                    onCountChange={setAttachmentsCount}
+                    triggerUpload={uploadTrigger}
+                  />
+                )}
 
                 {/* Memory Echo on a phone: pill above the bottom toolbar. */}
                 {showEcho && echoPlacement === 'floating' && (
@@ -361,16 +365,20 @@ export function NoteEditorFullPage({ onClose }: NoteEditorFullPageProps) {
               noteContent={state.content}
               noteImages={state.allImages}
               noteId={note.id}
-              onApplyToNote={(nc: string, options?: { asRichText?: boolean }) => {
-                actions.setPreviousContentForCopilot(state.content)
-                if (options?.asRichText) {
-                  // Markdown → rich text: one atomic switch out of markdown
-                  actions.convertToRichText(nc)
-                } else {
-                  actions.setContent(nc)
-                  if (state.isMarkdown) actions.setShowMarkdownPreview(true)
-                }
-              }}
+              onApplyToNote={
+                readOnly
+                  ? undefined
+                  : (nc: string, options?: { asRichText?: boolean }) => {
+                      actions.setPreviousContentForCopilot(state.content)
+                      if (options?.asRichText) {
+                        // Markdown → rich text: one atomic switch out of markdown
+                        actions.convertToRichText(nc)
+                      } else {
+                        actions.setContent(nc)
+                        if (state.isMarkdown) actions.setShowMarkdownPreview(true)
+                      }
+                    }
+              }
               onUndoLastAction={
                 state.previousContentForCopilot !== null
                   ? () => {

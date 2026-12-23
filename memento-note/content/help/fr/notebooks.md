@@ -156,6 +156,8 @@ Ouvrez la note, cliquez sur l’icône de partage et saisissez l’e-mail d’un
 
 La personne accepte ou refuse depuis ses notifications. La note apparaît ensuite chez elle dans **Partagées avec moi**. Vous pouvez lui retirer l’accès à tout moment, depuis la même fenêtre.
 
+Avec **Éditer**, elle peut changer le titre et le texte. Les étiquettes, le carnet et la suppression restent entre vos mains. Avec **Lire**, la note porte la mention **Lecture seule** chez elle.
+
 Pour montrer une note à quelqu’un qui n’a pas de compte, [publiez-la](./publishing.md).
 
 ## Archives et corbeille

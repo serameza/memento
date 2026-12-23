@@ -54,3 +54,18 @@ La campanella in cima alla barra laterale mostra i prossimi promemoria e quelli 
 <p>
   <img src="../../../public/help/notifications.webp" width="720" alt="Il pannello delle notifiche">
 </p>
+
+## Tutte le tue attività
+
+**Attività**, nella barra laterale, riunisce le caselle di tutte le tue note, comprese quelle condivise con te.
+
+<p>
+  <img src="../../../public/help/tasks.webp" width="720" alt="La pagina Attività">
+</p>
+
+- Spunta un'attività qui e risulterà spuntata anche nella sua nota.
+- Fai clic su un'attività per aprire la sua nota.
+- Passa il mouse su un'attività e fai clic sull'icona del calendario per darle una data e una priorità. La stessa icona si trova nella nota, alla fine di ogni attività.
+- Le due icone in alto passano dall'elenco al calendario.
+
+Per aggiungere un'attività, digita <kbd>/</kbd> in una nota e scegli **Elenco attività**.

@@ -28,7 +28,7 @@ function overlayIsOpen(): boolean {
 export function NotePrevNext() {
   const { t } = useLanguage()
   const { note } = useNoteEditorContext()
-  const { openNote } = useEditorNoteNav()
+  const { turnToNote } = useEditorNoteNav()
   const { data: index } = useNoteNavIndex()
 
   const { prev, next, count } = useMemo(() => {
@@ -50,8 +50,8 @@ export function NotePrevNext() {
 
   const target = useRef<{ prev: typeof prev; next: typeof next }>({ prev, next })
   target.current = { prev, next }
-  const openRef = useRef(openNote)
-  openRef.current = openNote
+  const openRef = useRef(turnToNote)
+  openRef.current = turnToNote
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -81,7 +81,7 @@ export function NotePrevNext() {
         aria-label={prevLabel}
         aria-keyshortcuts="Alt+ArrowUp"
         disabled={!prev}
-        onClick={() => prev && void openNote(prev.id, prev.notebookId)}
+        onClick={() => prev && void turnToNote(prev.id, prev.notebookId)}
         className={btn}
       >
         <ChevronUp className="size-4" aria-hidden />
@@ -92,7 +92,7 @@ export function NotePrevNext() {
         aria-label={nextLabel}
         aria-keyshortcuts="Alt+ArrowDown"
         disabled={!next}
-        onClick={() => next && void openNote(next.id, next.notebookId)}
+        onClick={() => next && void turnToNote(next.id, next.notebookId)}
         className={btn}
       >
         <ChevronDown className="size-4" aria-hidden />

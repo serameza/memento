@@ -5,6 +5,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { getNoteNavIndex, type NavNote } from '@/app/actions/note-navigation'
 import { NOTE_CHANGE_EVENT, type NoteChangeEvent } from '@/lib/note-change-sync'
 import { getNoteDisplayTitle } from '@/lib/note-preview'
+import { closeNoteTab, updateNoteTab } from '@/lib/navigation/note-tabs'
 import { removeRecentNote, updateRecentNote } from '@/lib/navigation/recent-notes'
 
 export const NOTE_NAV_INDEX_KEY = ['note-nav-index'] as const
@@ -13,7 +14,7 @@ export const NOTE_NAV_INDEX_KEY = ['note-nav-index'] as const
  * The light list of every active note (id, display title, notebook, pinned), shared by the
  * sidebar and the editor. Kept current from the app's note change events: titles, notebook moves
  * and pins are patched in place (order stays stable while you type); creations refetch.
- * Also keeps the "Recent" history in step (renamed, moved or deleted notes).
+ * Also keeps the "Recent" history and the open tabs in step (renamed, moved or deleted notes).
  */
 export function useNoteNavIndex(enabled = true) {
   const queryClient = useQueryClient()
@@ -31,6 +32,7 @@ export function useNoteNavIndex(enabled = true) {
       if (!detail) return
       if (detail.type === 'deleted') {
         removeRecentNote(detail.noteId)
+        closeNoteTab(detail.noteId)
         queryClient.setQueryData<NavNote[]>(NOTE_NAV_INDEX_KEY, (prev) =>
           prev?.filter((n) => n.id !== detail.noteId),
         )
@@ -44,6 +46,7 @@ export function useNoteNavIndex(enabled = true) {
       const gone = Boolean(note.isArchived || (note as { trashedAt?: unknown }).trashedAt)
       if (gone) {
         removeRecentNote(note.id)
+        closeNoteTab(note.id)
         queryClient.setQueryData<NavNote[]>(NOTE_NAV_INDEX_KEY, (prev) =>
           prev?.filter((n) => n.id !== note.id),
         )
@@ -55,6 +58,7 @@ export function useNoteNavIndex(enabled = true) {
       )
       const notebookId = note.notebookId ?? null
       updateRecentNote(note.id, { title, notebookId })
+      updateNoteTab(note.id, { title, notebookId })
       let pinChanged = false
       let known = false
       queryClient.setQueryData<NavNote[]>(NOTE_NAV_INDEX_KEY, (prev) => {

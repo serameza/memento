@@ -156,6 +156,8 @@ Open de notitie, klik op het deelpictogram en typ het e-mailadres van iemand die
 
 De ander accepteert of weigert de uitnodiging via de meldingen. De notitie verschijnt daarna bij die persoon onder **Gedeeld met mij**. Je kunt de toegang op elk moment intrekken in hetzelfde venster.
 
+Met **Bewerken** kan die persoon de titel en de tekst wijzigen. De labels, het notitieboek en het verwijderen blijven bij jou. Met **Bekijken** staat er bij die persoon **Alleen-lezen** in de notitie.
+
 Wil je een notitie laten zien aan iemand zonder account, [publiceer haar dan](./publishing.md).
 
 ## Archief en prullenbak

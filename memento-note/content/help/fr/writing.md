@@ -10,6 +10,16 @@ Du texte, des tâches, des tableaux, des images, des graphiques et des liens ent
 
 Vous n’avez rien à enregistrer vous-même : Memento garde ce que vous tapez au fur et à mesure. Le mot **Enregistré**, en haut de la note, le confirme.
 
+## Garder plusieurs notes ouvertes
+
+Sur un ordinateur, chaque note que vous ouvrez garde son onglet au-dessus du texte. Un clic suffit pour passer d’une note à l’autre.
+
+- Fermez un onglet avec sa croix ou un clic molette. La note elle-même n’est pas supprimée.
+- Faites glisser un onglet pour le déplacer.
+- Faites un clic droit sur un onglet, puis **Fermer les autres onglets**, pour ne garder que lui.
+
+Les onglets apparaissent dès que deux notes sont ouvertes. Memento en garde jusqu’à 12, dans ce navigateur.
+
 ## Ajouter un bloc
 
 Tapez <kbd>/</kbd> sur une ligne vide pour ouvrir la liste des blocs.

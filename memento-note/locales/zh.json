@@ -1546,7 +1546,8 @@
     "minutesAgo": "{count} 分钟前",
     "hoursAgo": "{count} 小时前",
     "daysAgo": "{count} 天前",
-    "today": "今天"
+    "today": "今天",
+    "tomorrow": "明天"
   },
   "mcpSettings": {
     "title": "AI 工具（MCP）",
@@ -4194,6 +4195,14 @@
     "openNotebookNamed": "打开笔记本“{name}”",
     "noNotes": "没有笔记"
   },
+  "noteTabs": {
+    "label": "已打开笔记的标签页",
+    "actions": "标签页操作",
+    "close": "关闭标签页",
+    "closeNamed": "关闭标签页“{title}”",
+    "closeOthers": "关闭其他标签页",
+    "unavailable": "此笔记已无法访问"
+  },
   "sidebarNav": {
     "pinned": "已置顶",
     "recent": "最近",
@@ -4203,7 +4212,7 @@
     "unpin": "取消置顶",
     "collapseAll": "全部折叠",
     "open": "打开",
-    "openNewTab": "在新标签页中打开",
+    "openNewTab": "在新的浏览器标签页中打开",
     "moveTo": "移动到…",
     "moveToTrash": "移到废纸篓",
     "noteActions": "笔记操作",
@@ -4538,5 +4547,48 @@
       "exchange": "内外互通",
       "setup": "配置"
     }
+  },
+  "tasks": {
+    "title": "任务",
+    "description": "您笔记中的所有复选框，集中在一处。",
+    "filtersLabel": "筛选任务",
+    "filters": {
+      "todo": "待办",
+      "overdue": "已逾期",
+      "dated": "有日期",
+      "done": "已完成"
+    },
+    "groups": {
+      "overdue": "已逾期",
+      "today": "今天",
+      "upcoming": "即将到来",
+      "undated": "无日期",
+      "done": "已完成"
+    },
+    "search": "搜索任务",
+    "priority": "优先级",
+    "priorityIs": "优先级：{priority}",
+    "anyPriority": "所有优先级",
+    "priorities": {
+      "high": "高",
+      "medium": "中",
+      "low": "低"
+    },
+    "dueDate": "截止日期",
+    "inAWeek": "一周后",
+    "removeDate": "移除日期",
+    "editDetails": "日期和优先级",
+    "layouts": {
+      "list": "列表",
+      "calendar": "日历"
+    },
+    "previousMonth": "上个月",
+    "nextMonth": "下个月",
+    "showMore": "再显示 {count} 项",
+    "emptyTitle": "暂无任务",
+    "emptyHint": "在笔记中输入“/”，然后选择“{command}”。您的任务会显示在这里。",
+    "nothingHere": "这里没有任务。",
+    "noteChanged": "笔记在此期间已更改。列表刚刚更新，请重试。",
+    "openNote": "打开笔记“{title}”"
   }
 }

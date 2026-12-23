@@ -10,6 +10,16 @@ Texto, tareas, tablas, imágenes, gráficos y enlaces entre notas, todo en la mi
 
 No hay nada que guardar a mano: Memento conserva lo que escribes sobre la marcha. La palabra **Guardado**, en la parte superior de la nota, lo confirma.
 
+## Mantener varias notas abiertas
+
+En un ordenador, cada nota que abres conserva su pestaña encima del texto. Basta un clic para pasar de una nota a otra.
+
+- Cierra una pestaña con su cruz o con el botón central del ratón. La nota en sí no se elimina.
+- Arrastra una pestaña para moverla.
+- Haz clic derecho en una pestaña y luego en **Cerrar las demás pestañas** para conservar solo esa.
+
+Las pestañas aparecen cuando hay dos notas abiertas. Memento conserva hasta 12, en este navegador.
+
 ## Añadir un bloque
 
 Escribe <kbd>/</kbd> en una línea vacía para abrir la lista de bloques.

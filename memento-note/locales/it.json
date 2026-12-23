@@ -1546,7 +1546,8 @@
     "minutesAgo": "{count} minuti fa",
     "hoursAgo": "{count} ore fa",
     "daysAgo": "{count} giorni fa",
-    "today": "Oggi"
+    "today": "Oggi",
+    "tomorrow": "Domani"
   },
   "mcpSettings": {
     "title": "Strumenti di IA (MCP)",
@@ -4203,6 +4204,14 @@
     "openNotebookNamed": "Apri il quaderno «{name}»",
     "noNotes": "Nessuna nota"
   },
+  "noteTabs": {
+    "label": "Schede delle note aperte",
+    "actions": "Azioni della scheda",
+    "close": "Chiudi scheda",
+    "closeNamed": "Chiudi la scheda «{title}»",
+    "closeOthers": "Chiudi le altre schede",
+    "unavailable": "Questa nota non è più disponibile"
+  },
   "sidebarNav": {
     "pinned": "Fissate",
     "recent": "Recenti",
@@ -4212,7 +4221,7 @@
     "unpin": "Rimuovi dai fissati",
     "collapseAll": "Comprimi tutto",
     "open": "Apri",
-    "openNewTab": "Apri in una nuova scheda",
+    "openNewTab": "Apri in una nuova scheda del browser",
     "moveTo": "Sposta in…",
     "moveToTrash": "Sposta nel cestino",
     "noteActions": "Azioni della nota",
@@ -4547,5 +4556,48 @@
       "exchange": "Dentro e fuori Memento",
       "setup": "Configurazione"
     }
+  },
+  "tasks": {
+    "title": "Attività",
+    "description": "Tutte le caselle delle tue note, in un unico posto.",
+    "filtersLabel": "Filtra le attività",
+    "filters": {
+      "todo": "Da fare",
+      "overdue": "Scadute",
+      "dated": "Con una data",
+      "done": "Completate"
+    },
+    "groups": {
+      "overdue": "Scadute",
+      "today": "Oggi",
+      "upcoming": "In arrivo",
+      "undated": "Senza data",
+      "done": "Completate"
+    },
+    "search": "Cerca un’attività",
+    "priority": "Priorità",
+    "priorityIs": "Priorità: {priority}",
+    "anyPriority": "Tutte le priorità",
+    "priorities": {
+      "high": "Alta",
+      "medium": "Media",
+      "low": "Bassa"
+    },
+    "dueDate": "Scadenza",
+    "inAWeek": "Tra una settimana",
+    "removeDate": "Rimuovi la data",
+    "editDetails": "Data e priorità",
+    "layouts": {
+      "list": "Elenco",
+      "calendar": "Calendario"
+    },
+    "previousMonth": "Mese precedente",
+    "nextMonth": "Mese successivo",
+    "showMore": "Mostra altre {count}",
+    "emptyTitle": "Ancora nessuna attività",
+    "emptyHint": "In una nota, digita «/» e scegli «{command}». Le tue attività appariranno qui.",
+    "nothingHere": "Nessuna attività qui.",
+    "noteChanged": "Nel frattempo la nota è cambiata. L’elenco è appena stato aggiornato, riprova.",
+    "openNote": "Apri la nota «{title}»"
   }
 }

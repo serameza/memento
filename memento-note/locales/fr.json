@@ -1559,7 +1559,8 @@
     "minutesAgo": "il y a {count}m",
     "hoursAgo": "il y a {count}h",
     "daysAgo": "il y a {count}j",
-    "today": "Aujourd'hui"
+    "today": "Aujourd'hui",
+    "tomorrow": "Demain"
   },
   "mcpSettings": {
     "title": "Outils d’IA (MCP)",
@@ -4216,6 +4217,14 @@
     "openNotebookNamed": "Ouvrir le carnet « {name} »",
     "noNotes": "Aucune note"
   },
+  "noteTabs": {
+    "label": "Onglets des notes ouvertes",
+    "actions": "Actions de l'onglet",
+    "close": "Fermer l'onglet",
+    "closeNamed": "Fermer l'onglet « {title} »",
+    "closeOthers": "Fermer les autres onglets",
+    "unavailable": "Cette note n'est plus accessible"
+  },
   "sidebarNav": {
     "pinned": "Épinglées",
     "recent": "Récents",
@@ -4225,7 +4234,7 @@
     "unpin": "Désépingler",
     "collapseAll": "Tout replier",
     "open": "Ouvrir",
-    "openNewTab": "Ouvrir dans un nouvel onglet",
+    "openNewTab": "Ouvrir dans un nouvel onglet du navigateur",
     "moveTo": "Déplacer vers…",
     "moveToTrash": "Mettre à la corbeille",
     "noteActions": "Actions de la note",
@@ -4551,5 +4560,48 @@
       "exchange": "Entrées et sorties",
       "setup": "Configuration"
     }
+  },
+  "tasks": {
+    "title": "Tâches",
+    "description": "Toutes les cases à cocher de vos notes, au même endroit.",
+    "filtersLabel": "Filtrer les tâches",
+    "filters": {
+      "todo": "À faire",
+      "overdue": "En retard",
+      "dated": "Avec une date",
+      "done": "Terminées"
+    },
+    "groups": {
+      "overdue": "En retard",
+      "today": "Aujourd’hui",
+      "upcoming": "À venir",
+      "undated": "Sans date",
+      "done": "Terminées"
+    },
+    "search": "Chercher une tâche",
+    "priority": "Priorité",
+    "priorityIs": "Priorité : {priority}",
+    "anyPriority": "Toutes les priorités",
+    "priorities": {
+      "high": "Haute",
+      "medium": "Moyenne",
+      "low": "Basse"
+    },
+    "dueDate": "Date limite",
+    "inAWeek": "Dans une semaine",
+    "removeDate": "Retirer la date",
+    "editDetails": "Date et priorité",
+    "layouts": {
+      "list": "Liste",
+      "calendar": "Calendrier"
+    },
+    "previousMonth": "Mois précédent",
+    "nextMonth": "Mois suivant",
+    "showMore": "Voir {count} de plus",
+    "emptyTitle": "Aucune tâche pour l’instant",
+    "emptyHint": "Dans une note, tapez « / » puis choisissez « {command} ». Vos tâches apparaîtront ici.",
+    "nothingHere": "Aucune tâche ici.",
+    "noteChanged": "La note a changé entre-temps. La liste vient d’être mise à jour, réessayez.",
+    "openNote": "Ouvrir la note « {title} »"
   }
 }

@@ -30,6 +30,7 @@ function useViewTitle(): string | null {
   }
   const sections: Array<[string, string]> = [
     ['/agents', 'nav.agents'],
+    ['/tasks', 'tasks.title'],
     ['/revision', 'nav.revision'],
     ['/insights', 'nav.insights'],
     ['/lab', 'nav.lab'],

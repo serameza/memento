@@ -18,6 +18,7 @@ with AI only if you want it.
 - **Memory Echo.** While you write, related older notes appear beside the page.
 - **Answers from your notes.** Ask a question; the answer comes with the notes it was taken from.
 - **Notebooks your way.** As a list, gallery, table or kanban board, with sub-notebooks, labels and reminders.
+- **Tasks in one place.** Every checkbox from your notes, with a date and a priority, as a list or a calendar.
 - **Remembers with you.** Flashcards made from your notes, with spaced repetition.
 - **Thinks with you.** Brainstorms on a canvas, drawings, diagrams and slides.
 - **Publishes.** A note or a whole notebook becomes a web page.

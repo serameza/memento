@@ -54,3 +54,18 @@ O sino no alto da barra lateral mostra os próximos lembretes e os atrasados. Cl
 <p>
   <img src="../../../public/help/notifications.webp" width="720" alt="O painel de notificações">
 </p>
+
+## Todas as suas tarefas
+
+**Tarefas**, na barra lateral, reúne as caixas de seleção de todas as suas notas, inclusive as compartilhadas com você.
+
+<p>
+  <img src="../../../public/help/tasks.webp" width="720" alt="A página Tarefas">
+</p>
+
+- Marque uma tarefa aqui e ela ficará marcada na nota.
+- Clique em uma tarefa para abrir a nota dela.
+- Passe o mouse sobre uma tarefa e clique no ícone de calendário para dar a ela uma data e uma prioridade. O mesmo ícone aparece na nota, no fim de cada tarefa.
+- Os dois ícones no alto da página alternam entre a lista e o calendário.
+
+Para adicionar uma tarefa, digite <kbd>/</kbd> em uma nota e escolha **Lista de tarefas**.

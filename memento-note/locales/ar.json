@@ -1546,7 +1546,8 @@
     "minutesAgo": "منذ {count} دقيقة",
     "hoursAgo": "منذ {count} ساعة",
     "daysAgo": "منذ {count} يوم",
-    "today": "اليوم"
+    "today": "اليوم",
+    "tomorrow": "غداً"
   },
   "mcpSettings": {
     "title": "أدوات الذكاء الاصطناعي (MCP)",
@@ -4230,6 +4231,14 @@
     "openNotebookNamed": "فتح الدفتر «{name}»",
     "noNotes": "لا توجد ملاحظات"
   },
+  "noteTabs": {
+    "label": "علامات تبويب الملاحظات المفتوحة",
+    "actions": "إجراءات علامة التبويب",
+    "close": "إغلاق علامة التبويب",
+    "closeNamed": "إغلاق علامة التبويب «{title}»",
+    "closeOthers": "إغلاق علامات التبويب الأخرى",
+    "unavailable": "لم تعد هذه الملاحظة متاحة"
+  },
   "sidebarNav": {
     "pinned": "المثبّتة",
     "recent": "الأخيرة",
@@ -4239,7 +4248,7 @@
     "unpin": "إلغاء التثبيت",
     "collapseAll": "طيّ الكل",
     "open": "فتح",
-    "openNewTab": "فتح في علامة تبويب جديدة",
+    "openNewTab": "فتح في علامة تبويب جديدة في المتصفح",
     "moveTo": "نقل إلى…",
     "moveToTrash": "نقل إلى سلة المهملات",
     "noteActions": "إجراءات الملاحظة",
@@ -4574,5 +4583,48 @@
       "exchange": "من Memento وإليه",
       "setup": "الإعداد"
     }
+  },
+  "tasks": {
+    "title": "المهام",
+    "description": "كل مربعات الاختيار من ملاحظاتك في مكان واحد.",
+    "filtersLabel": "تصفية المهام",
+    "filters": {
+      "todo": "للإنجاز",
+      "overdue": "متأخرة",
+      "dated": "بتاريخ",
+      "done": "منجزة"
+    },
+    "groups": {
+      "overdue": "متأخرة",
+      "today": "اليوم",
+      "upcoming": "قادمة",
+      "undated": "بدون تاريخ",
+      "done": "منجزة"
+    },
+    "search": "ابحث عن مهمة",
+    "priority": "الأولوية",
+    "priorityIs": "الأولوية: {priority}",
+    "anyPriority": "كل الأولويات",
+    "priorities": {
+      "high": "عالية",
+      "medium": "متوسطة",
+      "low": "منخفضة"
+    },
+    "dueDate": "الموعد النهائي",
+    "inAWeek": "بعد أسبوع",
+    "removeDate": "إزالة التاريخ",
+    "editDetails": "التاريخ والأولوية",
+    "layouts": {
+      "list": "قائمة",
+      "calendar": "تقويم"
+    },
+    "previousMonth": "الشهر السابق",
+    "nextMonth": "الشهر التالي",
+    "showMore": "عرض {count} إضافية",
+    "emptyTitle": "لا توجد مهام بعد",
+    "emptyHint": "في ملاحظة، اكتب «/» ثم اختر «{command}». ستظهر مهامك هنا.",
+    "nothingHere": "لا توجد مهام هنا.",
+    "noteChanged": "تغيّرت الملاحظة في هذه الأثناء. تم تحديث القائمة للتو، حاول مرة أخرى.",
+    "openNote": "فتح الملاحظة «{title}»"
   }
 }

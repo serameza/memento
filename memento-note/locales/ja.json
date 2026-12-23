@@ -1546,7 +1546,8 @@
     "minutesAgo": "{count}分前",
     "hoursAgo": "{count}時間前",
     "daysAgo": "{count}日前",
-    "today": "今日"
+    "today": "今日",
+    "tomorrow": "明日"
   },
   "mcpSettings": {
     "title": "AI ツール（MCP）",
@@ -4194,6 +4195,14 @@
     "openNotebookNamed": "ノートブック「{name}」を開く",
     "noNotes": "ノートなし"
   },
+  "noteTabs": {
+    "label": "開いているノートのタブ",
+    "actions": "タブの操作",
+    "close": "タブを閉じる",
+    "closeNamed": "「{title}」のタブを閉じる",
+    "closeOthers": "他のタブを閉じる",
+    "unavailable": "このノートは利用できなくなりました"
+  },
   "sidebarNav": {
     "pinned": "ピン留め",
     "recent": "最近",
@@ -4203,7 +4212,7 @@
     "unpin": "ピン留めを外す",
     "collapseAll": "すべて折りたたむ",
     "open": "開く",
-    "openNewTab": "新しいタブで開く",
+    "openNewTab": "ブラウザの新しいタブで開く",
     "moveTo": "移動先…",
     "moveToTrash": "ゴミ箱に移動",
     "noteActions": "ノートの操作",
@@ -4538,5 +4547,48 @@
       "exchange": "外部とのやり取り",
       "setup": "セットアップ"
     }
+  },
+  "tasks": {
+    "title": "タスク",
+    "description": "ノートにあるすべてのチェックボックスを一か所に。",
+    "filtersLabel": "タスクを絞り込む",
+    "filters": {
+      "todo": "未完了",
+      "overdue": "期限切れ",
+      "dated": "日付あり",
+      "done": "完了"
+    },
+    "groups": {
+      "overdue": "期限切れ",
+      "today": "今日",
+      "upcoming": "今後",
+      "undated": "日付なし",
+      "done": "完了"
+    },
+    "search": "タスクを検索",
+    "priority": "優先度",
+    "priorityIs": "優先度：{priority}",
+    "anyPriority": "すべての優先度",
+    "priorities": {
+      "high": "高",
+      "medium": "中",
+      "low": "低"
+    },
+    "dueDate": "期限",
+    "inAWeek": "1週間後",
+    "removeDate": "日付を削除",
+    "editDetails": "日付と優先度",
+    "layouts": {
+      "list": "リスト",
+      "calendar": "カレンダー"
+    },
+    "previousMonth": "前の月",
+    "nextMonth": "次の月",
+    "showMore": "ほか{count}件を表示",
+    "emptyTitle": "タスクはまだありません",
+    "emptyHint": "ノートで「/」を入力し、「{command}」を選んでください。タスクがここに表示されます。",
+    "nothingHere": "ここにはタスクがありません。",
+    "noteChanged": "その間にノートが変更されました。リストを更新しましたので、もう一度お試しください。",
+    "openNote": "ノート「{title}」を開く"
   }
 }

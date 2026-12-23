@@ -10,6 +10,16 @@ Tekst, taken, tabellen, afbeeldingen, grafieken en links tussen notities, allema
 
 Je hoeft niets zelf op te slaan: Memento bewaart wat je typt terwijl je schrijft. Het woord **Opgeslagen** boven aan de notitie bevestigt dat.
 
+## Meerdere notities open houden
+
+Op een computer houdt elke notitie die je opent haar tabblad boven de tekst. Met één klik ga je van de ene notitie naar de andere.
+
+- Sluit een tabblad met het kruisje of de middelste muisknop. De notitie zelf wordt niet verwijderd.
+- Sleep een tabblad om het te verplaatsen.
+- Klik met de rechtermuisknop op een tabblad en dan op **Andere tabbladen sluiten** om alleen dat tabblad te houden.
+
+De tabbladen verschijnen zodra er twee notities open zijn. Memento bewaart er maximaal 12, in deze browser.
+
 ## Een blok toevoegen
 
 Typ <kbd>/</kbd> op een lege regel om de lijst met blokken te openen.

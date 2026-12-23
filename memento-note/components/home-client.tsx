@@ -92,7 +92,9 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { emitNoteChange, NOTE_CHANGE_EVENT, type NoteChangeEvent } from '@/lib/note-change-sync'
+import { closeNoteTab } from '@/lib/navigation/note-tabs'
 import { removeRecentNote } from '@/lib/navigation/recent-notes'
+import { NoteTabs } from '@/components/note-editor/note-tabs'
 import { useNotebooks } from '@/context/notebooks-context'
 import { cn } from '@/lib/utils'
 import { useLanguage } from '@/lib/i18n'
@@ -336,7 +338,7 @@ export function HomeClient({
   const { t, language } = useLanguage()
 
   const [notes, setNotes] = useState<Note[]>(initialNotes ?? [])
-  const [editingNote, setEditingNote] = useState<{ note: Note; readOnly?: boolean } | null>(null)
+  const [editingNote, setEditingNote] = useState<{ note: Note } | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   const [notebookSuggestion, setNotebookSuggestion] = useState<{
     noteId: string
@@ -633,12 +635,12 @@ export function HomeClient({
   // Always fetch fresh from server — avoids stale state after a save regardless of
   // whether the notes list has re-fetched yet.
   const handleOpenNoteFresh = useCallback(
-    async (noteId: string, readOnly = false) => {
+    async (noteId: string) => {
       const params = new URLSearchParams(searchParams.toString())
       params.set('openNote', noteId)
       router.replace(`/home?${params.toString()}`, { scroll: false })
       const note = await getNoteById(noteId)
-      if (note) setEditingNote({ note, readOnly })
+      if (note) setEditingNote({ note })
     },
     [router, searchParams],
   )
@@ -660,7 +662,7 @@ export function HomeClient({
         if (!newNote) return
         handleNoteCreated(newNote)
         freshNoteIdsRef.current.add(newNote.id)
-        setEditingNote({ note: newNote, readOnly: false })
+        setEditingNote({ note: newNote })
         if (fromUrlRequest) {
           // Same URL as any opened note: the editor stays (a URL without `openNote` closes it) and the sidebar highlights it.
           const params = new URLSearchParams(window.location.search)
@@ -714,7 +716,7 @@ export function HomeClient({
           schemaHook.patchNoteValuesLocal(newNote.id, prefill)
         }
         handleNoteCreated(newNote)
-        setEditingNote({ note: newNote, readOnly: false })
+        setEditingNote({ note: newNote })
       } catch {
         toast.error(t('notes.createFailed'))
       }
@@ -1079,10 +1081,19 @@ export function HomeClient({
       // notesRef.current can be stale if the notes list hasn't re-fetched yet when the
       // user closes and re-opens the note quickly after saving.
       const note = await getNoteById(openNoteId)
-      if (cancelled || !note) return
+      if (cancelled) return
+      if (!note) {
+        // Deleted elsewhere, or no longer shared: back to the list, without its tab.
+        closeNoteTab(openNoteId)
+        toast.error(t('noteTabs.unavailable'))
+        const params = new URLSearchParams(searchParams.toString())
+        params.delete('openNote')
+        router.replace(params.size ? `/home?${params}` : '/home', { scroll: false })
+        return
+      }
       setEditingNote((prev) => {
         if (prev?.note.id === note.id) return { ...prev, note }
-        return { note, readOnly: false }
+        return { note }
       })
     }
     run()
@@ -1472,21 +1483,23 @@ export function HomeClient({
       )}
     >
       {editingNote ? (
-        <div className="flex flex-1 min-h-0 h-full w-full overflow-hidden">
-          <NoteEditor
-            // One editor per note: switching notes saves the previous one and resets undo history.
-            key={editingNote.note.id}
-            onDiscardedIfEmpty={
-              freshNoteIdsRef.current.has(editingNote.note.id)
-                ? handleEmptyNoteDiscarded
-                : undefined
-            }
-            note={editingNote.note}
-            readOnly={editingNote.readOnly}
-            onClose={handleEditorClose}
-            onNoteSaved={handleNoteSaved}
-            fullPage
-          />
+        <div className="flex h-full min-h-0 w-full flex-1 flex-col overflow-hidden">
+          <NoteTabs activeNoteId={searchParams.get('openNote') ?? editingNote.note.id} />
+          <div className="flex min-h-0 w-full flex-1 overflow-hidden">
+            <NoteEditor
+              // One editor per note: switching notes saves the previous one and resets undo history.
+              key={editingNote.note.id}
+              onDiscardedIfEmpty={
+                freshNoteIdsRef.current.has(editingNote.note.id)
+                  ? handleEmptyNoteDiscarded
+                  : undefined
+              }
+              note={editingNote.note}
+              onClose={handleEditorClose}
+              onNoteSaved={handleNoteSaved}
+              fullPage
+            />
+          </div>
         </div>
       ) : showDashboard ? (
         <DashboardView onNoteSelect={handleDashboardNoteSelect} />
@@ -2327,7 +2340,7 @@ export function HomeClient({
                       schema={schemaHook.schema}
                       noteValues={schemaHook.noteValues}
                       notebookColor={currentNotebook?.color}
-                      onOpen={(note) => handleOpenNoteFresh(note.id, false)}
+                      onOpen={(note) => handleOpenNoteFresh(note.id)}
                       onNoteValuesPatch={schemaHook.patchNoteValuesLocal}
                       onCreateNote={handleAddNoteWithProperties}
                       onSetKanbanGroupProperty={(id) => void schemaHook.setKanbanGroupProperty(id)}
@@ -2380,7 +2393,7 @@ export function HomeClient({
                       showNotebook={
                         !notebookFilter && !(isInboxView && !searchParams.get('search'))
                       }
-                      onOpen={(note, readOnly) => handleOpenNoteFresh(note.id, readOnly ?? false)}
+                      onOpen={(note) => handleOpenNoteFresh(note.id)}
                       onOpenHistory={handleOpenHistory}
                       onTogglePin={handleTogglePin}
                       onDeleteNote={handleDeleteNoteFromList}

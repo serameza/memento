@@ -156,6 +156,8 @@ Otwórz notatkę, kliknij ikonę udostępniania i wpisz adres e-mail osoby, któ
 
 Ta osoba akceptuje lub odrzuca zaproszenie w swoich powiadomieniach. Notatka pojawia się wtedy u niej w **Udostępniono mi**. W tym samym oknie możesz w każdej chwili odebrać jej dostęp.
 
+Z opcją **Edytuj** ta osoba może zmieniać tytuł i tekst. Etykiety, notatnik i usuwanie notatki pozostają po Twojej stronie. Z opcją **Podgląd** notatka ma u niej oznaczenie **Tylko do odczytu**.
+
 Aby pokazać notatkę komuś, kto nie ma konta, [opublikuj ją](./publishing.md).
 
 ## Archiwum i kosz

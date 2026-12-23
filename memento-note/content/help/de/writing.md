@@ -10,6 +10,16 @@ Text, Aufgaben, Tabellen, Bilder, Diagramme und Links zwischen Notizen, alles au
 
 Sie müssen nichts von Hand speichern: Memento behält, was Sie schreiben, während Sie tippen. Das Wort **Gespeichert** oben in der Notiz bestätigt es.
 
+## Mehrere Notizen geöffnet halten
+
+Am Computer behält jede geöffnete Notiz ihren Tab über dem Text. Mit einem Klick wechseln Sie von einer Notiz zur anderen.
+
+- Schließen Sie einen Tab mit dem Kreuz oder der mittleren Maustaste. Die Notiz selbst wird nicht gelöscht.
+- Ziehen Sie einen Tab, um ihn zu verschieben.
+- Klicken Sie mit der rechten Maustaste auf einen Tab und dann auf **Andere Tabs schließen**, um nur diesen zu behalten.
+
+Die Tabs erscheinen, sobald zwei Notizen geöffnet sind. Memento behält bis zu 12, in diesem Browser.
+
 ## Einen Block hinzufügen
 
 Geben Sie <kbd>/</kbd> in einer leeren Zeile ein, um die Liste der Blöcke zu öffnen.

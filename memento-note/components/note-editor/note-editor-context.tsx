@@ -40,6 +40,7 @@ import { useSession } from 'next-auth/react'
 import { getAISettings, updateAISettings } from '@/app/actions/ai-settings'
 import { extractImagesFromHTML } from '@/lib/utils'
 import { queryKeys } from '@/lib/query-keys'
+import { isReadOnlyShare } from '@/lib/notes/share-access'
 import type { RichTextEditorHandle } from '@/components/rich-text-editor'
 import type { TitleSuggestion } from '@/hooks/use-title-suggestions'
 import type {
@@ -65,12 +66,13 @@ interface NoteEditorProviderProps {
 
 export function NoteEditorProvider({
   note,
-  readOnly = false,
+  readOnly: readOnlyRequested = false,
   fullPage = false,
   onNoteSaved,
   onDiscardedIfEmpty,
   children,
 }: NoteEditorProviderProps) {
+  const readOnly = readOnlyRequested || isReadOnlyShare(note)
   const { data: session } = useSession()
   const { t } = useLanguage()
   const tp = usePlural()
@@ -224,7 +226,9 @@ export function NoteEditorProvider({
     }
   }, [note.id])
 
-  const autoTaggingEnabled = autoLabelingEnabled && dismissedTags.length < 3
+  // A shared note's labels belong to its owner.
+  const autoTaggingEnabled =
+    autoLabelingEnabled && dismissedTags.length < 3 && !readOnly && !note._isShared
 
   const { suggestions, isAnalyzing: isAnalyzingSuggestions } = useAutoTagging({
     content: content,

@@ -20,6 +20,7 @@ import {
 import { NOTE_LIST_SELECT } from '@/lib/note-select'
 import { z } from 'zod'
 import { syncNoteLabels } from '@/lib/notes/sync-note-labels'
+import { pickSharedEditFields, sharedNoteFlags } from '@/lib/notes/share-access'
 
 function stripNullBytes(str: string | null | undefined): string | null {
   if (str === null || str === undefined) return null
@@ -380,6 +381,23 @@ const updateNoteInputSchema = z.object({
   notebookId: z.string().nullable().optional(),
 })
 
+/** The signed-in user's right on a note: its owner, or someone it was shared with. */
+async function getNoteAccess(noteId: string, userId: string) {
+  const note = await prisma.note.findUnique({
+    where: { id: noteId },
+    select: {
+      userId: true,
+      trashedAt: true,
+      shares: { where: { userId, status: 'accepted' }, select: { permission: true } },
+    },
+  })
+  if (!note) return null
+  if (note.userId === userId) return { ownerId: userId, isOwner: true, canEdit: true }
+  const share = note.shares[0]
+  if (!share || !note.userId || note.trashedAt) return null
+  return { ownerId: note.userId, isOwner: false, canEdit: share.permission === 'edit' }
+}
+
 // Update a note
 export async function updateNote(
   id: string,
@@ -409,6 +427,16 @@ export async function updateNote(
 
   data = updateNoteInputSchema.parse(data) as typeof data
 
+  const access = await getNoteAccess(id, session.user.id)
+  if (!access) throw new Error('Note not found')
+  if (!access.canEdit) throw new Error('This note is shared with you in read-only mode')
+  const { ownerId, isOwner } = access
+  if (!isOwner) {
+    // Labels, colour, reminder, notebook… belong to the owner: only the text is changed.
+    data = pickSharedEditFields(data)
+    if (Object.keys(data).length === 0) throw new Error('Only the owner can change this')
+  }
+
   if (data.notebookId) {
     const ownsNotebook = await prisma.notebook.findFirst({
       where: { id: data.notebookId, userId: session.user.id },
@@ -419,7 +447,7 @@ export async function updateNote(
 
   try {
     const oldNote = await prisma.note.findUnique({
-      where: { id, userId: session.user.id },
+      where: { id, userId: ownerId },
       select: {
         labels: true,
         notebookId: true,
@@ -479,7 +507,7 @@ export async function updateNote(
     let note
     try {
       note = await prisma.note.update({
-        where: { id, userId: session.user.id },
+        where: { id, userId: ownerId },
         data: updateData,
       })
     } catch (dbError: any) {
@@ -498,13 +526,13 @@ export async function updateNote(
     try {
       const historyEnabled = oldNote?.historyEnabled === true
       if (historyEnabled && shouldCaptureHistorySnapshot(data as Record<string, unknown>)) {
-        const mode = await getNoteHistoryMode(session.user.id)
+        const mode = await getNoteHistoryMode(ownerId)
         if (mode === 'manual') {
           // No auto-snapshot in manual mode — user commits explicitly
         } else {
           const shouldAuto = await shouldCreateAutoSnapshot({
             noteId: id,
-            userId: session.user.id,
+            userId: ownerId,
             updateData: data as Record<string, unknown>,
             existingContent: oldNote?.content ?? '',
             existingTitle: oldNote?.title ?? null,
@@ -512,7 +540,7 @@ export async function updateNote(
           if (shouldAuto) {
             await createNoteHistorySnapshot({
               noteId: id,
-              userId: session.user.id,
+              userId: ownerId,
               reason: 'update',
             })
           }
@@ -523,7 +551,7 @@ export async function updateNote(
     }
 
     if (data.content !== undefined) {
-      syncNoteLinksForNote(id, session.user.id, data.content).catch((err) => {
+      syncNoteLinksForNote(id, ownerId, data.content).catch((err) => {
         console.error('[NoteLink] sync failed after updateNote:', err)
       })
     }
@@ -566,7 +594,7 @@ export async function updateNote(
       if (refreshed) return parseNote(refreshed)
     }
 
-    return parseNote(note)
+    return isOwner ? parseNote(note) : { ...parseNote(note), ...sharedNoteFlags('edit') }
   } catch (error) {
     console.error('Error updating note:', error)
     throw error // Re-throw the REAL error, not a generic one
@@ -633,7 +661,7 @@ type EditorSaveResult =
 /**
  * Save from the note editor, refusing to overwrite text changed elsewhere (another tab, device or
  * an AI tool) since `expectedContentUpdatedAt`. Returns the conflict instead of throwing: server
- * action error messages are hidden in production. `null` skips the check (« keep my version »).
+ * action error messages are hidden in production. `null` skips the check ("keep my version").
  */
 export async function saveNoteFromEditor(
   id: string,
@@ -645,10 +673,13 @@ export async function saveNoteFromEditor(
   if (!session?.user?.id) throw new Error('Unauthorized')
 
   if (expectedContentUpdatedAt) {
-    const current = await prisma.note.findUnique({
-      where: { id, userId: session.user.id },
-      select: { contentUpdatedAt: true, content: true, title: true },
-    })
+    const access = await getNoteAccess(id, session.user.id)
+    const current = access
+      ? await prisma.note.findUnique({
+          where: { id, userId: access.ownerId },
+          select: { contentUpdatedAt: true, content: true, title: true },
+        })
+      : null
     const changedSince =
       current && current.contentUpdatedAt.getTime() > new Date(expectedContentUpdatedAt).getTime()
     const differs =
@@ -724,10 +755,8 @@ export async function getAllNotes(includeArchived = false, notebookId?: string) 
   ])
 
   const sharedNotes = acceptedShares
-    .map((share) => share.note)
-    .filter(Boolean)
-    .filter((note) => includeArchived || !note.isArchived)
-    .map((note) => ({ ...note, _isShared: true }))
+    .filter((share) => share.note && (includeArchived || !share.note.isArchived))
+    .map((share) => ({ ...share.note, ...sharedNoteFlags(share.permission) }))
 
   return [...ownNotes.map(parseNote), ...sharedNotes.map(parseNote)]
 }
@@ -775,11 +804,16 @@ export async function getNoteById(noteId: string) {
           },
         ],
       },
+      include: {
+        shares: { where: { userId, status: 'accepted' }, select: { permission: true } },
+      },
     })
 
     if (!note) return null
 
-    return parseNote(note)
+    const { shares, ...ownNote } = note
+    if (ownNote.userId === userId) return parseNote(ownNote)
+    return { ...parseNote(ownNote), ...sharedNoteFlags(shares[0]?.permission) }
   } catch (error) {
     console.error('Error fetching note:', error)
     return null

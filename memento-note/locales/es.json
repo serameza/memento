@@ -1546,7 +1546,8 @@
     "minutesAgo": "Hace {count} minutos",
     "hoursAgo": "Hace {count} horas",
     "daysAgo": "Hace {count} días",
-    "today": "Hoy"
+    "today": "Hoy",
+    "tomorrow": "Mañana"
   },
   "mcpSettings": {
     "title": "Herramientas de IA (MCP)",
@@ -4203,6 +4204,14 @@
     "openNotebookNamed": "Abrir el cuaderno «{name}»",
     "noNotes": "Sin notas"
   },
+  "noteTabs": {
+    "label": "Pestañas de las notas abiertas",
+    "actions": "Acciones de la pestaña",
+    "close": "Cerrar pestaña",
+    "closeNamed": "Cerrar la pestaña «{title}»",
+    "closeOthers": "Cerrar las demás pestañas",
+    "unavailable": "Esta nota ya no está disponible"
+  },
   "sidebarNav": {
     "pinned": "Fijadas",
     "recent": "Recientes",
@@ -4212,7 +4221,7 @@
     "unpin": "Desfijar",
     "collapseAll": "Contraer todo",
     "open": "Abrir",
-    "openNewTab": "Abrir en una pestaña nueva",
+    "openNewTab": "Abrir en una pestaña nueva del navegador",
     "moveTo": "Mover a…",
     "moveToTrash": "Mover a la papelera",
     "noteActions": "Acciones de la nota",
@@ -4547,5 +4556,48 @@
       "exchange": "Entradas y salidas",
       "setup": "Configurar"
     }
+  },
+  "tasks": {
+    "title": "Tareas",
+    "description": "Todas las casillas de tus notas, en un solo lugar.",
+    "filtersLabel": "Filtrar las tareas",
+    "filters": {
+      "todo": "Por hacer",
+      "overdue": "Vencidas",
+      "dated": "Con fecha",
+      "done": "Terminadas"
+    },
+    "groups": {
+      "overdue": "Vencidas",
+      "today": "Hoy",
+      "upcoming": "Próximas",
+      "undated": "Sin fecha",
+      "done": "Terminadas"
+    },
+    "search": "Buscar una tarea",
+    "priority": "Prioridad",
+    "priorityIs": "Prioridad: {priority}",
+    "anyPriority": "Todas las prioridades",
+    "priorities": {
+      "high": "Alta",
+      "medium": "Media",
+      "low": "Baja"
+    },
+    "dueDate": "Fecha límite",
+    "inAWeek": "En una semana",
+    "removeDate": "Quitar la fecha",
+    "editDetails": "Fecha y prioridad",
+    "layouts": {
+      "list": "Lista",
+      "calendar": "Calendario"
+    },
+    "previousMonth": "Mes anterior",
+    "nextMonth": "Mes siguiente",
+    "showMore": "Ver {count} más",
+    "emptyTitle": "Aún no hay tareas",
+    "emptyHint": "En una nota, escribe «/» y elige «{command}». Tus tareas aparecerán aquí.",
+    "nothingHere": "No hay tareas aquí.",
+    "noteChanged": "La nota ha cambiado mientras tanto. La lista se acaba de actualizar, inténtalo de nuevo.",
+    "openNote": "Abrir la nota «{title}»"
   }
 }

@@ -29,6 +29,7 @@ export const authConfig = {
         nextUrl.pathname.startsWith('/note/') ||
         nextUrl.pathname.startsWith('/brainstorm') ||
         nextUrl.pathname.startsWith('/insights') ||
+        nextUrl.pathname === '/tasks' ||
         nextUrl.pathname.startsWith('/revision')
       const isAdminPage = nextUrl.pathname.startsWith('/admin')
 

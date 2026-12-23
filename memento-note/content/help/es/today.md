@@ -54,3 +54,18 @@ La campana de la parte superior de la barra lateral muestra los próximos y los 
 <p>
   <img src="../../../public/help/notifications.webp" width="720" alt="El panel de notificaciones">
 </p>
+
+## Todas tus tareas
+
+**Tareas**, en la barra lateral, reúne las casillas de todas tus notas, incluidas las que han compartido contigo.
+
+<p>
+  <img src="../../../public/help/tasks.webp" width="720" alt="La página Tareas">
+</p>
+
+- Marca una tarea aquí y quedará marcada en su nota.
+- Haz clic en una tarea para abrir su nota.
+- Pasa el ratón sobre una tarea y haz clic en el icono de calendario para darle una fecha y una prioridad. El mismo icono está en la nota, al final de cada tarea.
+- Los dos iconos de arriba cambian entre la lista y el calendario.
+
+Para añadir una tarea, escribe <kbd>/</kbd> en una nota y elige **Lista de tareas**.

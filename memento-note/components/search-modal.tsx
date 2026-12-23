@@ -14,6 +14,7 @@ import {
   BookOpen,
   Network,
   GraduationCap,
+  ListTodo,
   Bot,
   Settings,
   Upload,
@@ -284,6 +285,14 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
         keywords: 'notes notebooks inbox carnets boite reception',
         icon: BookOpen,
         run: go('/home?forceList=1'),
+      },
+      {
+        id: 'go-tasks',
+        label: t('tasks.title'),
+        description: t('tasks.description'),
+        keywords: 'tasks todo to-do taches cases a faire echeance deadline',
+        icon: ListTodo,
+        run: go('/tasks'),
       },
       {
         id: 'go-connections',

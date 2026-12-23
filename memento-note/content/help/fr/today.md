@@ -54,3 +54,18 @@ La cloche, en haut de la barre latérale, montre les prochains rappels et ceux q
 <p>
   <img src="../../../public/help/notifications.webp" width="720" alt="Le panneau des notifications">
 </p>
+
+## Toutes vos tâches
+
+**Tâches**, dans la barre latérale, réunit les cases à cocher de toutes vos notes, y compris les notes partagées avec vous.
+
+<p>
+  <img src="../../../public/help/tasks.webp" width="720" alt="La page Tâches">
+</p>
+
+- Cochez une tâche ici : elle est cochée dans sa note.
+- Cliquez sur une tâche pour ouvrir sa note.
+- Passez la souris sur une tâche et cliquez sur l’icône de calendrier pour lui donner une date et une priorité. La même icône existe dans la note, à la fin de chaque tâche.
+- Les deux icônes en haut de la page passent de la liste au calendrier.
+
+Pour ajouter une tâche, tapez <kbd>/</kbd> dans une note et choisissez **Liste de tâches**.

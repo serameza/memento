@@ -10,6 +10,16 @@ Tekst, zadania, tabele, obrazy, wykresy i linki między notatkami, wszystko na j
 
 Niczego nie trzeba zapisywać ręcznie: Memento na bieżąco zachowuje to, co piszesz. Potwierdza to słowo **Zapisano** na górze notatki.
 
+## Kilka otwartych notatek naraz
+
+Na komputerze każda otwarta notatka zachowuje swoją kartę nad tekstem. Jedno kliknięcie przenosi z jednej notatki do drugiej.
+
+- Zamknij kartę krzyżykiem lub środkowym przyciskiem myszy. Sama notatka nie zostaje usunięta.
+- Przeciągnij kartę, aby ją przesunąć.
+- Kliknij kartę prawym przyciskiem myszy, a potem **Zamknij pozostałe karty**, aby zostawić tylko tę jedną.
+
+Karty pojawiają się, gdy otwarte są dwie notatki. Memento przechowuje ich do 12, w tej przeglądarce.
+
 ## Dodaj blok
 
 Wpisz <kbd>/</kbd> w pustym wierszu, aby otworzyć listę bloków.

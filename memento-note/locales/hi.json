@@ -1546,7 +1546,8 @@
     "minutesAgo": "{count} मिनट पहले",
     "hoursAgo": "{count} घंटे पहले",
     "daysAgo": "{count} दिन पहले",
-    "today": "आज"
+    "today": "आज",
+    "tomorrow": "कल"
   },
   "mcpSettings": {
     "title": "एआई टूल (MCP)",
@@ -4203,6 +4204,14 @@
     "openNotebookNamed": "नोटबुक “{name}” खोलें",
     "noNotes": "कोई नोट नहीं"
   },
+  "noteTabs": {
+    "label": "खुले नोट्स के टैब",
+    "actions": "टैब की कार्रवाइयाँ",
+    "close": "टैब बंद करें",
+    "closeNamed": "“{title}” टैब बंद करें",
+    "closeOthers": "अन्य टैब बंद करें",
+    "unavailable": "यह नोट अब उपलब्ध नहीं है"
+  },
   "sidebarNav": {
     "pinned": "पिन किए गए",
     "recent": "हाल के",
@@ -4212,7 +4221,7 @@
     "unpin": "पिन हटाएँ",
     "collapseAll": "सब समेटें",
     "open": "खोलें",
-    "openNewTab": "नए टैब में खोलें",
+    "openNewTab": "नए ब्राउज़र टैब में खोलें",
     "moveTo": "यहाँ ले जाएँ…",
     "moveToTrash": "ट्रैश में डालें",
     "noteActions": "नोट की क्रियाएँ",
@@ -4547,5 +4556,48 @@
       "exchange": "लाना और ले जाना",
       "setup": "सेटअप"
     }
+  },
+  "tasks": {
+    "title": "कार्य",
+    "description": "आपके नोट्स के सभी चेकबॉक्स, एक ही जगह पर।",
+    "filtersLabel": "कार्य फ़िल्टर करें",
+    "filters": {
+      "todo": "करने हैं",
+      "overdue": "समय सीमा पार",
+      "dated": "तारीख के साथ",
+      "done": "पूरे हुए"
+    },
+    "groups": {
+      "overdue": "समय सीमा पार",
+      "today": "आज",
+      "upcoming": "आने वाले",
+      "undated": "बिना तारीख",
+      "done": "पूरे हुए"
+    },
+    "search": "कार्य खोजें",
+    "priority": "प्राथमिकता",
+    "priorityIs": "प्राथमिकता: {priority}",
+    "anyPriority": "सभी प्राथमिकताएँ",
+    "priorities": {
+      "high": "उच्च",
+      "medium": "मध्यम",
+      "low": "निम्न"
+    },
+    "dueDate": "अंतिम तारीख",
+    "inAWeek": "एक हफ़्ते में",
+    "removeDate": "तारीख हटाएँ",
+    "editDetails": "तारीख और प्राथमिकता",
+    "layouts": {
+      "list": "सूची",
+      "calendar": "कैलेंडर"
+    },
+    "previousMonth": "पिछला महीना",
+    "nextMonth": "अगला महीना",
+    "showMore": "{count} और दिखाएँ",
+    "emptyTitle": "अभी कोई कार्य नहीं है",
+    "emptyHint": "किसी नोट में “/” टाइप करें, फिर “{command}” चुनें। आपके कार्य यहाँ दिखाई देंगे।",
+    "nothingHere": "यहाँ कोई कार्य नहीं है।",
+    "noteChanged": "इस बीच नोट बदल गया है। सूची अभी अपडेट हुई है, कृपया फिर से कोशिश करें।",
+    "openNote": "नोट “{title}” खोलें"
   }
 }

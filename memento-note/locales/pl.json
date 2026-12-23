@@ -1546,7 +1546,8 @@
     "minutesAgo": "{count} minut temu",
     "hoursAgo": "{count} godzin temu",
     "daysAgo": "{count} dni temu",
-    "today": "Dzisiaj"
+    "today": "Dzisiaj",
+    "tomorrow": "Jutro"
   },
   "mcpSettings": {
     "title": "Narzędzia AI (MCP)",
@@ -4221,6 +4222,14 @@
     "openNotebookNamed": "Otwórz notatnik „{name}”",
     "noNotes": "Brak notatek"
   },
+  "noteTabs": {
+    "label": "Karty otwartych notatek",
+    "actions": "Działania karty",
+    "close": "Zamknij kartę",
+    "closeNamed": "Zamknij kartę „{title}”",
+    "closeOthers": "Zamknij pozostałe karty",
+    "unavailable": "Ta notatka nie jest już dostępna"
+  },
   "sidebarNav": {
     "pinned": "Przypięte",
     "recent": "Ostatnie",
@@ -4230,7 +4239,7 @@
     "unpin": "Odepnij",
     "collapseAll": "Zwiń wszystko",
     "open": "Otwórz",
-    "openNewTab": "Otwórz w nowej karcie",
+    "openNewTab": "Otwórz w nowej karcie przeglądarki",
     "moveTo": "Przenieś do…",
     "moveToTrash": "Przenieś do kosza",
     "noteActions": "Akcje notatki",
@@ -4565,5 +4574,48 @@
       "exchange": "Wymiana danych",
       "setup": "Konfiguracja"
     }
+  },
+  "tasks": {
+    "title": "Zadania",
+    "description": "Wszystkie pola wyboru z Twoich notatek w jednym miejscu.",
+    "filtersLabel": "Filtruj zadania",
+    "filters": {
+      "todo": "Do zrobienia",
+      "overdue": "Zaległe",
+      "dated": "Z datą",
+      "done": "Ukończone"
+    },
+    "groups": {
+      "overdue": "Zaległe",
+      "today": "Dzisiaj",
+      "upcoming": "Nadchodzące",
+      "undated": "Bez daty",
+      "done": "Ukończone"
+    },
+    "search": "Szukaj zadania",
+    "priority": "Priorytet",
+    "priorityIs": "Priorytet: {priority}",
+    "anyPriority": "Wszystkie priorytety",
+    "priorities": {
+      "high": "Wysoki",
+      "medium": "Średni",
+      "low": "Niski"
+    },
+    "dueDate": "Termin",
+    "inAWeek": "Za tydzień",
+    "removeDate": "Usuń datę",
+    "editDetails": "Data i priorytet",
+    "layouts": {
+      "list": "Lista",
+      "calendar": "Kalendarz"
+    },
+    "previousMonth": "Poprzedni miesiąc",
+    "nextMonth": "Następny miesiąc",
+    "showMore": "Pokaż więcej: {count}",
+    "emptyTitle": "Nie ma jeszcze zadań",
+    "emptyHint": "W notatce wpisz „/”, a następnie wybierz „{command}”. Twoje zadania pojawią się tutaj.",
+    "nothingHere": "Brak zadań w tym miejscu.",
+    "noteChanged": "Notatka zmieniła się w międzyczasie. Lista została właśnie zaktualizowana, spróbuj ponownie.",
+    "openNote": "Otwórz notatkę „{title}”"
   }
 }

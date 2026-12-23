@@ -156,6 +156,8 @@ Abre la nota, haz clic en el icono de compartir y escribe el correo de una perso
 
 La persona acepta o rechaza desde sus notificaciones. La nota aparece entonces en su sección **Compartidas conmigo**. Puedes quitarle el acceso desde la misma ventana cuando quieras.
 
+Con **Editar**, puede cambiar el título y el texto. Las etiquetas, el cuaderno y la eliminación siguen en tus manos. Con **Ver**, la nota muestra **Solo lectura** en su pantalla.
+
 Para mostrar una nota a alguien sin cuenta, [publícala](./publishing.md).
 
 ## Archivo y papelera

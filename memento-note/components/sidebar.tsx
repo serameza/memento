@@ -34,6 +34,7 @@ import {
   FolderOpen,
   MoreHorizontal,
   GraduationCap,
+  ListTodo,
   FlaskConical,
   SquarePen,
 } from 'lucide-react'
@@ -72,7 +73,7 @@ import { isDashboardHomeRoute } from '@/lib/dashboard/home-route'
 import { getNotebookHue } from '@/lib/theme/notebook-colors'
 import { openAssistant } from '@/lib/ai/assistant-availability'
 import { NOTE_NAV_INDEX_KEY, useNoteNavIndex } from '@/lib/navigation/use-note-nav-index'
-import { setRecentNotesOwner } from '@/lib/navigation/recent-notes'
+import { setNoteListsOwner } from '@/lib/navigation/note-list-store'
 import { NOTE_DRAG_MIME, SidebarNoteRow, isNoteDrag } from '@/components/sidebar/note-row'
 import { NoteSections } from '@/components/sidebar/note-sections'
 import { useSidebarNoteActions } from '@/components/sidebar/use-note-actions'
@@ -761,7 +762,7 @@ export function Sidebar({
   }, [notebookNotes, groupByPrefix])
 
   useEffect(() => {
-    setRecentNotesOwner(user?.id)
+    setNoteListsOwner(user?.id)
   }, [user?.id])
 
   const notebooksPanelRef = useRef<HTMLDivElement>(null)
@@ -1816,6 +1817,12 @@ export function Sidebar({
             label={t('sidebar.reminders')}
             href="/home?reminders=1&forceList=1"
             isActive={isRemindersRoute}
+          />
+          <NavRow
+            icon={ListTodo}
+            label={t('tasks.title')}
+            href="/tasks"
+            isActive={pathname === '/tasks'}
           />
           {(hasShared || isSharedRoute) && (
             <NavRow

@@ -74,7 +74,11 @@ import { notebookHueFor, notebookTrail } from './notebook-trail'
 import { HEADER_ICON_BTN } from './header-styles'
 import { NotebookSwitcherPopover } from './notebook-switcher-popover'
 import { NotePrevNext } from './note-prev-next'
-import { useEditorNoteNav, useRecordOpenedNote } from './use-editor-note-nav'
+import {
+  useEditorNoteNav,
+  useRecordOpenedNote,
+  useSaveBeforeTabChange,
+} from './use-editor-note-nav'
 import { MoveToNotebookPickerPortal } from '@/components/move-to-notebook-picker'
 import { setNotePinned } from '@/lib/navigation/note-actions'
 
@@ -128,8 +132,9 @@ export function NoteEditorToolbar({
   })
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false)
 
-  // Header navigation: record the note in "Recent", leave it with edits saved, pin, move.
+  // Navigation: record the note in "Recent" and the tabs, leave it with edits saved, pin, move.
   useRecordOpenedNote(mode === 'fullPage')
+  useSaveBeforeTabChange(mode === 'fullPage')
   const { openNote, openNotebook, moveCurrentNote } = useEditorNoteNav()
   const [pinned, setPinned] = useState(Boolean(note.isPinned))
   useEffect(() => {
@@ -540,19 +545,23 @@ export function NoteEditorToolbar({
     }
 
     const noteTitle = state.title.trim() || t('notes.untitled')
-    const saveLabel = state.isSaving
-      ? t('notes.saving')
-      : state.isDirty
-        ? t('notes.dirtyStatus')
-        : t('notes.savedStatus')
+    const saveLabel = readOnly
+      ? t('notes.readOnly')
+      : state.isSaving
+        ? t('notes.saving')
+        : state.isDirty
+          ? t('notes.dirtyStatus')
+          : t('notes.savedStatus')
     // Breadcrumb: root notebook dot, its sub-notebooks (each opens its list), the note's notebook
     // (a switcher with its notes), then the note.
     const trail = notebookTrail(notebooks, note.notebookId)
     const ancestors = trail.slice(0, -1)
     const crumbHue = notebookHueFor(notebooks, note.notebookId)
-    const crumbName = trail[trail.length - 1]?.name || t('sidebar.inbox')
+    const ownsNote = !note._isShared
+    const crumbName =
+      trail[trail.length - 1]?.name || t(ownsNote ? 'sidebar.inbox' : 'sidebar.sharedWithMe')
     // A shared note's notebook belongs to someone else: the switcher would list the wrong notes.
-    const canSwitch = !readOnly && !note._isShared && (!note.notebookId || trail.length > 0)
+    const canSwitch = !readOnly && ownsNote && (!note.notebookId || trail.length > 0)
 
     return (
       <header
@@ -635,10 +644,16 @@ export function NoteEditorToolbar({
             role="status"
             className="me-2 hidden items-center gap-1.5 text-xs text-muted-foreground select-none sm:flex"
             title={
-              note.historyEnabled ? `${saveLabel} · ${t('notes.historyEnabledTooltip')}` : saveLabel
+              readOnly && note._isShared
+                ? t('notes.sharedReadOnly')
+                : note.historyEnabled
+                  ? `${saveLabel} · ${t('notes.historyEnabledTooltip')}`
+                  : saveLabel
             }
           >
-            {state.isSaving ? (
+            {readOnly ? (
+              <Eye className="size-3" aria-hidden />
+            ) : state.isSaving ? (
               <Loader2 className="size-3 animate-spin" aria-hidden />
             ) : (
               <span
@@ -671,7 +686,7 @@ export function NoteEditorToolbar({
           )}
 
           {/* 3. Publish */}
-          {!readOnly && (
+          {!readOnly && ownsNote && (
             <button
               type="button"
               title={
@@ -699,7 +714,7 @@ export function NoteEditorToolbar({
           )}
 
           {/* 4. Share */}
-          {!readOnly && (
+          {!readOnly && ownsNote && (
             <button
               title={t('notes.shareNoteTitle')}
               aria-label={t('notes.shareNoteAria')}
@@ -825,7 +840,7 @@ export function NoteEditorToolbar({
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
-              {!readOnly && (
+              {!readOnly && ownsNote && (
                 <>
                   <DropdownMenuItem onClick={() => void handleTogglePin()}>
                     {pinned ? (
@@ -835,16 +850,14 @@ export function NoteEditorToolbar({
                     )}
                     {pinned ? t('editorNav.unpin') : t('editorNav.pin')}
                   </DropdownMenuItem>
-                  {!note._isShared && (
-                    <DropdownMenuItem onClick={() => openMovePicker(moreButtonRef.current, 'end')}>
-                      <FolderInput className="h-4 w-4 me-2" />
-                      {t('editorNav.moveNoteMenu')}
-                    </DropdownMenuItem>
-                  )}
+                  <DropdownMenuItem onClick={() => openMovePicker(moreButtonRef.current, 'end')}>
+                    <FolderInput className="h-4 w-4 me-2" />
+                    {t('editorNav.moveNoteMenu')}
+                  </DropdownMenuItem>
                   <DropdownMenuSeparator />
                 </>
               )}
-              {!readOnly && (
+              {!readOnly && ownsNote && (
                 <DropdownMenuItem className="sm:hidden" onClick={() => setShareOpen(true)}>
                   <Share2 className="h-4 w-4 me-2" />
                   {t('notes.shareNoteTitle')}
@@ -948,14 +961,18 @@ export function NoteEditorToolbar({
                     <FileUp className="h-4 w-4 me-2" />
                     {t('richTextEditor.importMarkdown')}
                   </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem
-                    onClick={() => setConfirmDeleteOpen(true)}
-                    className="text-destructive focus:text-destructive"
-                  >
-                    <Trash2 className="h-4 w-4 me-2" />
-                    {t('notes.deleteNoteConfirmItem')}
-                  </DropdownMenuItem>
+                  {ownsNote && (
+                    <>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem
+                        onClick={() => setConfirmDeleteOpen(true)}
+                        className="text-destructive focus:text-destructive"
+                      >
+                        <Trash2 className="h-4 w-4 me-2" />
+                        {t('notes.deleteNoteConfirmItem')}
+                      </DropdownMenuItem>
+                    </>
+                  )}
                 </>
               )}
             </DropdownMenuContent>

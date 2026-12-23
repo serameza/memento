@@ -54,3 +54,18 @@ The bell at the top of the sidebar shows the next ones and those that are overdu
 <p>
   <img src="../../public/help/notifications.webp" width="720" alt="The notifications panel">
 </p>
+
+## All your tasks
+
+**Tasks**, in the sidebar, gathers the checkboxes from all your notes, including the notes shared with you.
+
+<p>
+  <img src="../../public/help/tasks.webp" width="720" alt="The Tasks page">
+</p>
+
+- Tick a task here, and it is ticked in its note.
+- Click a task to open its note.
+- Point to a task and click the calendar icon to give it a date and a priority. The same icon is there in the note, at the end of each task.
+- The two icons at the top switch between the list and the calendar.
+
+To add a task, type <kbd>/</kbd> in a note and choose **Task List**.
