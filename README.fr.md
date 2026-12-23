@@ -73,6 +73,11 @@ Suivez les étapes de Linux dans votre terminal WSL. Docker peut être soit Dock
 activée dans _Settings → Resources → WSL integration_, soit Docker Engine installé dans WSL. Clonez dans votre dossier
 personnel Linux plutôt que sous `/mnt/c` : la construction y est bien plus rapide.
 
+### Serveurs à la maison et panneaux d’hébergement
+
+CasaOS, ZimaOS, Cosmos, Coolify, Dokploy, Runtipi, TrueNAS, Unraid, OpenMediaVault et Portainer : prenez les fichiers
+prêts à l’emploi dans [`deploy/`](deploy/README.fr.md). Il n’y a rien à cloner.
+
 ### Ensuite
 
 Ouvrez <http://localhost:3000> et créez votre compte. **Le premier compte est l’administrateur.** Chaque nouveau compte

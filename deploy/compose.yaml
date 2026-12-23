@@ -1,0 +1,106 @@
+# Memento in one file, for servers that install an app from a single Compose file: CasaOS, ZimaOS, TrueNAS,
+# Unraid, OpenMediaVault, Portainer, Dokploy, Coolify...
+# Nothing to fill in. The first start writes random passwords in the "secrets" volume and keeps them.
+# Memento is then on port 3000: the first account created is the administrator.
+name: memento
+
+services:
+  # Runs for a second at each start, then stops: this is normal.
+  setup:
+    image: redis:7-alpine
+    restart: 'no'
+    entrypoint: ['/bin/sh', '-c']
+    command:
+      - |
+        cd /secrets
+        for name in database session encryption tasks; do
+          [ -s $$name ] || od -An -N32 -tx1 /dev/urandom | tr -d ' \n' > $$name
+        done
+        chmod 444 *
+        chown 1001:1001 /data/uploads /data/backups
+    volumes:
+      - secrets:/secrets
+      - uploads:/data/uploads
+      - backups:/data/backups
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: memento
+      POSTGRES_DB: memento
+      POSTGRES_PASSWORD_FILE: /secrets/database
+    volumes:
+      - secrets:/secrets:ro
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U memento']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - redis:/data
+
+  app:
+    image: ghcr.io/serameza/memento:latest
+    restart: unless-stopped
+    entrypoint: ['/bin/sh', '-c']
+    command:
+      - |
+        export DATABASE_URL=postgresql://memento:$$(cat /secrets/database)@postgres:5432/memento
+        export NEXTAUTH_SECRET=$$(cat /secrets/session)
+        export MASTER_ENCRYPTION_KEY=$$(cat /secrets/encryption)
+        export CRON_SECRET=$$(cat /secrets/tasks)
+        exec ./docker-entrypoint.sh
+    environment:
+      # Address people type in their browser, for the links in e-mails and published pages.
+      # Example: https://notes.example.com
+      NEXTAUTH_URL: ${MEMENTO_URL:-}
+      REDIS_URL: redis://redis:6379
+      MCP_INTERNAL_URL: http://mcp:3001
+      MCP_SERVER_MODE: sse
+    ports:
+      - '${APP_PORT:-3000}:3000'
+    volumes:
+      - secrets:/secrets:ro
+      - uploads:/app/data/uploads
+      - backups:/app/data/backups
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  # Lets Claude, Cursor and other assistants work with your notes, at <your address>/mcp.
+  mcp:
+    image: ghcr.io/serameza/memento-mcp:latest
+    restart: unless-stopped
+    entrypoint: ['/bin/sh', '-c']
+    command:
+      - |
+        export DATABASE_URL=postgresql://memento:$$(cat /secrets/database)@postgres:5432/memento
+        exec /app/start.sh
+    environment:
+      APP_BASE_URL: http://app:3000
+      MCP_MODE: sse
+      MCP_REQUIRE_AUTH: 'true'
+    volumes:
+      - secrets:/secrets:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  secrets:
+  database:
+  redis:
+  uploads:
+  backups:

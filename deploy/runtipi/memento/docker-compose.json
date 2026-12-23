@@ -1,0 +1,133 @@
+{
+  "services": [
+    {
+      "name": "memento",
+      "image": "ghcr.io/serameza/memento:1.0.2",
+      "isMain": true,
+      "internalPort": 3000,
+      "user": "0:0",
+      "environment": [
+        {
+          "key": "DATABASE_URL",
+          "value": "postgresql://memento:${MEMENTO_DB_PASSWORD}@memento-db:5432/memento"
+        },
+        {
+          "key": "REDIS_URL",
+          "value": "redis://memento-redis:6379"
+        },
+        {
+          "key": "MCP_INTERNAL_URL",
+          "value": "http://memento-mcp:3001"
+        },
+        {
+          "key": "MCP_SERVER_MODE",
+          "value": "sse"
+        },
+        {
+          "key": "NEXTAUTH_URL",
+          "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
+        },
+        {
+          "key": "NEXTAUTH_SECRET",
+          "value": "${MEMENTO_SESSION_SECRET}"
+        },
+        {
+          "key": "MASTER_ENCRYPTION_KEY",
+          "value": "${MEMENTO_ENCRYPTION_KEY}"
+        },
+        {
+          "key": "CRON_SECRET",
+          "value": "${MEMENTO_CRON_SECRET}"
+        }
+      ],
+      "dependsOn": {
+        "memento-db": {
+          "condition": "service_healthy"
+        },
+        "memento-redis": {
+          "condition": "service_started"
+        }
+      },
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/uploads",
+          "containerPath": "/app/data/uploads"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/backups",
+          "containerPath": "/app/data/backups"
+        }
+      ]
+    },
+    {
+      "name": "memento-mcp",
+      "image": "ghcr.io/serameza/memento-mcp:1.0.2",
+      "environment": [
+        {
+          "key": "DATABASE_URL",
+          "value": "postgresql://memento:${MEMENTO_DB_PASSWORD}@memento-db:5432/memento"
+        },
+        {
+          "key": "APP_BASE_URL",
+          "value": "http://memento:3000"
+        },
+        {
+          "key": "MCP_MODE",
+          "value": "sse"
+        },
+        {
+          "key": "MCP_REQUIRE_AUTH",
+          "value": "true"
+        }
+      ],
+      "dependsOn": {
+        "memento-db": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    {
+      "name": "memento-db",
+      "image": "pgvector/pgvector:pg16",
+      "environment": [
+        {
+          "key": "POSTGRES_USER",
+          "value": "memento"
+        },
+        {
+          "key": "POSTGRES_PASSWORD",
+          "value": "${MEMENTO_DB_PASSWORD}"
+        },
+        {
+          "key": "POSTGRES_DB",
+          "value": "memento"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/postgres",
+          "containerPath": "/var/lib/postgresql/data"
+        }
+      ],
+      "healthCheck": {
+        "test": "pg_isready -U memento",
+        "interval": "5s",
+        "timeout": "5s",
+        "retries": 20
+      }
+    },
+    {
+      "name": "memento-redis",
+      "image": "redis:7-alpine",
+      "command": "redis-server --appendonly yes",
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/redis",
+          "containerPath": "/data"
+        }
+      ]
+    }
+  ],
+  "schemaVersion": 2,
+  "$schema": "https://schemas.runtipi.io/v2/dynamic-compose.json"
+}
