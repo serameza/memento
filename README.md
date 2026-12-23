@@ -38,8 +38,8 @@ It is also in the app, behind the **?** at the bottom of the sidebar.
 Without installing anything: [memento-note.com](https://memento-note.com).
 
 On your own computer, Memento runs in Docker, on Linux, on Windows and in WSL. The images are downloaded ready to
-run, for PC processors (amd64): about 500 MB for Memento, plus PostgreSQL and Redis. On ARM, Memento is built on
-your machine: about 4 GB of free memory, 10 GB of disk and 5 to 15 minutes the first time.
+run, for PC (amd64) and ARM (arm64, such as a Raspberry Pi 4 or 5) processors: about 500 MB for Memento, plus
+PostgreSQL and Redis.
 
 **The installation on video (2 min 39 s):**
 
@@ -117,7 +117,7 @@ docker compose pull
 docker compose up -d
 ```
 
-On ARM, or to run your own changes: `docker compose up -d --build`.
+To run your own changes: `docker compose up -d --build` (about 4 GB of free memory, 10 GB of disk and 5 to 15 minutes).
 
 The database is saved to the `backups` volume before each migration.
 

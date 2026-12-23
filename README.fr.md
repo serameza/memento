@@ -39,9 +39,8 @@ d’écran, dans les mêmes 15 langues. Il est aussi dans l’application, derri
 Sans rien installer : [memento-note.com](https://memento-note.com).
 
 Sur votre propre ordinateur, Memento tourne dans Docker, sous Linux, sous Windows et dans WSL. Les images se
-téléchargent prêtes à l’emploi, pour les processeurs de PC (amd64) : environ 500 Mo pour Memento, plus PostgreSQL et
-Redis. Sur ARM, Memento est construit sur votre machine : environ 4 Go de mémoire libre, 10 Go de disque et 5 à 15
-minutes la première fois.
+téléchargent prêtes à l’emploi, pour les processeurs de PC (amd64) et ARM (arm64, par exemple un Raspberry Pi 4 ou 5) :
+environ 500 Mo pour Memento, plus PostgreSQL et Redis.
 
 **L’installation en vidéo (2 min 39) :**
 
@@ -120,7 +119,8 @@ docker compose pull
 docker compose up -d
 ```
 
-Sur ARM, ou pour lancer vos propres modifications : `docker compose up -d --build`.
+Pour lancer vos propres modifications : `docker compose up -d --build` (environ 4 Go de mémoire libre, 10 Go de disque
+et 5 à 15 minutes).
 
 La base de données est enregistrée dans le volume `backups` avant chaque migration.
 
