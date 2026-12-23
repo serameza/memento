@@ -15,7 +15,7 @@ interface UseTitleSuggestionsProps {
 }
 
 export function useTitleSuggestions({ content, enabled = true }: UseTitleSuggestionsProps) {
-  const { hasAiConsent } = useAiConsent()
+  const { hasSuggestions } = useAiConsent()
   const [suggestions, setSuggestions] = useState<TitleSuggestion[]>([])
   const [isAnalyzing, setIsAnalyzing] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -43,7 +43,7 @@ export function useTitleSuggestions({ content, enabled = true }: UseTitleSuggest
 
     const generateTitles = async () => {
       // Background suggestion: never interrupt writing to ask for AI consent (it navigates away).
-      if (!hasAiConsent) {
+      if (!hasSuggestions) {
         setSuggestions([])
         return
       }
@@ -84,7 +84,7 @@ export function useTitleSuggestions({ content, enabled = true }: UseTitleSuggest
     }
 
     generateTitles()
-  }, [debouncedContent, enabled, hasAiConsent])
+  }, [debouncedContent, enabled, hasSuggestions])
 
   // Cleanup on unmount
   useEffect(() => {

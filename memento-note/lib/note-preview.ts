@@ -1,5 +1,5 @@
 import type { Note } from '@/lib/types'
-import { INLINE_TAG } from '@/lib/text/plain-text'
+import { INLINE_TAG, withoutFormulas } from '@/lib/text/plain-text'
 
 const MD_IMG = /!\[[^\]]*\]\(([^)\s]+)\)/g
 const HTML_IMG = /<img[^>]+src=["']([^"']+)["'][^>]*>/gi
@@ -29,7 +29,7 @@ function decodeHtmlEntities(text: string): string {
 function stripMarkdownPreview(raw: string, maxLen = 180): string {
   if (!raw?.trim()) return ''
   const t = decodeHtmlEntities(
-    raw
+    withoutFormulas(raw)
       .replace(/<(?:br|\/p|\/h[1-6]|\/li|\/div|\/blockquote|\/pre)\b[^>]*>/gi, ' ')
       .replace(/<\/?[a-z][^>]*>/gi, ''),
   )
@@ -88,7 +88,9 @@ export function getNoteFeedImage(note: Note): string | null {
 export function getNotePlainExcerpt(note: Note, maxLen = 240): string {
   let raw = note.content || ''
   raw = raw.replace(/!\[[^\]]*\]\([^)]+\)/g, ' ')
-  raw = raw.replace(INLINE_TAG, '').replace(/<[^>]+>/g, ' ')
+  raw = withoutFormulas(raw)
+    .replace(INLINE_TAG, '')
+    .replace(/<[^>]+>/g, ' ')
   raw = decodeHtmlEntities(raw)
   // Text-drawn tables and rules (box-drawing characters, ASCII rows) read as noise in a preview.
   raw = raw.replace(/[\u2500-\u257F]+/g, ' ').replace(/(?:[|+=_-]\s*){4,}/g, ' ')

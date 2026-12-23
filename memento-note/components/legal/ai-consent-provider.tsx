@@ -15,6 +15,13 @@ import { useLanguage } from '@/lib/i18n'
 interface AiConsentContextType {
   hasAiConsent: boolean
   requestAiConsent: () => Promise<boolean>
+  /**
+   * Same two for the suggestions on notes (titles, labels, notebook, related notes): the public demo
+   * simulates them without any AI service, so it has no consent to ask.
+   */
+  hasSuggestions: boolean
+  requestSuggestions: () => Promise<boolean>
+  isSimulated: boolean
   revokeConsent: () => Promise<void>
 }
 
@@ -58,7 +65,7 @@ export function AiConsentProvider({
     }
   }, [session?.aiSessionConsent])
 
-  // Every AI feature asks here first: the public demo has no AI, and says so instead of asking.
+  // Every AI feature asks here first: the public demo has no AI service, and says so instead.
   const isDemo = session?.user?.demoExpiresAt !== undefined
 
   const hasAiConsent =
@@ -82,6 +89,12 @@ export function AiConsentProvider({
       pendingResolveRef.current = resolve
     })
   }, [hasAiConsent, isDemo, t])
+
+  const hasSuggestions = isDemo || hasAiConsent
+  const requestSuggestions = useCallback(
+    () => (isDemo ? Promise.resolve(true) : requestAiConsent()),
+    [isDemo, requestAiConsent],
+  )
 
   const handleConfirm = async (remember: boolean) => {
     setModalOpen(false)
@@ -195,6 +208,9 @@ export function AiConsentProvider({
       value={{
         hasAiConsent,
         requestAiConsent,
+        hasSuggestions,
+        requestSuggestions,
+        isSimulated: isDemo,
         revokeConsent,
       }}
     >

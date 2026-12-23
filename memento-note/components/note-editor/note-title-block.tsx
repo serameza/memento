@@ -27,7 +27,7 @@ export function NoteTitleBlock() {
   const { note, state, actions, readOnly, fullPage, richTextEditorRef, textareaRef } =
     useNoteEditorContext()
   const { t } = useLanguage()
-  const { requestAiConsent } = useAiConsent()
+  const { requestSuggestions } = useAiConsent()
   const titleRef = useRef<HTMLTextAreaElement>(null)
   // Suggestions fetched on an explicit click: the title only changes when the user picks one.
   const [titleChoices, setTitleChoices] = useState<TitleSuggestion[]>([])
@@ -57,7 +57,7 @@ export function NoteTitleBlock() {
       toast.error(t('ai.titleGenerationMinWords', { count: wordCount }))
       return
     }
-    const consented = await requestAiConsent()
+    const consented = await requestSuggestions()
     if (!consented) return
     setIsFetchingTitles(true)
     setTitleChoices([])

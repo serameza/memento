@@ -78,7 +78,7 @@ export function NoteEditorProvider({
   const { data: session } = useSession()
   const { t } = useLanguage()
   const tp = usePlural()
-  const { requestAiConsent } = useAiConsent()
+  const { requestAiConsent, requestSuggestions } = useAiConsent()
   const queryClient = useQueryClient()
   const {
     labels: globalLabels,
@@ -557,7 +557,7 @@ export function NoteEditorProvider({
       return
     }
 
-    const consented = await requestAiConsent()
+    const consented = await requestSuggestions()
     if (!consented) return
 
     setIsGeneratingTitles(true)

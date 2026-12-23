@@ -10,7 +10,7 @@ with AI only if you want it.
 
 [<img src="docs/try-demo.png" alt="Try the demo" height="44">](https://demo.memento-note.com)
 
-One click, no account: ten example notes in a space of your own, erased after 24 hours. The demo has no AI.
+One click, no account: example notes in a space of your own, erased after 24 hours. AI is simulated in the demo.
 
 ![A few notes in Memento](docs/home.png)
 
@@ -21,7 +21,7 @@ One click, no account: ten example notes in a space of your own, erased after 24
 - **Finds by meaning.** Look for “trip budget” and the note called “Lisbon expenses” comes up.
 - **Memory Echo.** While you write, related older notes appear beside the page.
 - **Answers from your notes.** Ask a question; the answer comes with the notes it was taken from.
-- **Notebooks your way.** As a list, gallery, table or kanban board, with sub-notebooks, labels and reminders.
+- **Notebooks your way.** Each one keeps its own view (list, gallery, table or kanban board), with sub-notebooks, labels and reminders.
 - **Tasks in one place.** Every checkbox from your notes, with a date and a priority, as a list or a calendar.
 - **A journal.** One note per day, with a calendar to open any day.
 - **Remembers with you.** Flashcards made from your notes, with spaced repetition.

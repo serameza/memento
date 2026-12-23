@@ -6,6 +6,8 @@ import { reindexNoteNow } from '@/lib/embeddings'
 import { getNoteFeedImage } from '@/lib/note-preview'
 import { htmlToBlockText, stripClipFooterFromHtml } from '@/lib/text/plain-text'
 import type { Note } from '@/lib/types'
+import { isDemoMode } from '@/lib/demo/mode'
+import { simulateConnections } from '@/lib/demo/simulated-ai'
 import { hasUserAiConsent, aiConsentForbiddenResponse } from '@/lib/consent/server-consent'
 
 /**
@@ -20,7 +22,8 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    if (!(await hasUserAiConsent())) {
+    const isDemo = isDemoMode()
+    if (!isDemo && !(await hasUserAiConsent())) {
       return aiConsentForbiddenResponse()
     }
 
@@ -50,12 +53,14 @@ export async function GET(req: NextRequest) {
       where: { id: noteId, userId: session.user.id },
       select: { title: true, content: true },
     })
-    if (current?.content?.trim()) {
+    if (!isDemo && current?.content?.trim()) {
       await reindexNoteNow(noteId, current.title, current.content)
     }
 
     // Get all connections for the note
-    const allConnections = await memoryEchoService.getConnectionsForNote(noteId, session.user.id)
+    const allConnections = isDemo
+      ? await simulateConnections(noteId, session.user.id)
+      : await memoryEchoService.getConnectionsForNote(noteId, session.user.id)
 
     // Calculate pagination
     const total = allConnections.length

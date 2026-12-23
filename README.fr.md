@@ -10,7 +10,7 @@ de révision et des pages web, avec l’IA seulement si vous le voulez.
 
 [<img src="docs/try-demo.fr.png" alt="Essayer la démo" height="44">](https://demo.memento-note.com)
 
-Un clic, sans compte : dix notes d’exemple dans un espace à vous, effacé au bout de 24 heures. La démo n’a pas d’IA.
+Un clic, sans compte : des notes d’exemple dans un espace à vous, effacé au bout de 24 heures. L’IA est simulée dans la démo.
 
 ![L’écran d’accueil de Memento](docs/home.fr.png)
 
@@ -21,7 +21,7 @@ Un clic, sans compte : dix notes d’exemple dans un espace à vous, effacé au
 - **Il cherche par le sens.** Cherchez « budget voyage » et la note « Dépenses Lisbonne » apparaît.
 - **Memory Echo.** Pendant que vous écrivez, vos anciennes notes sur le même sujet s’affichent à côté de la page.
 - **Il répond à partir de vos notes.** Posez une question : la réponse arrive avec les notes d’où elle vient.
-- **Des carnets à votre façon.** En liste, en galerie, en tableau ou en kanban, avec des sous-carnets, des étiquettes et des rappels.
+- **Des carnets à votre façon.** Chacun garde son affichage (liste, galerie, tableau ou kanban), avec des sous-carnets, des étiquettes et des rappels.
 - **Vos tâches au même endroit.** Toutes les cases à cocher de vos notes, avec une date et une priorité, en liste ou en calendrier.
 - **Un journal.** Une note par jour, avec un calendrier pour ouvrir n’importe quel jour.
 - **Il vous aide à retenir.** Des cartes de révision tirées de vos notes, avec répétition espacée.

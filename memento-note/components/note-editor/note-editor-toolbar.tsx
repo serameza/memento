@@ -105,10 +105,10 @@ export function NoteEditorToolbar({
     useNoteEditorContext()
   // Same request as the inspector (cached): related notes show on the inspector button.
   // No request while the AI consent is missing (the server would answer 403).
-  const { requestAiConsent, hasAiConsent } = useAiConsent()
+  const { requestAiConsent, hasSuggestions } = useAiConsent()
   const echoConnections = useEchoConnections(
     note.id,
-    fullPage && !readOnly && hasAiConsent,
+    fullPage && !readOnly && hasSuggestions,
     state.lastSavedAt?.getTime() ?? null,
   )
   const echoCount = echoConnections?.length ?? 0

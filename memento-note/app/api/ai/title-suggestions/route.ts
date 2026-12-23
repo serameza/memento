@@ -13,6 +13,8 @@ import {
 import { noteToSource } from '@/lib/ai/note-source'
 import { markAiUsage } from '@/lib/ai/usage/context'
 import { AiNotConfiguredError } from '@/lib/ai/router'
+import { isDemoMode } from '@/lib/demo/mode'
+import { simulateTitles } from '@/lib/demo/simulated-ai'
 
 const requestSchema = z.object({
   content: z.string().min(1, 'Content cannot be empty'),
@@ -26,6 +28,11 @@ export async function POST(req: NextRequest) {
     const session = await auth()
     if (!session?.user?.id) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
+    if (isDemoMode()) {
+      const { content } = requestSchema.parse(await req.json())
+      return NextResponse.json({ suggestions: await simulateTitles(content, session.user.id) })
     }
 
     // GDPR AI Consent check

@@ -31,7 +31,7 @@ export function BatchOrganizationDialog({
   onNotesMoved,
 }: BatchOrganizationDialogProps) {
   const { t, language } = useLanguage()
-  const { requestAiConsent } = useAiConsent()
+  const { requestSuggestions, isSimulated } = useAiConsent()
   const [plan, setPlan] = useState<OrganizationPlan | null>(null)
   const [loading, setLoading] = useState(false)
   const [applying, setApplying] = useState(false)
@@ -43,7 +43,7 @@ export function BatchOrganizationDialog({
     setLoading(true)
     setFetchError(null)
     try {
-      const consented = await requestAiConsent()
+      const consented = await requestSuggestions()
       if (!consented) {
         setLoading(false)
         return
@@ -177,7 +177,10 @@ export function BatchOrganizationDialog({
             <Wand2 className="h-5 w-5" />
             {t('ai.batchOrganization.title')}
           </DialogTitle>
-          <DialogDescription>{t('ai.batchOrganization.description')}</DialogDescription>
+          <DialogDescription>
+            {t('ai.batchOrganization.description')}
+            {isSimulated && ` ${t('demo.simulated')}`}
+          </DialogDescription>
         </DialogHeader>
 
         {loading ? (

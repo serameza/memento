@@ -30,6 +30,7 @@ import {
   setNotesLayoutPreference,
 } from '@/lib/notes-view-preference'
 import { useNotebookSchema } from '@/hooks/use-notebook-schema'
+import { countPlainWords } from '@/lib/text/plain-text'
 import {
   bootstrapStructuredNotebook,
   ensureKanbanStatusField,
@@ -218,6 +219,8 @@ interface HomeClientProps {
   initialNotes: Note[] | null
   initialSettings: InitialSettings
   initialLayoutMode?: NotesLayoutMode
+  /** Display kept by the notebook in the address, known before the list of notebooks is loaded. */
+  initialNotebookView?: string | null
 }
 
 /** Quiet skeletons shaped like the active view. */
@@ -333,6 +336,7 @@ export function HomeClient({
   initialNotes,
   initialSettings,
   initialLayoutMode = 'list',
+  initialNotebookView = null,
 }: HomeClientProps) {
   const searchParams = useSearchParams()
   const router = useRouter()
@@ -364,6 +368,7 @@ export function HomeClient({
     refreshNotebooks,
     moveNoteToNotebookOptimistic,
     updateNotebook,
+    setNotebookView,
     trashNotebook,
   } = useNotebooks()
   const labelsRef = useRef(labels)
@@ -379,7 +384,6 @@ export function HomeClient({
   const [isTagsExpanded, setIsTagsExpanded] = useState(false)
   const [tagFiltersOpen, setTagFiltersOpen] = useState(false)
   const [tagSearchQuery, setTagSearchQuery] = useState('')
-  const [layoutMode, setLayoutMode] = useState<NotesLayoutMode>(initialLayoutMode)
   const [addPropertyOpen, setAddPropertyOpen] = useState(false)
   const [isEnablingStructured, setIsEnablingStructured] = useState(false)
   const [showStructuredWizard, setShowStructuredWizard] = useState(false)
@@ -430,6 +434,22 @@ export function HomeClient({
   const notebookFilter = searchParams.get('notebook')
   const isInboxView =
     !notebookFilter && searchParams.get('shared') !== '1' && searchParams.get('reminders') !== '1'
+  // A notebook keeps the display chosen for it. The others, and the inbox, share the one of the browser.
+  const [browserLayout, setBrowserLayout] = useState<NotesLayoutMode>(initialLayoutMode)
+  const openNotebook = notebooks.find((notebook) => notebook.id === notebookFilter)
+  const notebookView = openNotebook ? openNotebook.viewMode : initialNotebookView
+  const layoutMode: NotesLayoutMode = notebookFilter
+    ? parseNotesLayoutMode(notebookView ?? browserLayout)
+    : browserLayout === 'kanban'
+      ? 'list'
+      : browserLayout
+  const setLayoutMode = useCallback(
+    (mode: NotesLayoutMode) => {
+      if (notebookFilter) setNotebookView(notebookFilter, mode)
+      else setBrowserLayout(mode)
+    },
+    [notebookFilter, setNotebookView],
+  )
   const schemaHook = useNotebookSchema(notebookFilter)
   const structuredModeActive = Boolean(notebookFilter && schemaHook.schema)
   const wantsStructuredView = Boolean(
@@ -442,34 +462,22 @@ export function HomeClient({
   }, [isInboxView])
 
   useEffect(() => {
-    if (layoutMode === 'gallery') {
-      setLayoutMode('grid')
-    }
-  }, [])
-
-  useEffect(() => {
-    if (!notebookFilter && (layoutMode === 'kanban' || layoutMode === 'gallery')) {
-      setLayoutMode('list')
-    }
-  }, [notebookFilter, layoutMode])
-
-  useEffect(() => {
     const storedLayout = parseNotesLayoutMode(localStorage.getItem(NOTES_LAYOUT_STORAGE_KEY))
     if (storedLayout !== initialLayoutMode) {
-      setLayoutMode(storedLayout)
+      setBrowserLayout(storedLayout)
       setNotesLayoutPreference(storedLayout)
     }
   }, [initialLayoutMode])
 
   useEffect(() => {
-    setNotesLayoutPreference(layoutMode)
-  }, [layoutMode])
+    setNotesLayoutPreference(browserLayout)
+  }, [browserLayout])
 
   useEffect(() => {
     const onLayoutChange = (e: Event) => {
       const detail = (e as CustomEvent<{ layout?: NotesLayoutMode }>).detail?.layout
       if (detail === 'grid' || detail === 'list' || detail === 'table' || detail === 'kanban') {
-        setLayoutMode(detail)
+        setBrowserLayout(detail)
       }
     }
     window.addEventListener('memento-notes-layout-change', onLayoutChange)
@@ -621,11 +629,7 @@ export function HomeClient({
       emitNoteChange({ type: 'created', note })
 
       if (!note.notebookId) {
-        const wordCount = (note.content || '')
-          .trim()
-          .split(/\s+/)
-          .filter((w) => w.length > 0).length
-        if (wordCount >= 20) {
+        if (countPlainWords(note.content || '') >= 20) {
           setNotebookSuggestion({ noteId: note.id, content: note.content || '' })
         }
       }
@@ -757,7 +761,14 @@ export function HomeClient({
         setIsEnablingStructured(false)
       }
     },
-    [notebookFilter, structuredFieldLabels, structuredBootstrapActions, schemaHook, t],
+    [
+      notebookFilter,
+      structuredFieldLabels,
+      structuredBootstrapActions,
+      schemaHook,
+      setLayoutMode,
+      t,
+    ],
   )
 
   const handleQuickAddKanbanStatus = useCallback(async () => {
@@ -769,11 +780,14 @@ export function HomeClient({
     }
   }, [structuredFieldLabels, structuredBootstrapActions, schemaHook, t])
 
-  const selectLayoutMode = useCallback((mode: NotesLayoutMode) => {
-    if (mode === 'gallery') return
-    // "Table" covers both displays of the table (rows, kanban): keep the one in use.
-    setLayoutMode((prev) => (mode === 'table' && prev === 'kanban' ? prev : mode))
-  }, [])
+  const selectLayoutMode = useCallback(
+    (mode: NotesLayoutMode) => {
+      if (mode === 'gallery') return
+      // "Table" covers both displays of the table (rows, kanban): keep the one in use.
+      setLayoutMode(mode === 'table' && layoutMode === 'kanban' ? 'kanban' : mode)
+    },
+    [layoutMode, setLayoutMode],
+  )
 
   const showStructuredIntro = wantsStructuredView && !structuredModeActive && !schemaHook.loading
   const showStructuredDataView = wantsStructuredView && structuredModeActive && schemaHook.schema

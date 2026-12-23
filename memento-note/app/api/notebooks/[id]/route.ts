@@ -34,7 +34,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
         { status: 400 },
       )
     }
-    const { name, icon, color, order, trashedAt, parentId } = parsed.data
+    const { name, icon, color, order, trashedAt, parentId, viewMode } = parsed.data
 
     const existing = await prisma.notebook.findUnique({
       where: { id },
@@ -81,6 +81,7 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
     if (icon !== undefined) updateData.icon = icon
     if (color !== undefined) updateData.color = color
     if (order !== undefined) updateData.order = order
+    if (viewMode !== undefined) updateData.viewMode = viewMode
     if (trashedAt !== undefined) updateData.trashedAt = trashedAt ? new Date(trashedAt) : null
     if (parentId !== undefined)
       updateData.parent = parentId ? { connect: { id: parentId } } : { disconnect: true }

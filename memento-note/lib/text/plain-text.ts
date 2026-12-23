@@ -14,11 +14,18 @@ export const MIN_WORDS_FOR_AUTO_TITLE = 50
 export function countPlainWords(htmlOrText: string): number {
   const plain = stripHtmlToPlainText(htmlOrText)
   if (!plain) return 0
-  return plain.split(/\s+/).filter((w) => w.length > 0).length
+  // Chinese and Japanese write without spaces: two characters make about one word.
+  const unspaced =
+    plain.match(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu)?.length ?? 0
+  return plain.split(/\s+/).length + Math.floor(unspaced / 2)
 }
 
 /** Tags inside a sentence: removing them must not add a space ("<b>Paris</b>,"). */
 export const INLINE_TAG = /<\/?(?:strong|b|em|i|u|s|mark|code|span|a|sub|sup)(?:\s[^>]*)?>/gi
+
+/** Without the formulas: inside a sentence, their LaTeX code is unreadable. */
+export const withoutFormulas = (html: string): string =>
+  html.replace(/<div[^>]*data-type="math-equation"[^>]*>[\s\S]*?(?:<\/div>|$)/gi, ' ')
 
 export function stripHtmlToPlainText(html: string): string {
   if (!html) return ''

@@ -1,8 +1,13 @@
+import { existsSync } from 'node:fs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const db = vi.hoisted(() => ({
+  language: 'fr',
   users: vi.fn(),
   notes: vi.fn(),
+  notebooks: vi.fn(),
+  labels: vi.fn(),
+  links: vi.fn(),
   deleteAccount: vi.fn(),
   uploads: 0,
 }))
@@ -12,7 +17,13 @@ vi.mock('next/headers', () => ({
   cookies: async () => ({ get: () => undefined }),
 }))
 vi.mock('@/lib/prisma', () => {
-  const prisma = { user: { findMany: db.users }, note: { findMany: db.notes } }
+  const prisma = {
+    user: { findMany: db.users },
+    note: { findMany: db.notes, findFirst: async () => ({ language: db.language }) },
+    notebook: { findMany: db.notebooks },
+    label: { findMany: db.labels },
+    noteLink: { findMany: db.links },
+  }
   return { default: prisma, prisma }
 })
 vi.mock('@/lib/i18n/detect-user-language', () => ({
@@ -29,12 +40,19 @@ import { authConfig } from '@/auth.config'
 import { getProviderInstance } from '@/lib/ai/factory'
 import { AiNotConfiguredError } from '@/lib/ai/router'
 import { isRegistrationOpen } from '@/lib/auth/registration-open'
-import { exampleNotebooks } from '@/lib/demo/example-notes'
+import { exampleNotes } from '@/lib/demo/example-notes'
 import { DEMO_MAX_FILE_MB, DEMO_MAX_FILES, isDemoMode, isDemoOver } from '@/lib/demo/mode'
 import { purgeExpiredDemoAccounts } from '@/lib/demo/purge'
 import { refuseDemoUpload, refuseInDemo } from '@/lib/demo/restrictions'
-import { SUPPORTED_LANGUAGES } from '@/lib/i18n/languages'
+import {
+  simulateConnections,
+  simulateLabels,
+  simulateOrganization,
+  simulateTitles,
+} from '@/lib/demo/simulated-ai'
+import { SUPPORTED_LANGUAGES, type SupportedLanguage } from '@/lib/i18n/languages'
 import { isMailConfigured, sendEmail } from '@/lib/mail'
+import { countPlainWords, MIN_WORDS_FOR_AUTO_TITLE } from '@/lib/text/plain-text'
 
 const upload = (bytes?: number) =>
   new Request('http://localhost/api/upload', {
@@ -121,22 +139,101 @@ describe('fin d’un compte de démo', () => {
   })
 })
 
+/** The account of a visitor, as create-account.ts writes it. */
+async function openAccount(language: SupportedLanguage) {
+  db.language = language
+  const { notebooks, inbox } = await exampleNotes(language)
+  const createdAt = new Date()
+  const row = (note: (typeof inbox)[number], notebookId: string | null) => ({
+    ...note,
+    labels: JSON.stringify(note.labels),
+    notebookId,
+    createdAt,
+  })
+  db.notebooks.mockResolvedValue(notebooks.map((notebook) => ({ ...notebook, id: notebook.name })))
+  db.notes.mockResolvedValue([
+    ...inbox.map((note) => row(note, null)),
+    ...notebooks.flatMap(({ name, notes }) => notes.map((note) => row(note, name))),
+  ])
+  db.labels.mockResolvedValue(
+    [...new Set(notebooks.flatMap(({ notes }) => notes.flatMap((note) => note.labels)))].map(
+      (name) => ({ name }),
+    ),
+  )
+  db.links.mockResolvedValue([])
+  return { notebooks, inbox }
+}
+
 describe('notes d’exemple', () => {
-  it.each(SUPPORTED_LANGUAGES)('sont dix, toutes traduites (%s)', async (language) => {
-    const notebooks = await exampleNotebooks(language)
-    const notes = notebooks.flatMap((notebook) => notebook.notes)
-    expect(notes).toHaveLength(10)
+  it.each(SUPPORTED_LANGUAGES)('sont complètes et traduites (%s)', async (language) => {
+    const { notebooks, inbox } = await exampleNotes(language)
+    const filed = notebooks.flatMap((notebook) => notebook.notes)
+    const notes = [...filed, ...inbox]
     const ids = new Set(notes.map((note) => note.id))
-    expect(ids.size).toBe(10)
+    expect(ids.size).toBe(notes.length)
+    expect(filed.every((note) => note.title)).toBe(true)
+    expect(new Set(notebooks.map((notebook) => notebook.view))).toEqual(
+      new Set(['list', 'grid', 'kanban']),
+    )
+    expect(JSON.stringify({ notebooks, inbox })).not.toMatch(
+      /demoNotes\.|structuredViews\.|undefined/,
+    )
     for (const note of notes) {
       expect(note.id).toMatch(/^[0-9a-f]{24}$/)
-      expect(note.title).toBeTruthy()
-      expect(`${note.title} ${note.content} ${note.labels}`).not.toMatch(/demoNotes\.|undefined/)
       for (const target of note.links) {
         expect(ids).toContain(target)
         expect(note.content).toContain(`openNote=${target}`)
       }
     }
-    expect(notebooks.map((notebook) => notebook.name).join()).not.toMatch(/\./)
+    for (const { status, notes } of notebooks) {
+      for (const note of notes)
+        if (note.column !== undefined) expect(status?.options[note.column]).toBeTruthy()
+    }
+  })
+
+  it('ont des images qui existent', async () => {
+    const texts = JSON.stringify(await exampleNotes('fr'))
+    const images = texts.match(/\/demo\/[\w-]+\.webp/g) ?? []
+    expect(images.length).toBeGreaterThan(5)
+    for (const image of images) expect(existsSync(`public${image}`), image).toBe(true)
+  })
+})
+
+describe('IA simulée', () => {
+  it.each(SUPPORTED_LANGUAGES)('range les notes sans titre (%s)', async (language) => {
+    const { notebooks, inbox } = await openAccount(language)
+    const known = notebooks.map((notebook) => notebook.name)
+    for (const note of inbox) {
+      expect(countPlainWords(note.content)).toBeGreaterThanOrEqual(MIN_WORDS_FOR_AUTO_TITLE)
+      expect((await simulateTitles(note.content, 'u')).map(({ title }) => title)).toEqual(
+        note.suggested?.titles,
+      )
+      expect((await simulateLabels(note.content, 'u')).map(({ tag }) => tag)).toEqual(
+        note.suggested?.labels,
+      )
+      const related = (await simulateConnections(note.id, 'u')).map(({ note2 }) => note2.title)
+      for (const title of note.suggested?.related ?? []) expect(related).toContain(title)
+      expect(known).toContain(note.suggested?.notebook)
+    }
+    const plan = await simulateOrganization('u')
+    expect(plan).toMatchObject({ totalNotes: inbox.length, unorganizedNotes: 0 })
+    expect(plan.notebooks.map((notebook) => notebook.notebookName).sort()).toEqual(
+      inbox.map((note) => note.suggested?.notebook).sort(),
+    )
+  })
+
+  it('propose un titre et une étiquette pour ce que le visiteur écrit', async () => {
+    await openAccount('fr')
+    const content =
+      '<p>Le vélo de Paul a un pneu crevé, il faut passer chez le réparateur avant samedi.</p>' +
+      '<p>Demander aussi le prix d’un porte-bagages pour le vélo.</p>'
+    const titles = (await simulateTitles(content, 'u')).map(({ title }) => title)
+    expect(titles[0]).toBe('Le vélo de Paul a un pneu crevé')
+    expect(new Set(titles).size).toBe(titles.length)
+    expect(await simulateLabels(content, 'u')).toEqual([
+      { tag: 'vélo', confidence: 70, isNewLabel: true },
+    ])
+    expect(await simulateTitles('<p></p>', 'u')).toEqual([])
+    expect(await simulateLabels('<p></p>', 'u')).toEqual([])
   })
 })

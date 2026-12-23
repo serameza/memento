@@ -197,10 +197,10 @@ export function MemoryEchoSection({
     setPreviewTarget(target)
   }
   const [reloadKey, setReloadKey] = useState(0)
-  const { requestAiConsent, hasAiConsent } = useAiConsent()
+  const { requestSuggestions, hasSuggestions } = useAiConsent()
 
   const handleGrantConsent = async () => {
-    if (await requestAiConsent()) setReloadKey((k) => k + 1)
+    if (await requestSuggestions()) setReloadKey((k) => k + 1)
   }
 
   useEffect(() => {
@@ -215,7 +215,7 @@ export function MemoryEchoSection({
         const [echo, retroRes] = await Promise.all([
           // Shared with the editor header and the line under the note (one request per note).
           // Without the AI consent nothing is asked: the server would answer 403.
-          hasAiConsent
+          hasSuggestions
             ? fetchEchoConnections(noteId, { fresh: reloadKey > 0 })
             : Promise.resolve({ status: 'consent' as const }),
           fetch(`/api/notes/${noteId}/live-block-refs`),
@@ -253,7 +253,7 @@ export function MemoryEchoSection({
       cancelled = true
       window.clearTimeout(timer)
     }
-  }, [noteId, reloadKey, hasAiConsent])
+  }, [noteId, reloadKey, hasSuggestions])
 
   const handleEmbed = useCallback(
     async (conn: ConnectionData) => {

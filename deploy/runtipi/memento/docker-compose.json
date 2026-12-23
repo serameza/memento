@@ -2,7 +2,7 @@
   "services": [
     {
       "name": "memento",
-      "image": "ghcr.io/serameza/memento:1.1.0",
+      "image": "ghcr.io/serameza/memento:1.2.0",
       "isMain": true,
       "internalPort": 3000,
       "user": "0:0",
@@ -61,7 +61,7 @@
     },
     {
       "name": "memento-mcp",
-      "image": "ghcr.io/serameza/memento-mcp:1.1.0",
+      "image": "ghcr.io/serameza/memento-mcp:1.2.0",
       "environment": [
         {
           "key": "DATABASE_URL",

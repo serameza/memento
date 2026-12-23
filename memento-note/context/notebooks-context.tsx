@@ -59,6 +59,8 @@ interface NotebooksContextValue {
   // Actions: Notebooks
   createNotebookOptimistic: (data: CreateNotebookInput) => Promise<void>
   updateNotebook: (notebookId: string, data: UpdateNotebookInput) => Promise<void>
+  /** Keeps the display chosen for a notebook (list, grid…), without reloading its notes. */
+  setNotebookView: (notebookId: string, viewMode: string) => void
   moveNotebookToParent: (notebookId: string, parentId: string | null) => Promise<void>
   deleteNotebook: (notebookId: string) => Promise<void>
   trashNotebook: (notebookId: string) => Promise<void>
@@ -213,6 +215,16 @@ export function NotebooksProvider({ children, initialNotebooks = [] }: Notebooks
     },
     [queryClient, triggerNotebooksRefresh],
   )
+
+  const setNotebookView = useCallback((notebookId: string, viewMode: string) => {
+    setNotebooks((prev) => prev.map((nb) => (nb.id === notebookId ? { ...nb, viewMode } : nb)))
+    // The display has already changed on screen: a failure only means that it is not remembered.
+    void fetch(`/api/notebooks/${notebookId}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ viewMode }),
+    }).catch((error) => console.error('Failed to save the view of the notebook:', error))
+  }, [])
 
   const moveNotebookToParent = useCallback(
     async (notebookId: string, parentId: string | null) => {
@@ -470,6 +482,7 @@ export function NotebooksProvider({ children, initialNotebooks = [] }: Notebooks
       getLabelColor,
       createNotebookOptimistic,
       updateNotebook,
+      setNotebookView,
       moveNotebookToParent,
       deleteNotebook,
       trashNotebook,
@@ -498,6 +511,7 @@ export function NotebooksProvider({ children, initialNotebooks = [] }: Notebooks
       getLabelColor,
       createNotebookOptimistic,
       updateNotebook,
+      setNotebookView,
       moveNotebookToParent,
       deleteNotebook,
       trashNotebook,

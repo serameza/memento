@@ -5,20 +5,81 @@ import type { SupportedLanguage } from '@/lib/i18n/languages'
 import { getTranslationValue, loadTranslations } from '@/lib/i18n/load-translations'
 import prisma from '@/lib/prisma'
 import { rateLimitByIp } from '@/lib/rate-limit'
+import { serializePropertyValue } from '@/lib/structured-views/property-utils'
 import { getHashColor } from '@/lib/utils'
-import { exampleNotebooks, type ExampleNotebook } from './example-notes'
+import { exampleNotes, type ExampleNote, type ExampleNotebook } from './example-notes'
 import { DEMO_ACCOUNT_HOURS, DEMO_MAX_ACCOUNTS, DEMO_STARTS_PER_HOUR } from './mode'
 
 const HOUR_MS = 60 * 60 * 1000
 
-/** Every AI setting off: the demo has no AI, so its buttons would only lead to errors. */
-const NO_AI = {
-  titleSuggestions: false,
+/** On: what simulated-ai.ts imitates. The rest would only lead to errors, without an AI service. */
+const AI_SETTINGS = {
+  titleSuggestions: true,
+  autoLabeling: true,
   semanticSearch: false,
   paragraphRefactor: false,
   memoryEcho: false,
-  autoLabeling: false,
   languageDetection: false,
+}
+
+/** The board of a notebook: one field, whose values are the columns. */
+async function addBoard(
+  tx: Prisma.TransactionClient,
+  notebookId: string,
+  { name, options }: { name: string; options: string[] },
+): Promise<{ propertyId: string; options: string[] }> {
+  const { id, properties } = await tx.notebookSchema.create({
+    data: {
+      notebookId,
+      properties: {
+        create: { name, type: 'select', options: JSON.stringify(options), position: 0 },
+      },
+    },
+    select: { id: true, properties: { select: { id: true } } },
+  })
+  const propertyId = properties[0].id
+  await tx.notebookSchema.update({
+    where: { id },
+    data: { viewSettings: JSON.stringify({ kanbanGroupPropertyId: propertyId }) },
+  })
+  return { propertyId, options }
+}
+
+/** Without a notebook, the note goes to the inbox. */
+async function addNote(
+  tx: Prisma.TransactionClient,
+  userId: string,
+  note: ExampleNote,
+  {
+    date,
+    order,
+    language,
+    notebookId,
+  }: { date: Date; order: number; language: SupportedLanguage; notebookId?: string },
+): Promise<void> {
+  await tx.note.create({
+    data: {
+      id: note.id,
+      title: note.title,
+      content: note.content,
+      images: note.image ? JSON.stringify([note.image]) : null,
+      userId,
+      notebookId,
+      order,
+      isDemo: true,
+      language,
+      languageConfidence: 1,
+      isPinned: note.isPinned ?? false,
+      reminder: note.hasReminder ? new Date(date.getTime() + 20 * HOUR_MS) : null,
+      labels: note.labels.length > 0 ? JSON.stringify(note.labels) : null,
+      labelRelations: notebookId
+        ? { connect: note.labels.map((name) => ({ notebookId_name: { notebookId, name } })) }
+        : undefined,
+      createdAt: date,
+      updatedAt: date,
+      contentUpdatedAt: date,
+    },
+  })
 }
 
 async function addNotebook(
@@ -27,11 +88,20 @@ async function addNotebook(
   notebook: ExampleNotebook,
   order: number,
   createdAt: Date,
+  language: SupportedLanguage,
 ): Promise<void> {
   const { id: notebookId } = await tx.notebook.create({
-    data: { userId, name: notebook.name, icon: notebook.icon, color: notebook.color, order },
+    data: {
+      userId,
+      name: notebook.name,
+      icon: notebook.icon,
+      color: notebook.color,
+      viewMode: notebook.view,
+      order,
+    },
     select: { id: true },
   })
+  const board = notebook.status && (await addBoard(tx, notebookId, notebook.status))
   const labels = [...new Set(notebook.notes.flatMap((note) => note.labels))]
   await tx.label.createMany({
     data: labels.map((name) => ({ userId, notebookId, name, color: getHashColor(name) })),
@@ -40,26 +110,16 @@ async function addNotebook(
   for (const [i, note] of notebook.notes.entries()) {
     // Lists show the most recent note first: the first one to read is the most recent.
     const date = new Date(createdAt.getTime() - (order * 10 + i) * 60 * 1000)
-    await tx.note.create({
-      data: {
-        id: note.id,
-        title: note.title,
-        content: note.content,
-        userId,
-        notebookId,
-        order: i,
-        isDemo: true,
-        isPinned: note.isPinned ?? false,
-        reminder: note.hasReminder ? new Date(createdAt.getTime() + 20 * HOUR_MS) : null,
-        labels: note.labels.length > 0 ? JSON.stringify(note.labels) : null,
-        labelRelations: {
-          connect: note.labels.map((name) => ({ notebookId_name: { notebookId, name } })),
+    await addNote(tx, userId, note, { date, order: i, language, notebookId })
+    if (board && note.column !== undefined) {
+      await tx.noteProperty.create({
+        data: {
+          noteId: note.id,
+          propertyId: board.propertyId,
+          value: serializePropertyValue('select', board.options[note.column]),
         },
-        createdAt: date,
-        updatedAt: date,
-        contentUpdatedAt: date,
-      },
-    })
+      })
+    }
   }
 }
 
@@ -79,7 +139,7 @@ export async function createDemoAccount(
     return 'tooMany'
   }
 
-  const notebooks = await exampleNotebooks(language)
+  const { notebooks, inbox } = await exampleNotes(language)
   const now = new Date()
 
   return prisma.$transaction(async (tx) => {
@@ -91,12 +151,18 @@ export async function createDemoAccount(
         emailVerified: now,
         onboardingCompleted: true,
         demoExpiresAt: new Date(now.getTime() + DEMO_ACCOUNT_HOURS * HOUR_MS),
-        aiSettings: { create: NO_AI },
+        aiSettings: { create: AI_SETTINGS },
       },
       select: { id: true, email: true, name: true, role: true },
     })
     for (const [order, notebook] of notebooks.entries())
-      await addNotebook(tx, user.id, notebook, order, now)
+      await addNotebook(tx, user.id, notebook, order, now, language)
+    for (const [order, note] of inbox.entries())
+      await addNote(tx, user.id, note, {
+        date: new Date(now.getTime() - order * 60 * 1000),
+        order,
+        language,
+      })
     await tx.noteLink.createMany({
       data: notebooks.flatMap((notebook) =>
         notebook.notes.flatMap((note) =>

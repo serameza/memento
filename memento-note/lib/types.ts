@@ -15,6 +15,8 @@ export interface Notebook {
   order: number
   parentId: string | null
   trashedAt?: Date | null
+  /** Display chosen for this notebook; without it, the one of the browser. */
+  viewMode?: string | null
   userId: string
   isPrivate?: boolean
   createdAt: Date

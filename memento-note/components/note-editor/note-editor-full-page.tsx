@@ -35,7 +35,7 @@ interface NoteEditorFullPageProps {
 
 export function NoteEditorFullPage({ onClose }: NoteEditorFullPageProps) {
   const { t, language } = useLanguage()
-  const { hasAiConsent } = useAiConsent()
+  const { hasSuggestions } = useAiConsent()
   const dateDir = dateTextDirection(language)
   const { state, actions, note, readOnly, notebooks, fileInputRef, globalLabels } =
     useNoteEditorContext()
@@ -43,7 +43,7 @@ export function NoteEditorFullPage({ onClose }: NoteEditorFullPageProps) {
   // No request while the AI consent is missing (the server would answer 403).
   const echoConnections = useEchoConnections(
     note.id,
-    !readOnly && hasAiConsent,
+    !readOnly && hasSuggestions,
     state.lastSavedAt?.getTime() ?? null,
   )
 

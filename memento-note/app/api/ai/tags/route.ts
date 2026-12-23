@@ -10,6 +10,8 @@ import { hasUserAiConsent, aiConsentForbiddenResponse } from '@/lib/consent/serv
 
 import { getAISettings } from '@/app/actions/ai-settings'
 import { noteToSource } from '@/lib/ai/note-source'
+import { isDemoMode } from '@/lib/demo/mode'
+import { simulateLabels } from '@/lib/demo/simulated-ai'
 
 const requestSchema = z.object({
   content: z.string().min(1, 'Content cannot be empty'),
@@ -22,6 +24,11 @@ export async function POST(req: NextRequest) {
     const session = await auth()
     if (!session?.user?.id) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
+    if (isDemoMode()) {
+      const { content, notebookId } = requestSchema.parse(await req.json())
+      return NextResponse.json({ tags: await simulateLabels(content, session.user.id, notebookId) })
     }
 
     // GDPR AI Consent check

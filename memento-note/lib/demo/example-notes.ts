@@ -4,17 +4,38 @@ import type { SupportedLanguage } from '@/lib/i18n/languages'
 import { getTranslationValue, loadTranslations } from '@/lib/i18n/load-translations'
 import { escapeHtml, list, welcomeNotes } from '@/lib/onboarding/welcome-notes'
 
+/** What the simulated AI proposes for a note (see simulated-ai.ts). */
+export type Suggested = {
+  titles: string[]
+  labels: string[]
+  /** Name of a notebook, titles of related notes. */
+  notebook: string
+  related: string[]
+}
 export type ExampleNote = {
   id: string
-  title: string
+  title: string | null
   content: string
   labels: string[]
   /** Ids of the notes it links to. */
   links: string[]
+  /** Address of its picture, in public/demo. */
+  image?: string
+  /** On a board: number of its column. */
+  column?: number
   isPinned?: boolean
   hasReminder?: boolean
+  suggested?: Suggested
 }
-export type ExampleNotebook = { name: string; icon: string; color: string; notes: ExampleNote[] }
+export type ExampleNotebook = {
+  name: string
+  icon: string
+  color: string
+  view: 'list' | 'grid' | 'kanban'
+  /** Field that makes the columns of a board. */
+  status?: { name: string; options: string[] }
+  notes: ExampleNote[]
+}
 
 /** Letters and digits only: `/n/<id>-<title>` stops at the first dash. */
 const newId = () => randomBytes(12).toString('hex')
@@ -44,11 +65,14 @@ const table = (head: string[], rows: string[][]) => {
 }
 
 /**
- * The ten notes of a demo account: the three welcome notes, then seven from everyday life that show
- * links, tables, to-do lists, formulas, labels, a pinned note and a reminder. Their texts are under
- * `demoNotes` in the locales.
+ * The notes of a demo account: the welcome notes, then others from everyday life that show pictures,
+ * links, tables, to-do lists, formulas, labels, a pinned note and a reminder, in notebooks displayed
+ * as a list, a gallery or a board. The two of the inbox have no title: they show the suggestions.
+ * Their texts are under `demoNotes` in the locales.
  */
-export async function exampleNotebooks(language: SupportedLanguage): Promise<ExampleNotebook[]> {
+export async function exampleNotes(
+  language: SupportedLanguage,
+): Promise<{ notebooks: ExampleNotebook[]; inbox: ExampleNote[] }> {
   const translations = await loadTranslations(language)
   const t = (key: string) => getTranslationValue(translations, key)
   const welcome = await welcomeNotes(language)
@@ -60,17 +84,30 @@ export async function exampleNotebooks(language: SupportedLanguage): Promise<Exa
   const seeAlso = (text: string, target: { id: string; title: string }) =>
     `<p>${escapeHtml(text)} <a href="/home?openNote=${target.id}">${escapeHtml(target.title)}</a></p>`
 
-  return [
+  const lake = { id: newId(), title: t('demoNotes.lakeTitle') }
+  const lisbon = { id: newId(), title: t('demoNotes.lisbonTitle') }
+  const book = (name: string, column: number): ExampleNote => ({
+    id: newId(),
+    title: t(`demoNotes.${name}Title`),
+    content: paragraph(t(`demoNotes.${name}Note`)),
+    labels: [],
+    links: [],
+    column,
+  })
+
+  const notebooks: ExampleNotebook[] = [
     {
       name: welcome.notebook,
       icon: 'folder',
       color: 'indigo',
+      view: 'list',
       notes: welcome.notes.map((note) => ({ ...note, id: newId(), labels: [], links: [] })),
     },
     {
       name: t('demoNotes.home'),
       icon: 'heart',
       color: 'clay',
+      view: 'grid',
       notes: [
         {
           id: newId(),
@@ -84,6 +121,7 @@ export async function exampleNotebooks(language: SupportedLanguage): Promise<Exa
         },
         {
           ...cake,
+          image: '/demo/lemon-cake.webp',
           labels: [t('demoNotes.labelRecipe')],
           links: [],
           content:
@@ -100,6 +138,7 @@ export async function exampleNotebooks(language: SupportedLanguage): Promise<Exa
         {
           id: newId(),
           title: t('demoNotes.kitchenTitle'),
+          image: '/demo/kitchen.webp',
           labels: [t('demoNotes.labelBudget')],
           links: [],
           isPinned: true,
@@ -126,10 +165,11 @@ export async function exampleNotebooks(language: SupportedLanguage): Promise<Exa
       name: t('demoNotes.travel'),
       icon: 'flight_takeoff',
       color: 'ochre',
+      view: 'grid',
       notes: [
         {
-          id: newId(),
-          title: t('demoNotes.lisbonTitle'),
+          ...lisbon,
+          image: '/demo/lisbon.webp',
           labels: [t('demoNotes.labelFriends')],
           links: [],
           hasReminder: true,
@@ -139,17 +179,39 @@ export async function exampleNotebooks(language: SupportedLanguage): Promise<Exa
             tasks([
               [t('demoNotes.lisbonTrain'), false],
               [t('demoNotes.lisbonHotel'), false],
-            ]),
+            ]) +
+            `<img src="/demo/funicular.webp" alt="${escapeHtml(t('demoNotes.lisbonFunicular'))}">`,
+        },
+        {
+          ...lake,
+          image: '/demo/mountain-lake.webp',
+          labels: [],
+          links: [],
+          content:
+            paragraph(t('demoNotes.lakeIntro')) +
+            list([t('demoNotes.lakePicnic'), t('demoNotes.lakeSwim'), t('demoNotes.lakeAgain')]),
+        },
+        {
+          id: newId(),
+          title: t('demoNotes.seaTitle'),
+          image: '/demo/seaside.webp',
+          labels: [],
+          links: [],
+          content:
+            paragraph(t('demoNotes.seaRental')) +
+            list([t('demoNotes.seaBring'), t('demoNotes.seaMarket')]),
         },
       ],
     },
     {
       name: t('demoNotes.studies'),
-      icon: 'book',
+      icon: 'document',
       color: 'sage',
+      view: 'list',
       notes: [
         {
           ...photosynthesis,
+          image: '/demo/leaf.webp',
           labels: [t('demoNotes.labelBiology')],
           links: [respiration.id],
           content:
@@ -183,5 +245,47 @@ export async function exampleNotebooks(language: SupportedLanguage): Promise<Exa
         },
       ],
     },
+    {
+      name: t('demoNotes.reading'),
+      icon: 'book',
+      color: 'plum',
+      view: 'kanban',
+      status: {
+        name: t('structuredViews.wizard.fields.status.name'),
+        options: t('structuredViews.wizard.fields.status.options').split('\n'),
+      },
+      notes: [book('prince', 0), book('quixote', 0), book('oldMan', 1), book('pride', 2)],
+    },
   ]
+
+  const inbox: ExampleNote[] = [
+    {
+      id: newId(),
+      title: null,
+      content: paragraph(t('demoNotes.houseText')),
+      labels: [],
+      links: [],
+      suggested: {
+        titles: [t('demoNotes.houseTitle'), t('demoNotes.houseRent'), t('demoNotes.houseAnswer')],
+        labels: [t('demoNotes.labelFriends')],
+        notebook: t('demoNotes.travel'),
+        related: [lake.title, lisbon.title],
+      },
+    },
+    {
+      id: newId(),
+      title: null,
+      content: paragraph(t('demoNotes.soupText')),
+      labels: [],
+      links: [],
+      suggested: {
+        titles: [t('demoNotes.soupTitle'), t('demoNotes.soupWith'), t('demoNotes.soupPhone')],
+        labels: [t('demoNotes.labelRecipe')],
+        notebook: t('demoNotes.home'),
+        related: [cake.title],
+      },
+    },
+  ]
+
+  return { notebooks, inbox }
 }

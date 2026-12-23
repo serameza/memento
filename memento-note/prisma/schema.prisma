@@ -112,6 +112,8 @@ model Notebook {
   updatedAt      DateTime        @updatedAt
   parentId       String?
   trashedAt      DateTime?
+  /// How its notes are shown: list, grid, table or kanban. Without it, the choice of the browser.
+  viewMode       String?
   agents         Agent[]
   conversations  Conversation[]
   labels         Label[]

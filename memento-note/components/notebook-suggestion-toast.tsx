@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils'
 import { useLanguage } from '@/lib/i18n'
 import { useAiConsent } from '@/components/legal/ai-consent-provider'
 import { getNotebookIcon } from '@/lib/notebook-icon'
+import { countPlainWords } from '@/lib/text/plain-text'
 
 interface NotebookSuggestionToastProps {
   noteId: string
@@ -22,7 +23,7 @@ export function NotebookSuggestionToast({
   onMoveToNotebook,
 }: NotebookSuggestionToastProps) {
   const { t } = useLanguage()
-  const { hasAiConsent } = useAiConsent()
+  const { hasSuggestions } = useAiConsent()
   const [suggestion, setSuggestion] = useState<any>(null)
   const [isLoading, setIsLoading] = useState(false)
   const [visible, setVisible] = useState(true)
@@ -47,11 +48,10 @@ export function NotebookSuggestionToast({
   // Fetch suggestion when component mounts
   useEffect(() => {
     const fetchSuggestion = async () => {
-      if (!hasAiConsent) return
+      if (!hasSuggestions) return
 
       // Only suggest if content is long enough (> 20 words)
-      const wordCount = noteContent.trim().split(/\s+/).length
-      if (wordCount < 20) {
+      if (countPlainWords(noteContent) < 20) {
         return
       }
 
@@ -80,7 +80,7 @@ export function NotebookSuggestionToast({
     }
 
     fetchSuggestion()
-  }, [noteContent, hasAiConsent])
+  }, [noteContent, hasSuggestions])
 
   const handleDismiss = () => {
     setVisible(false)

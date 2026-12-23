@@ -3,6 +3,9 @@ import { auth } from '@/auth'
 import { notebookSuggestionService } from '@/lib/ai/services/notebook-suggestion.service'
 import { hasUserAiConsent, aiConsentForbiddenResponse } from '@/lib/consent/server-consent'
 import { runWithAiUsage } from '@/lib/ai/usage/context'
+import { isDemoMode } from '@/lib/demo/mode'
+import { simulateNotebook } from '@/lib/demo/simulated-ai'
+import { countPlainWords } from '@/lib/text/plain-text'
 
 export async function POST(req: NextRequest) {
   try {
@@ -12,7 +15,8 @@ export async function POST(req: NextRequest) {
     }
     const userId = session.user.id
 
-    if (!(await hasUserAiConsent())) {
+    const isDemo = isDemoMode()
+    if (!isDemo && !(await hasUserAiConsent())) {
       return aiConsentForbiddenResponse()
     }
 
@@ -23,8 +27,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'noteContent is required' }, { status: 400 })
     }
 
-    const wordCount = noteContent.trim().split(/\s+/).length
-    if (wordCount < 20) {
+    if (countPlainWords(noteContent) < 20) {
       return NextResponse.json({
         suggestion: null,
         reason: 'content_too_short',
@@ -32,9 +35,11 @@ export async function POST(req: NextRequest) {
       })
     }
 
-    const suggestedNotebook = await runWithAiUsage({ userId, feature: 'auto_tag' }, () =>
-      notebookSuggestionService.suggestNotebook(noteContent, userId, language),
-    )
+    const suggestedNotebook = isDemo
+      ? await simulateNotebook(noteContent, userId)
+      : await runWithAiUsage({ userId, feature: 'auto_tag' }, () =>
+          notebookSuggestionService.suggestNotebook(noteContent, userId, language),
+        )
 
     return NextResponse.json({
       suggestion: suggestedNotebook,

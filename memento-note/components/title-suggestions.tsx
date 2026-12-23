@@ -1,6 +1,7 @@
 import { TitleSuggestion } from '@/hooks/use-title-suggestions'
 import { Sparkles, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useAiConsent } from '@/components/legal/ai-consent-provider'
 import { useLanguage } from '@/lib/i18n'
 
 interface TitleSuggestionsProps {
@@ -11,6 +12,7 @@ interface TitleSuggestionsProps {
 
 export function TitleSuggestions({ suggestions, onSelect, onDismiss }: TitleSuggestionsProps) {
   const { t } = useLanguage()
+  const { isSimulated } = useAiConsent()
 
   if (suggestions.length === 0) return null
 
@@ -55,6 +57,9 @@ export function TitleSuggestions({ suggestions, onSelect, onDismiss }: TitleSugg
           </button>
         ))}
       </div>
+      {isSimulated && (
+        <p className="mt-2 px-3 text-xs text-muted-foreground">{t('demo.simulated')}</p>
+      )}
     </div>
   )
 }

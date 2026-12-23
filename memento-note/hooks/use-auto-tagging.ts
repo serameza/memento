@@ -3,6 +3,7 @@ import { useAiConsent } from '@/components/legal/ai-consent-provider'
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { useDebounce } from './use-debounce'
 import { TagSuggestion } from '@/lib/ai/types'
+import { countPlainWords } from '@/lib/text/plain-text'
 
 interface UseAutoTaggingProps {
   content: string
@@ -15,7 +16,7 @@ const REANALYZE_AFTER_WORDS = 40
 
 export function useAutoTagging({ content, notebookId, enabled = true }: UseAutoTaggingProps) {
   const { language } = useLanguage()
-  const { hasAiConsent } = useAiConsent()
+  const { hasSuggestions } = useAiConsent()
   const [suggestions, setSuggestions] = useState<TagSuggestion[]>([])
   const [isAnalyzing, setIsAnalyzing] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -38,10 +39,7 @@ export function useAutoTagging({ content, notebookId, enabled = true }: UseAutoT
       currentNotebookId?: string | null,
       currentLanguage?: string,
     ) => {
-      const words = (contentToAnalyze || '')
-        .replace(/<[^>]+>/g, ' ')
-        .split(/\s+/)
-        .filter(Boolean).length
+      const words = countPlainWords(contentToAnalyze)
       if (words < MIN_WORDS) {
         setSuggestions([])
         return
@@ -57,7 +55,7 @@ export function useAutoTagging({ content, notebookId, enabled = true }: UseAutoT
 
       // Automatic analysis: without consent it simply does nothing. Asking (which redirects to the
       // settings) is reserved for explicit user actions, or a user who declined AI could not open a note.
-      if (!hasAiConsent) {
+      if (!hasSuggestions) {
         setSuggestions([])
         return
       }
@@ -100,7 +98,7 @@ export function useAutoTagging({ content, notebookId, enabled = true }: UseAutoT
         }
       }
     },
-    [hasAiConsent],
+    [hasSuggestions],
   )
 
   // Trigger on content change

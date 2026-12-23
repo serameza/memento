@@ -1,18 +1,32 @@
 # Run a public demo
 
 With `DEMO_MODE=true`, the sign-in page has a single button, **Try the demo**. One click opens a temporary
-account with ten example notes, in the language of the visitor's browser. Nothing is asked of them, and
-everything they did is erased after 24 hours.
+account with example notes, in the language of the visitor's browser: notebooks shown as a list, a gallery or a
+board, and two notes to file. Nothing is asked of visitors, and everything they did is erased after 24 hours.
+
+## Simulated AI
+
+The demo never calls an AI service, whatever keys the server has. Titles, labels, filing and related notes are
+imitated by [`simulated-ai.ts`](../memento-note/lib/demo/simulated-ai.ts): answers prepared for the two notes to
+file, and simple rules on words for what visitors write. The demo says so where it shows them.
 
 ## What the demo leaves out
 
-- No AI, whatever keys the server has: no search by meaning, no Memory Echo, no answers from the notes.
+- Everything else that needs AI: no search by meaning, no assistant, no rewriting, no summaries.
 - No e-mail, no publishing on the web, no API keys of the visitor's own.
 - No sign-up, no other way to sign in, hence no administrator.
 - Files of 2 MB at most, and 10 per account.
 - 10 demos an hour from one address, and 5,000 open at the same time.
 
 The figures are in [`mode.ts`](../memento-note/lib/demo/mode.ts).
+
+## Pictures
+
+The photographs in [`public/demo`](../memento-note/public/demo) come from [StockSnap](https://stocksnap.io), under
+[CC0](https://creativecommons.org/publicdomain/zero/1.0/) (free for any use): [Lisbon](https://stocksnap.io/photo/city-architecture-AFJ2YJAZUK) by Sergei Gussev,
+[funicular](https://stocksnap.io/photo/tramcar-streetcar-2174058CFB) and [seaside](https://stocksnap.io/photo/beach-sand-5DBDA4A300) by Skitter Photo,
+[mountain lake](https://stocksnap.io/photo/mountain-lake-5IGV8IZMBT) by Aukje Leermakers, [lemon cake](https://stocksnap.io/photo/slice-cake-EQRBUSHVRN) by Foodie Girl,
+[kitchen](https://stocksnap.io/photo/farmhouse-kitchen-QSX4WH8BDB) by Matt Bango and [leaf](https://stocksnap.io/photo/leaf-droplets-X3WP073JSZ) by Free Nature Stock.
 
 ## Put it online
 

@@ -98,6 +98,7 @@ export const PatchNotebookSchema = z.object({
   order: z.number().int().min(0).optional(),
   trashedAt: z.string().datetime().nullable().optional(),
   parentId: z.string().max(100).nullable().optional(),
+  viewMode: z.enum(['list', 'grid', 'table', 'kanban']).optional(),
 })
 
 // ─── Label schemas ───────────────────────────────────────────────────────────

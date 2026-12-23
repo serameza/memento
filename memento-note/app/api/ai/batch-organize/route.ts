@@ -3,6 +3,8 @@ import { auth } from '@/auth'
 import { batchOrganizationService } from '@/lib/ai/services'
 import { hasUserAiConsent, aiConsentForbiddenJson } from '@/lib/consent/server-consent'
 import { markAiUsage } from '@/lib/ai/usage/context'
+import { isDemoMode } from '@/lib/demo/mode'
+import { simulateOrganization } from '@/lib/demo/simulated-ai'
 
 /**
  * POST /api/ai/batch-organize - Create organization plan for notes in Inbox
@@ -13,6 +15,10 @@ export async function POST(request: NextRequest) {
 
     if (!session?.user?.id) {
       return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 })
+    }
+
+    if (isDemoMode()) {
+      return NextResponse.json({ success: true, data: await simulateOrganization(session.user.id) })
     }
 
     // GDPR AI Consent check
