@@ -1,5 +1,5 @@
 import { format, type Locale } from 'date-fns'
-import { toJalaali } from 'jalaali-js'
+import { jalaaliMonthLength, toGregorian, toJalaali } from 'jalaali-js'
 
 const JALALI_MONTHS_FA = [
   'فروردین',
@@ -166,6 +166,68 @@ export function formatNoteTime(date: Date | string, language: string): string {
 export function localDayKey(date: Date | string): string {
   const d = typeof date === 'string' ? new Date(date) : date
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
+/** The value when it is a real day key (YYYY-MM-DD), null otherwise. */
+export function parseDayKey(value: unknown): string | null {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null
+  // `2026-02-31` rolls over to March: refused.
+  const date = new Date(`${value}T00:00:00Z`)
+  return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value) ? value : null
+}
+
+/** Local midnight of a day key: `new Date('2026-12-31')` would be the day before, west of Greenwich. */
+export function dateOfDayKey(day: string): Date {
+  const [year, month, date] = day.split('-').map(Number)
+  return new Date(year, month - 1, date)
+}
+
+export interface CalendarMonth {
+  /** First day of the month, at local midnight. */
+  start: Date
+  /** Number of days. */
+  length: number
+  /** "December 2026" */
+  label: string
+}
+
+/** The month a day belongs to: Jalali in Persian, Gregorian in every other language. */
+export function calendarMonthOf(date: Date, language: string): CalendarMonth {
+  if (language === 'fa') {
+    const { jy, jm } = toJalaali(date)
+    const { gy, gm, gd } = toGregorian(jy, jm, 1)
+    return {
+      start: new Date(gy, gm - 1, gd),
+      length: jalaaliMonthLength(jy, jm),
+      label: `${JALALI_MONTHS_FA[jm - 1]} ${toPersianDigits(String(jy))}`,
+    }
+  }
+  const start = new Date(date.getFullYear(), date.getMonth(), 1)
+  return {
+    start,
+    length: new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate(),
+    label: new Intl.DateTimeFormat(INTL_LOCALE[language] || language, {
+      month: 'long',
+      year: 'numeric',
+      calendar: 'gregory',
+    }).format(start),
+  }
+}
+
+/** A day `count` days away, at local midnight (clock changes included). */
+export function addDays(date: Date, count: number): Date {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + count)
+}
+
+/** "Wednesday, December 23, 2026", in the user's language. Persian: Jalali. */
+export function formatFullDay(date: Date, language: string): string {
+  if (language === 'fa') {
+    const weekday = new Intl.DateTimeFormat('fa-IR', { weekday: 'long' }).format(date)
+    return `${weekday} ${formatJalaliAbsolute(date, 'd MMM yyyy')}`
+  }
+  const locale = INTL_LOCALE[language] || language
+  const text = new Intl.DateTimeFormat(locale, { dateStyle: 'full' }).format(date)
+  return text.charAt(0).toLocaleUpperCase(locale) + text.slice(1)
 }
 
 /**

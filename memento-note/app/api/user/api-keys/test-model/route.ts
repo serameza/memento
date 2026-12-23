@@ -5,6 +5,7 @@ import { VALID_PROVIDERS, type AiGatewayProvider } from '@/lib/ai/router'
 import { safeFetch } from '@/lib/ssrf-guard'
 import { getServerTranslator } from '@/lib/i18n/server-translator'
 import { appIdentityHeaders } from '@/lib/ai/app-headers'
+import { refuseInDemo } from '@/lib/demo/restrictions'
 
 function cleanReply(text: string): string {
   // Strip <think>...</think> reasoning blocks (DeepSeek, MiniMax, etc.)
@@ -33,6 +34,8 @@ const PROVIDER_URLS: Record<string, string> = {
 export async function POST(request: NextRequest) {
   const session = await auth()
   if (!session?.user?.id) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const refused = await refuseInDemo()
+  if (refused) return refused
 
   const payload = await request.json().catch(() => null)
   const provider = payload?.provider as AiGatewayProvider

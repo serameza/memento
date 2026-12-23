@@ -69,3 +69,16 @@ La campanella in cima alla barra laterale mostra i prossimi promemoria e quelli 
 - Le due icone in alto passano dall'elenco al calendario.
 
 Per aggiungere un'attività, digita <kbd>/</kbd> in una nota e scegli **Elenco attività**.
+
+## Il tuo diario
+
+**Diario**, nella barra laterale, conserva una nota al giorno.
+
+<p>
+  <img src="../../../public/help/journal.webp" width="720" alt="La pagina Diario">
+</p>
+
+- **Nota di oggi** apre la nota del giorno e la crea la prima volta. Lo stesso pulsante è in alto nella pagina Oggi.
+- Fai clic su un giorno del calendario per aprire la sua nota o per scriverla. Un punto segna i giorni già scritti.
+- Sono note normali, nel quaderno **Diario**: puoi cercarle, etichettarle e spostarle.
+- Una nuova nota lasciata vuota non viene conservata.

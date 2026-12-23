@@ -45,6 +45,7 @@ Na pasku bocznym znajdują się, od góry do dołu:
 - **Skrzynka odbiorcza:** notatki, które nie są jeszcze w żadnym notatniku.
 - **Przypomnienia:** notatki z datą.
 - **Zadania:** pola wyboru ze wszystkich Twoich notatek.
+- **Dziennik:** jedna notatka na każdy dzień.
 - **Udostępniono mi:** notatki, które udostępniły Ci inne osoby. Pojawia się, gdy ktoś udostępni Ci pierwszą notatkę.
 - **Powtarzaj:** fiszki do przejrzenia dzisiaj.
 - **Cztery małe ikony:** Agenci, Powiązania, Asystent i Labs.

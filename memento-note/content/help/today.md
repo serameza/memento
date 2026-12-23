@@ -69,3 +69,16 @@ The bell at the top of the sidebar shows the next ones and those that are overdu
 - The two icons at the top switch between the list and the calendar.
 
 To add a task, type <kbd>/</kbd> in a note and choose **Task List**.
+
+## Your journal
+
+**Journal**, in the sidebar, keeps one note per day.
+
+<p>
+  <img src="../../public/help/journal.webp" width="720" alt="The Journal page">
+</p>
+
+- **Today’s note** opens the note of the day, and creates it the first time. The same button is at the top of the Today page.
+- Click a day in the calendar to open its note, or to write it. A dot marks the days already written.
+- These are ordinary notes, filed in the **Journal** notebook: you can search them, label them and move them.
+- A new note left empty is not kept.

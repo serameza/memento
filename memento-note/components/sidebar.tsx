@@ -35,6 +35,7 @@ import {
   MoreHorizontal,
   GraduationCap,
   ListTodo,
+  NotebookPen,
   FlaskConical,
   SquarePen,
 } from 'lucide-react'
@@ -75,6 +76,7 @@ import { openAssistant } from '@/lib/ai/assistant-availability'
 import { NOTE_NAV_INDEX_KEY, useNoteNavIndex } from '@/lib/navigation/use-note-nav-index'
 import { setNoteListsOwner } from '@/lib/navigation/note-list-store'
 import { NOTE_DRAG_MIME, SidebarNoteRow, isNoteDrag } from '@/components/sidebar/note-row'
+import { DemoNotice } from '@/components/sidebar/demo-notice'
 import { NoteSections } from '@/components/sidebar/note-sections'
 import { useSidebarNoteActions } from '@/components/sidebar/use-note-actions'
 import { NotebookContextMenu } from '@/components/sidebar/notebook-menu'
@@ -586,10 +588,12 @@ export function Sidebar({
   className,
   user,
   showLabs = false,
+  demoSignUpUrl,
 }: {
   className?: string
   user?: any
   showLabs?: boolean
+  demoSignUpUrl?: string
 }) {
   const pathname = usePathname()
   const searchParams = useSearchParams()
@@ -1824,6 +1828,12 @@ export function Sidebar({
             href="/tasks"
             isActive={pathname === '/tasks'}
           />
+          <NavRow
+            icon={NotebookPen}
+            label={t('journal.title')}
+            href="/journal"
+            isActive={pathname === '/journal'}
+          />
           {(hasShared || isSharedRoute) && (
             <NavRow
               icon={Users}
@@ -2077,6 +2087,9 @@ export function Sidebar({
 
         {/* ── Footer: plan + utilities ── */}
         <div className="shrink-0 space-y-1 px-2 pb-2.5 pt-1">
+          {user?.demoExpiresAt && (
+            <DemoNotice expiresAt={user.demoExpiresAt} signUpUrl={demoSignUpUrl} />
+          )}
           <div className="flex items-center gap-0.5">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>

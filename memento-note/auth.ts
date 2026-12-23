@@ -7,6 +7,7 @@ import { logAuditEvent } from '@/lib/audit-log'
 import { maybeBootstrapAdmin } from '@/lib/auth/admin-bootstrap'
 import { isRegistrationOpen } from '@/lib/auth/registration-open'
 import { isSeenStale, markUserSeen } from '@/lib/auth/last-seen'
+import { isDemoOver } from '@/lib/demo/mode'
 
 export const { auth, signIn, handlers } = NextAuth({
   ...authConfig,
@@ -80,12 +81,20 @@ export const { auth, signIn, handlers } = NextAuth({
         token.aiSessionConsent = false
         const dbUser = await prisma.user.findUnique({
           where: { id: user.id },
-          select: { role: true, sessionVersion: true, onboardingCompleted: true },
+          select: {
+            role: true,
+            sessionVersion: true,
+            onboardingCompleted: true,
+            demoExpiresAt: true,
+          },
         })
         if (!dbUser) return null
+        if (dbUser.demoExpiresAt) token.demoExpiresAt = dbUser.demoExpiresAt.getTime()
         token.role = dbUser.role
         token.sessionVersion = dbUser.sessionVersion
         token.onboardingCompleted = dbUser.onboardingCompleted
+      } else if (isDemoOver(token.demoExpiresAt)) {
+        return null
       } else if (token.sub) {
         const dbUser = await prisma.user.findUnique({
           where: { id: token.sub },

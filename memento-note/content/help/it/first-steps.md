@@ -45,6 +45,7 @@ Dall'alto in basso, la barra laterale contiene:
 - **Posta in arrivo:** le note che non sono ancora in un quaderno.
 - **Promemoria:** le note con una data.
 - **Attività:** le caselle di tutte le tue note.
+- **Diario:** una nota al giorno.
 - **Condiviso con me:** le note che altre persone hanno condiviso con te. Appare quando qualcuno ne condivide una.
 - **Rivedi:** le carte da ripassare oggi.
 - **Quattro piccole icone:** Agenti, Connessioni, Assistente e Labs.

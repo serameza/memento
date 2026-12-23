@@ -3,6 +3,7 @@
 import { Fragment, useState, useEffect, useMemo, useRef, useCallback } from 'react'
 import { motion } from 'motion/react'
 import {
+  CalendarDays,
   Search,
   ChevronLeft,
   ChevronRight,
@@ -15,6 +16,7 @@ import {
   Network,
   GraduationCap,
   ListTodo,
+  NotebookPen,
   Bot,
   Settings,
   Upload,
@@ -29,6 +31,7 @@ import { usePlural } from '@/lib/i18n/use-plural'
 import { useAiConsent } from '@/components/legal/ai-consent-provider'
 import type { Note } from '@/lib/types'
 import { createNote } from '@/app/actions/notes'
+import { useOpenJournalDay } from '@/hooks/use-open-journal-day'
 import { semanticSearch } from '@/app/actions/semantic-search'
 import { toast } from 'sonner'
 import { isAssistantAvailable, openAssistant } from '@/lib/ai/assistant-availability'
@@ -162,6 +165,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
   const { notebooks } = useNotebooks()
   const { t } = useLanguage()
   const tp = usePlural()
+  const { openDay } = useOpenJournalDay()
   const { hasAiConsent, requestAiConsent } = useAiConsent()
 
   const [query, setQuery] = useState('')
@@ -295,6 +299,25 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
         run: go('/tasks'),
       },
       {
+        id: 'journal-today',
+        label: t('journal.today'),
+        description: t('journal.todayHint'),
+        keywords: 'daily note today journal diary jour quotidien aujourd',
+        icon: NotebookPen,
+        run: () => {
+          void openDay()
+          onClose()
+        },
+      },
+      {
+        id: 'go-journal',
+        label: t('journal.title'),
+        description: t('journal.description'),
+        keywords: 'journal diary daily calendar calendrier agenda',
+        icon: CalendarDays,
+        run: go('/journal'),
+      },
+      {
         id: 'go-connections',
         label: t('searchModal.cmd.connections'),
         description: t('searchModal.cmd.connectionsDesc'),
@@ -350,7 +373,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
         run: go('/settings'),
       },
     ]
-  }, [t, router, onClose, createAndOpen])
+  }, [t, router, onClose, createAndOpen, openDay])
 
   /** Commands shown above the notes: all of them on an empty query, otherwise those whose words match. */
   const topCommands = useMemo((): PaletteCommand[] => {

@@ -3,6 +3,7 @@ import { revalidatePath } from 'next/cache'
 import { auth } from '@/auth'
 import { parseImportFiles } from '@/lib/import/parse-import-files'
 import { saveImportedNotes } from '@/lib/import/save-imported-notes'
+import { refuseDemoUpload } from '@/lib/demo/restrictions'
 
 export const runtime = 'nodejs'
 export const maxDuration = 300
@@ -15,6 +16,8 @@ export async function POST(req: NextRequest) {
   if (!session?.user?.id) {
     return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 })
   }
+  const refused = await refuseDemoUpload(req, session.user.id)
+  if (refused) return refused
 
   const formData = await req.formData()
   const uploads = [...formData.values()].filter((f): f is File => f instanceof File)

@@ -1,5 +1,6 @@
 import nodemailer from 'nodemailer'
 import { getSystemConfig } from './config'
+import { isDemoMode } from './demo/mode'
 
 interface InlineAttachment {
   filename: string
@@ -33,6 +34,8 @@ export async function sendEmail(
   { to, subject, html, attachments }: MailOptions,
   provider: EmailProvider = 'auto',
 ): Promise<MailResult> {
+  if (isDemoMode()) return { success: false, error: 'E-mail is turned off in the demo (DEMO_MODE)' }
+
   const config = await getSystemConfig()
   const resendKey = config.RESEND_API_KEY || process.env.RESEND_API_KEY
 
@@ -61,6 +64,7 @@ export async function sendEmail(
 
 /** Whether this server can send e-mail at all (Resend key or SMTP server set). */
 export async function isMailConfigured(): Promise<boolean> {
+  if (isDemoMode()) return false
   const config = await getSystemConfig()
   return Boolean(config.RESEND_API_KEY || config.SMTP_HOST)
 }

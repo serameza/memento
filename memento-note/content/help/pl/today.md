@@ -69,3 +69,16 @@ Dzwonek na górze paska bocznego pokazuje najbliższe przypomnienia oraz zaległ
 - Dwie ikony u góry przełączają między listą a kalendarzem.
 
 Aby dodać zadanie, wpisz <kbd>/</kbd> w notatce i wybierz **Lista zadań**.
+
+## Twój dziennik
+
+**Dziennik** na pasku bocznym przechowuje jedną notatkę na każdy dzień.
+
+<p>
+  <img src="../../../public/help/journal.webp" width="720" alt="Strona Dziennik">
+</p>
+
+- **Dzisiejsza notatka** otwiera notatkę dnia, a za pierwszym razem ją tworzy. Ten sam przycisk jest na górze strony Dziś.
+- Kliknij dzień w kalendarzu, aby otworzyć jego notatkę lub ją napisać. Kropka oznacza dni, które mają już wpis.
+- To zwykłe notatki w notatniku **Dziennik**: można je wyszukiwać, dodawać do nich etykiety i je przenosić.
+- Nowa notatka pozostawiona pusta nie jest zachowywana.

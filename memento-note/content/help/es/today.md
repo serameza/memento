@@ -69,3 +69,16 @@ La campana de la parte superior de la barra lateral muestra los próximos y los 
 - Los dos iconos de arriba cambian entre la lista y el calendario.
 
 Para añadir una tarea, escribe <kbd>/</kbd> en una nota y elige **Lista de tareas**.
+
+## Tu diario
+
+**Diario**, en la barra lateral, guarda una nota por día.
+
+<p>
+  <img src="../../../public/help/journal.webp" width="720" alt="La página Diario">
+</p>
+
+- **Nota de hoy** abre la nota del día y la crea la primera vez. El mismo botón está arriba en la página Hoy.
+- Haz clic en un día del calendario para abrir su nota o para escribirla. Un punto marca los días ya escritos.
+- Son notas normales, guardadas en el cuaderno **Diario**: puedes buscarlas, etiquetarlas y moverlas.
+- Una nota nueva que se queda vacía no se guarda.

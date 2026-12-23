@@ -58,12 +58,21 @@ export function AiConsentProvider({
     }
   }, [session?.aiSessionConsent])
 
+  // Every AI feature asks here first: the public demo has no AI, and says so instead of asking.
+  const isDemo = session?.user?.demoExpiresAt !== undefined
+
   const hasAiConsent =
-    hydrated && (persistentConsent || sessionConsent || session?.aiSessionConsent === true)
+    !isDemo &&
+    hydrated &&
+    (persistentConsent || sessionConsent || session?.aiSessionConsent === true)
 
   const requestAiConsent = useCallback((): Promise<boolean> => {
     if (hasAiConsent) {
       return Promise.resolve(true)
+    }
+    if (isDemo) {
+      toast.info(t('demo.noAi'))
+      return Promise.resolve(false)
     }
 
     // Ask in place: the user stays on what they were doing and the action continues once accepted.
@@ -72,7 +81,7 @@ export function AiConsentProvider({
       pendingResolveRef.current?.(false)
       pendingResolveRef.current = resolve
     })
-  }, [hasAiConsent])
+  }, [hasAiConsent, isDemo, t])
 
   const handleConfirm = async (remember: boolean) => {
     setModalOpen(false)

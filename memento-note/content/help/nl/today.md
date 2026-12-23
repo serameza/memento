@@ -69,3 +69,16 @@ De bel boven aan de zijbalk toont de volgende herinneringen en de herinneringen 
 - Met de twee pictogrammen bovenaan wissel je tussen de lijst en de kalender.
 
 Typ <kbd>/</kbd> in een notitie en kies **Takenlijst** om een taak toe te voegen.
+
+## Je dagboek
+
+**Dagboek**, in de zijbalk, bewaart één notitie per dag.
+
+<p>
+  <img src="../../../public/help/journal.webp" width="720" alt="De pagina Dagboek">
+</p>
+
+- **Notitie van vandaag** opent de notitie van de dag en maakt die de eerste keer aan. Dezelfde knop staat boven aan de pagina Vandaag.
+- Klik op een dag in de kalender om de notitie van die dag te openen of te schrijven. Een stip geeft aan op welke dagen je al hebt geschreven.
+- Het zijn gewone notities in het notitieboek **Dagboek**: je kunt ze zoeken, labelen en verplaatsen.
+- Een nieuwe notitie die leeg blijft, wordt niet bewaard.

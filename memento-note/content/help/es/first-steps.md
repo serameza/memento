@@ -45,6 +45,7 @@ De arriba abajo, la barra lateral contiene:
 - **Bandeja de entrada:** las notas que aún no están en un cuaderno.
 - **Recordatorios:** las notas con una fecha.
 - **Tareas:** las casillas de todas tus notas.
+- **Diario:** una nota por día.
 - **Compartidas conmigo:** las notas que otras personas han compartido contigo. Aparece en cuanto alguien comparte una.
 - **Revisar:** las tarjetas que toca repasar hoy.
 - **Cuatro iconos pequeños:** Agentes, Conexiones, Asistente y Labs.

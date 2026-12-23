@@ -74,6 +74,7 @@ export async function GET() {
           isPinned: n.isPinned,
           isArchived: n.isArchived,
           type: n.type,
+          journalDay: n.journalDay,
           order: n.order,
           isMarkdown: n.isMarkdown,
           size: n.size,

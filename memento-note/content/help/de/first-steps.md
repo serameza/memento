@@ -45,6 +45,7 @@ Von oben nach unten enthält die Seitenleiste:
 - **Posteingang:** Notizen, die noch in keinem Notizbuch liegen.
 - **Erinnerungen:** Notizen mit einem Datum.
 - **Aufgaben:** die Kontrollkästchen aus allen Ihren Notizen.
+- **Tagebuch:** eine Notiz pro Tag.
 - **Mit mir geteilt:** Notizen, die andere mit Ihnen geteilt haben. Der Eintrag erscheint, sobald jemand eine Notiz mit Ihnen teilt.
 - **Wiederholen:** die Karten, die Sie heute durchgehen sollten.
 - **Vier kleine Symbole:** Agenten, Verbindungen, Assistent und Labs.

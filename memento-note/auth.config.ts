@@ -1,4 +1,5 @@
 import type { NextAuthConfig } from 'next-auth'
+import { isDemoOver } from '@/lib/demo/mode'
 
 export const authConfig = {
   pages: {
@@ -30,6 +31,7 @@ export const authConfig = {
         nextUrl.pathname.startsWith('/brainstorm') ||
         nextUrl.pathname.startsWith('/insights') ||
         nextUrl.pathname === '/tasks' ||
+        nextUrl.pathname === '/journal' ||
         nextUrl.pathname.startsWith('/revision')
       const isAdminPage = nextUrl.pathname.startsWith('/admin')
 
@@ -58,6 +60,9 @@ export const authConfig = {
         token.role = (user as any).role
         token.aiSessionConsent = false
       }
+      // The middleware cannot see that the account was erased: without this, the visitor's cookie
+      // would keep leading to an account that is gone, and away from the sign-in page.
+      if (isDemoOver(token.demoExpiresAt)) return null
       return token
     },
     async session({ session, token }) {
@@ -66,6 +71,8 @@ export const authConfig = {
         ;(session.user as any).role = token.role
         session.aiSessionConsent = token.aiSessionConsent === true
         ;(session.user as any).onboardingCompleted = token.onboardingCompleted === true
+        if (typeof token.demoExpiresAt === 'number')
+          session.user.demoExpiresAt = token.demoExpiresAt
       }
       return session
     },

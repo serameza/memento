@@ -168,7 +168,7 @@ export async function permanentDeleteNote(id: string) {
  * Removes a note the user created and left without writing anything (no title, no text, no
  * image or embedded block). Anything with content is kept. Returns whether it was removed.
  */
-export async function discardEmptyNote(id: string): Promise<boolean> {
+export async function discardEmptyNote(id: string, automaticTitle = ''): Promise<boolean> {
   const session = await auth()
   if (!session?.user?.id) throw new Error('Unauthorized')
 
@@ -185,8 +185,9 @@ export async function discardEmptyNote(id: string): Promise<boolean> {
     /<(?:img|iframe|video|audio|hr|table|pre)\b|data-type="(?!taskList|taskItem)/i.test(
       note.content,
     )
-  if (note.title?.trim() || text || hasBlocks || parseImageUrls(note.images).length > 0)
-    return false
+  const title = note.title?.trim()
+  if ((title && title !== automaticTitle) || text || hasBlocks) return false
+  if (parseImageUrls(note.images).length > 0) return false
   if (note.links && note.links !== '[]' && note.links !== 'null') return false
 
   await prisma.note.delete({ where: { id, userId: session.user.id } })

@@ -69,3 +69,16 @@ O sino no alto da barra lateral mostra os próximos lembretes e os atrasados. Cl
 - Os dois ícones no alto da página alternam entre a lista e o calendário.
 
 Para adicionar uma tarefa, digite <kbd>/</kbd> em uma nota e escolha **Lista de tarefas**.
+
+## Seu diário
+
+**Diário**, na barra lateral, guarda uma nota por dia.
+
+<p>
+  <img src="../../../public/help/journal.webp" width="720" alt="A página Diário">
+</p>
+
+- **Nota de hoje** abre a nota do dia e a cria na primeira vez. O mesmo botão fica no topo da página Hoje.
+- Clique em um dia do calendário para abrir a nota dele ou para escrevê-la. Um ponto marca os dias já escritos.
+- São notas comuns, guardadas no caderno **Diário**: você pode pesquisá-las, etiquetá-las e movê-las.
+- Uma nota nova deixada vazia não é guardada.

@@ -14,7 +14,7 @@ export const PUBLIC_SECTIONS = [
   'common',
 ] as const
 /** Top-level sections used by the sign-in, sign-up and password pages. */
-export const AUTH_SECTIONS = ['auth', 'resetPassword', 'general', 'common'] as const
+export const AUTH_SECTIONS = ['auth', 'demo', 'resetPassword', 'general', 'common'] as const
 
 /**
  * Keeps the sections a group of pages needs: a whole file weighs 330 to 370 KB and travels in the

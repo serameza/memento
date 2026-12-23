@@ -4,6 +4,7 @@ import { isByokProviderAllowed } from '@/lib/byok'
 import { fetchLiveModelsForProvider, type FetchModelsResult } from '@/lib/ai/models-list'
 import { VALID_PROVIDERS, type AiGatewayProvider } from '@/lib/ai/router'
 import { safeFetch } from '@/lib/ssrf-guard'
+import { refuseInDemo } from '@/lib/demo/restrictions'
 
 /**
  * POST /api/user/api-keys/verify { provider, key, baseUrl? } — the key stays out of the URL, hence of the logs.
@@ -19,6 +20,8 @@ export async function POST(request: NextRequest) {
   if (!session?.user?.id) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
+  const refused = await refuseInDemo()
+  if (refused) return refused
 
   const body = await request.json().catch(() => null)
   const provider = body?.provider as AiGatewayProvider

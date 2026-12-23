@@ -1,6 +1,7 @@
 import { TaskItem } from '@tiptap/extension-task-item'
 import type { Node as ProseMirrorNode } from '@tiptap/pm/model'
-import { parseDueDay, parseTaskPriority, type TaskDetails } from '@/lib/tasks/types'
+import { parseTaskPriority, type TaskDetails } from '@/lib/tasks/types'
+import { parseDayKey } from '@/lib/utils/format-localized-date'
 
 export interface TaskDetailsRequest extends TaskDetails {
   pos: number
@@ -43,7 +44,7 @@ export const TaskItemWithDetails = TaskItem.extend<
       due: {
         default: null,
         keepOnSplit: false,
-        parseHTML: (element: HTMLElement) => parseDueDay(element.getAttribute('data-due')),
+        parseHTML: (element: HTMLElement) => parseDayKey(element.getAttribute('data-due')),
         renderHTML: (attributes: Record<string, unknown>) =>
           attributes.due ? { 'data-due': attributes.due } : {},
       },

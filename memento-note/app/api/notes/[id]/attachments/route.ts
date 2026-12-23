@@ -11,12 +11,15 @@ import {
 import fs from 'fs'
 import path from 'path'
 import { randomUUID } from 'crypto'
+import { refuseDemoUpload } from '@/lib/demo/restrictions'
 
 export async function POST(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await auth()
   if (!session?.user?.id) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
+  const refused = await refuseDemoUpload(request, session.user.id)
+  if (refused) return refused
 
   try {
     const { id: noteId } = await params

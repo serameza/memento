@@ -166,7 +166,7 @@ export function DashboardCustomizeMenu({
           className="h-8 rounded-full border border-border px-3 text-body-ink hover:bg-surface-subtle hover:text-foreground data-[state=open]:bg-surface-subtle"
         >
           <SlidersHorizontal className="size-3.5" />
-          {t('homeDashboard.widgetCustomize')}
+          <span className="max-sm:sr-only">{t('homeDashboard.widgetCustomize')}</span>
         </Button>
       </PopoverTrigger>
       <PopoverContent align="end" sideOffset={6} className="w-[min(360px,calc(100vw-2rem))] p-0">

@@ -38,8 +38,10 @@ import { usePlural } from '@/lib/i18n/use-plural'
 import { useAiConsent } from '@/components/legal/ai-consent-provider'
 import { useSession } from 'next-auth/react'
 import { getAISettings, updateAISettings } from '@/app/actions/ai-settings'
+import { uploadImage, UploadRefusedError } from '@/lib/client/upload-image'
 import { extractImagesFromHTML } from '@/lib/utils'
 import { queryKeys } from '@/lib/query-keys'
+import { freshNoteTitle } from '@/lib/navigation/fresh-notes'
 import { isReadOnlyShare } from '@/lib/notes/share-access'
 import type { RichTextEditorHandle } from '@/components/rich-text-editor'
 import type { TitleSuggestion } from '@/hooks/use-title-suggestions'
@@ -375,27 +377,22 @@ export function NoteEditorProvider({
 
   const colorClasses = NOTE_COLORS[color as NoteColor] || NOTE_COLORS.default
 
-  const uploadImageFile = async (file: File) => {
-    const formData = new FormData()
-    formData.append('file', file)
-    const response = await fetch('/api/upload', { method: 'POST', body: formData })
-    if (!response.ok) throw new Error('Upload failed')
-    const data = await response.json()
-    return data.url
-  }
-
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files
     if (!files) return
 
     for (const file of Array.from(files)) {
       try {
-        const url = await uploadImageFile(file)
+        const url = await uploadImage(file)
         setImages((prev) => (prev.includes(url) ? prev : [...prev, url]))
         setIsDirty(true)
       } catch (error) {
         console.error('Upload error:', error)
-        toast.error(t('notes.uploadFailed', { filename: file.name }))
+        toast.error(
+          error instanceof UploadRefusedError
+            ? error.message
+            : t('notes.uploadFailed', { filename: file.name }),
+        )
       }
     }
   }
@@ -411,11 +408,15 @@ export function NoteEditorProvider({
           const file = item.getAsFile()
           if (!file) continue
           try {
-            const url = await uploadImageFile(file)
+            const url = await uploadImage(file)
             setImages((prev) => (prev.includes(url) ? prev : [...prev, url]))
             setIsDirty(true)
-          } catch {
-            toast.error(t('notes.uploadFailed', { filename: 'pasted image' }))
+          } catch (error) {
+            toast.error(
+              error instanceof UploadRefusedError
+                ? error.message
+                : t('notes.uploadFailed', { filename: 'pasted image' }),
+            )
           }
         }
       }
@@ -1139,15 +1140,16 @@ export function NoteEditorProvider({
   flushOnCloseRef.current = () => {
     if (readOnly) return
     const live = contentRef.current
+    const automaticTitle = freshNoteTitle(note.id)
     const isEmpty =
-      !title.trim() &&
+      (!title.trim() || title.trim() === automaticTitle) &&
       !live
         .replace(/<[^>]+>/g, '')
         .replace(/&nbsp;/g, ' ')
         .trim() &&
       !/<(?:img|iframe|video|hr|table|pre)\b/i.test(live)
     if (onDiscardedIfEmpty && isEmpty && images.length === 0 && links.length === 0) {
-      void discardEmptyNote(note.id)
+      void discardEmptyNote(note.id, automaticTitle)
         .then((removed) => {
           if (removed) onDiscardedIfEmpty(note.id)
         })
@@ -1377,7 +1379,7 @@ export function NoteEditorProvider({
       handleRemoveImage,
       setCoverImage,
       clearCoverImage,
-      uploadImageFile,
+      uploadImageFile: uploadImage,
       setLinks,
       handleAddLink,
       handleRemoveLink,

@@ -8,6 +8,10 @@ Memento cherche par le sens et fait remonter vos anciennes notes pendant que vou
 propre ordinateur ou utilisez-le en ligne sur **[memento-note.com](https://memento-note.com)**. Des notes, des cartes
 de révision et des pages web, avec l’IA seulement si vous le voulez.
 
+[<img src="docs/try-demo.fr.png" alt="Essayer la démo" height="44">](https://demo.memento-note.com)
+
+Un clic, sans compte : dix notes d’exemple dans un espace à vous, effacé au bout de 24 heures. La démo n’a pas d’IA.
+
 ![L’écran d’accueil de Memento](docs/home.fr.png)
 
 [![Offrez-moi un café sur Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/mementonote)
@@ -19,6 +23,7 @@ de révision et des pages web, avec l’IA seulement si vous le voulez.
 - **Il répond à partir de vos notes.** Posez une question : la réponse arrive avec les notes d’où elle vient.
 - **Des carnets à votre façon.** En liste, en galerie, en tableau ou en kanban, avec des sous-carnets, des étiquettes et des rappels.
 - **Vos tâches au même endroit.** Toutes les cases à cocher de vos notes, avec une date et une priorité, en liste ou en calendrier.
+- **Un journal.** Une note par jour, avec un calendrier pour ouvrir n’importe quel jour.
 - **Il vous aide à retenir.** Des cartes de révision tirées de vos notes, avec répétition espacée.
 - **Il réfléchit avec vous.** Du brainstorming sur un canevas, des dessins, des schémas et des diapositives.
 - **Il publie.** Une note ou un carnet entier devient une page web.
@@ -36,7 +41,7 @@ d’écran, dans les mêmes 15 langues. Il est aussi dans l’application, derri
 
 ## Installation
 
-Sans rien installer : [memento-note.com](https://memento-note.com).
+Sans rien installer : [la démo](https://demo.memento-note.com), ou un compte sur [memento-note.com](https://memento-note.com).
 
 Sur votre propre ordinateur, Memento tourne dans Docker, sous Linux, sous Windows et dans WSL. Les images se
 téléchargent prêtes à l’emploi, pour les processeurs de PC (amd64) et ARM (arm64, par exemple un Raspberry Pi 4 ou 5) :
@@ -174,6 +179,7 @@ Une clé n’ouvre que les notes de la personne qui l’a créée.
 
 - 🌐 [Memento en ligne](https://memento-note.com) : le même Memento, hébergé, mis à jour et sauvegardé pour vous.
   L’offre gratuite a des notes illimitées. **Pro coûte 9,90 € par mois** et comprend l’IA, sans clé à gérer.
+- 👀 [La démo, sans compte](https://demo.memento-note.com)
 - 🎬 [La vidéo d’installation](https://youtu.be/0RZetNpwXkQ)
 - 📚 [Guide d’utilisation](memento-note/content/help/fr/README.md)
 - 🔌 [Connecter Claude, Cursor ou un autre client MCP](#connecter-claude-cursor-ou-un-autre-client-mcp)
@@ -188,6 +194,7 @@ Une clé n’ouvre que les notes de la personne qui l’a créée.
   personne dans _Administration → Utilisateurs_ ou, pour le seul administrateur, depuis le serveur :
   `docker compose exec app node scripts/reset-password.mjs person@example.com`
 - Memento ne chiffre pas vos notes dans la base de données. Protégez le serveur et ses sauvegardes.
+- Pour faire essayer Memento sans compte, ouvrez une [démo publique](docs/DEMO.md) (page en anglais).
 
 ## Contribuer
 

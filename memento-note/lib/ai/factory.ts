@@ -4,7 +4,8 @@ import { CustomOpenAIProvider } from './providers/custom-openai'
 import { AnthropicProvider } from './providers/anthropic'
 import { GoogleProvider } from './providers/google'
 import { AIProvider } from './types'
-import { resolveAiRoute } from './router'
+import { AiNotConfiguredError, resolveAiRoute } from './router'
+import { isDemoMode } from '@/lib/demo/mode'
 import { instrumentProvider } from './usage/instrument'
 
 export type ProviderType =
@@ -298,6 +299,7 @@ function createGLMProvider(
  * Exported for tests and orchestration; prefer `get*Provider` in production call sites.
  * Every provider built here records the tokens of its calls (`lib/ai/usage`): `usage` says on which
  * lane it runs and whether the key is the user's own.
+ * Nothing calls a model without passing here, so this is also where the public demo stops AI.
  */
 export function getProviderInstance(
   providerType: ProviderType,
@@ -307,6 +309,7 @@ export function getProviderInstance(
   ollamaBaseUrl?: string,
   usage?: { lane?: string; byok?: boolean },
 ): AIProvider {
+  if (isDemoMode()) throw new AiNotConfiguredError('AI is turned off in the demo (DEMO_MODE).')
   return instrumentProvider(
     buildProviderInstance(providerType, config, modelName, embeddingModelName, ollamaBaseUrl),
     {

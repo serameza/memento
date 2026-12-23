@@ -84,6 +84,8 @@ export interface Note {
   aiProvider?: string | null
   historyEnabled?: boolean
   sourceUrl?: string | null
+  /** Day of a journal entry (YYYY-MM-DD). */
+  journalDay?: string | null
   matchType?: 'exact' | 'related' | null
   searchScore?: number | null
   isPublic?: boolean

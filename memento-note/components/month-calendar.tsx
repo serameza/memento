@@ -4,7 +4,12 @@ import { useMemo, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
-import { localDayKey } from '@/lib/utils/format-localized-date'
+import {
+  addDays,
+  calendarMonthOf,
+  localDayKey,
+  type CalendarMonth,
+} from '@/lib/utils/format-localized-date'
 
 export interface MonthCalendarItem {
   id: string
@@ -18,92 +23,109 @@ const VISIBLE_PER_DAY = 3
 const NAV_BUTTON =
   'inline-flex h-7 items-center justify-center rounded-md transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
-/** One month, Monday first, with the items of each day (`itemsByDay` is keyed by `YYYY-MM-DD`). */
-export function MonthCalendar({ itemsByDay }: { itemsByDay: Map<string, MonthCalendarItem[]> }) {
-  const { t, language } = useLanguage()
-  const [month, setMonth] = useState(() => {
-    const now = new Date()
-    return new Date(now.getFullYear(), now.getMonth(), 1)
-  })
-  const [openDay, setOpenDay] = useState<string | null>(null)
-  const shiftMonth = (by: number) =>
-    setMonth((current) => new Date(current.getFullYear(), current.getMonth() + by, 1))
+/**
+ * One month in the calendar of the language: Jalali weeks from Saturday in Persian, Gregorian
+ * weeks from Monday elsewhere.
+ */
+export function useMonthGrid(weekdayStyle: 'short' | 'narrow') {
+  const { language } = useLanguage()
+  const [shownDay, setShownDay] = useState(() => new Date())
+  const month = useMemo(() => calendarMonthOf(shownDay, language), [shownDay, language])
+  const firstWeekday = language === 'fa' ? 6 : 1
 
-  // The grid follows the Gregorian calendar, also for languages whose default is another one.
-  const weekdayFormat = new Intl.DateTimeFormat(language, { weekday: 'short' })
-  const dayFormat = new Intl.NumberFormat(language)
-  const monthFormat = new Intl.DateTimeFormat(language, {
-    month: 'long',
-    year: 'numeric',
-    calendar: 'gregory',
+  const weekdayFormat = new Intl.DateTimeFormat(language, { weekday: weekdayStyle })
+  const weekdayName = new Intl.DateTimeFormat(language, { weekday: 'long' })
+  // 7 January 2024 was a Sunday, day 0 of the week.
+  const weekdays = Array.from({ length: 7 }, (_, i) => {
+    const day = new Date(2024, 0, 7 + firstWeekday + i)
+    return { label: weekdayFormat.format(day), name: weekdayName.format(day) }
   })
-  // 1 January 2024 was a Monday, the first column of the grid.
-  const weekdays = Array.from({ length: 7 }, (_, i) =>
-    weekdayFormat.format(new Date(2024, 0, 1 + i)),
-  )
-
-  const days = useMemo(() => {
-    const year = month.getFullYear()
-    const index = month.getMonth()
-    const blanksBefore = (month.getDay() + 6) % 7
-    const count = new Date(year, index + 1, 0).getDate()
-    const cells: Array<{ key: string; day: number } | null> = [
+  const cells = useMemo(() => {
+    const blanksBefore = (month.start.getDay() - firstWeekday + 7) % 7
+    const days: Array<{ key: string; day: number } | null> = [
       ...Array<null>(blanksBefore).fill(null),
-      ...Array.from({ length: count }, (_, i) => ({
-        key: localDayKey(new Date(year, index, i + 1)),
+      ...Array.from({ length: month.length }, (_, i) => ({
+        key: localDayKey(addDays(month.start, i)),
         day: i + 1,
       })),
     ]
-    while (cells.length % 7 !== 0) cells.push(null)
-    return cells
-  }, [month])
-  const today = localDayKey(new Date())
+    while (days.length % 7 !== 0) days.push(null)
+    return days
+  }, [month, firstWeekday])
+
+  return { month, showDay: setShownDay, weekdays, cells, today: localDayKey(new Date()) }
+}
+
+/** Name of the month shown, and the way to the others. */
+export function MonthHeader({
+  month,
+  onShowDay,
+  className,
+}: {
+  month: CalendarMonth
+  /** Shows the month of this day. */
+  onShowDay: (day: Date) => void
+  className?: string
+}) {
+  const { t } = useLanguage()
+
+  return (
+    <div className={cn('flex items-center justify-between', className)}>
+      <h2 className="text-base font-medium first-letter:uppercase" aria-live="polite">
+        {month.label}
+      </h2>
+      <div className="flex items-center gap-1 text-muted-foreground">
+        <button
+          type="button"
+          onClick={() => onShowDay(new Date())}
+          className={cn(NAV_BUTTON, 'px-2.5 text-[13px] font-medium')}
+        >
+          {t('time.today')}
+        </button>
+        <button
+          type="button"
+          onClick={() => onShowDay(addDays(month.start, -1))}
+          aria-label={t('tasks.previousMonth')}
+          title={t('tasks.previousMonth')}
+          className={cn(NAV_BUTTON, 'w-7')}
+        >
+          <ChevronLeft className="size-4 rtl:rotate-180" aria-hidden />
+        </button>
+        <button
+          type="button"
+          onClick={() => onShowDay(addDays(month.start, month.length))}
+          aria-label={t('tasks.nextMonth')}
+          title={t('tasks.nextMonth')}
+          className={cn(NAV_BUTTON, 'w-7')}
+        >
+          <ChevronRight className="size-4 rtl:rotate-180" aria-hidden />
+        </button>
+      </div>
+    </div>
+  )
+}
+
+/** One month with the items of each day (`itemsByDay` is keyed by `YYYY-MM-DD`). */
+export function MonthCalendar({ itemsByDay }: { itemsByDay: Map<string, MonthCalendarItem[]> }) {
+  const { t, language } = useLanguage()
+  const { month, showDay, weekdays, cells, today } = useMonthGrid('short')
+  const [openDay, setOpenDay] = useState<string | null>(null)
+  const dayFormat = new Intl.NumberFormat(language)
 
   return (
     <div className="w-full">
-      <div className="mb-4 flex items-center justify-between px-1">
-        <h2 className="text-base font-medium first-letter:uppercase" aria-live="polite">
-          {monthFormat.format(month)}
-        </h2>
-        <div className="flex items-center gap-1 text-muted-foreground">
-          <button
-            type="button"
-            onClick={() => setMonth(new Date(new Date().getFullYear(), new Date().getMonth(), 1))}
-            className={cn(NAV_BUTTON, 'px-2.5 text-[13px] font-medium')}
-          >
-            {t('time.today')}
-          </button>
-          <button
-            type="button"
-            onClick={() => shiftMonth(-1)}
-            aria-label={t('tasks.previousMonth')}
-            title={t('tasks.previousMonth')}
-            className={cn(NAV_BUTTON, 'w-7')}
-          >
-            <ChevronLeft className="size-4 rtl:rotate-180" aria-hidden />
-          </button>
-          <button
-            type="button"
-            onClick={() => shiftMonth(1)}
-            aria-label={t('tasks.nextMonth')}
-            title={t('tasks.nextMonth')}
-            className={cn(NAV_BUTTON, 'w-7')}
-          >
-            <ChevronRight className="size-4 rtl:rotate-180" aria-hidden />
-          </button>
-        </div>
-      </div>
+      <MonthHeader month={month} onShowDay={showDay} className="mb-4 px-1" />
 
       <div className="grid grid-cols-7 gap-px overflow-hidden rounded-lg border border-border bg-border">
         {weekdays.map((weekday) => (
           <div
-            key={weekday}
+            key={weekday.name}
             className="bg-surface-subtle px-1 py-1.5 text-center text-xs font-medium text-muted-foreground"
           >
-            {weekday}
+            {weekday.label}
           </div>
         ))}
-        {days.map((cell, i) => {
+        {cells.map((cell, i) => {
           if (!cell) return <div key={`blank-${i}`} className="min-h-20 bg-surface-subtle" />
           const items = itemsByDay.get(cell.key) ?? []
           const shown = openDay === cell.key ? items : items.slice(0, VISIBLE_PER_DAY)

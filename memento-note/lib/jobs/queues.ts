@@ -20,6 +20,12 @@ export const HTTP_CRONS = [
   },
   { queue: 'cron.gmail', cron: '0 3 * * *', path: '/api/cron/gmail', method: 'POST' },
   { queue: 'cron.trash-purge', cron: '30 3 * * *', path: '/api/cron/trash-purge', method: 'POST' },
+  {
+    queue: 'cron.demo-accounts',
+    cron: '*/5 * * * *',
+    path: '/api/cron/demo-accounts',
+    method: 'POST',
+  },
 ] as const
 
 export interface AgentRunJob {

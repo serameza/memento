@@ -130,6 +130,7 @@ import {
   Clapperboard,
   Table2,
 } from 'lucide-react'
+import { UploadRefusedError } from '@/lib/client/upload-image'
 import { cn } from '@/lib/utils'
 import { toast } from 'sonner'
 import { AllSelection, NodeSelection } from '@tiptap/pm/state'
@@ -159,6 +160,8 @@ interface RichTextEditorProps {
   sourceUrl?: string | null
   /** The text can be read and copied, not changed; nothing is reported to the parent. */
   readOnly?: boolean
+  /** Cursor in the text as soon as it opens. */
+  autoFocus?: boolean
 }
 
 type SlashItem = {
@@ -682,6 +685,7 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
       noteTitle,
       sourceUrl,
       readOnly = false,
+      autoFocus = false,
     },
     ref,
   ) {
@@ -924,7 +928,7 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
           }
         } catch (err) {
           console.error('[editor] image paste failed:', err)
-          toast.error(t('notes.uploadFailed'))
+          toast.error(err instanceof UploadRefusedError ? err.message : t('notes.uploadFailed'))
         }
       }
     }
@@ -932,6 +936,7 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
     uploadAndInsertImagesRef.current = uploadAndInsertImages
 
     const editor = useEditor({
+      autofocus: autoFocus,
       extensions: [
         StarterKit.configure({ heading: { levels: [1, 2, 3] }, link: false, underline: false }),
         Underline,

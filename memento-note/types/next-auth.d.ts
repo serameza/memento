@@ -6,6 +6,8 @@ declare module 'next-auth' {
     user: DefaultSession['user'] & {
       id?: string
       role?: string
+      /** End of a demo account, in milliseconds. */
+      demoExpiresAt?: number
     }
   }
 }
@@ -16,5 +18,6 @@ declare module 'next-auth/jwt' {
     role?: string
     sessionVersion?: number
     aiSessionConsent?: boolean
+    demoExpiresAt?: number
   }
 }

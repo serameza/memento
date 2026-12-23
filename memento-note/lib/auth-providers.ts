@@ -1,11 +1,36 @@
 import Google from 'next-auth/providers/google'
 import Credentials from 'next-auth/providers/credentials'
+import { CredentialsSignin } from 'next-auth'
 import { z } from 'zod'
 import bcrypt from 'bcryptjs'
+import { createDemoAccount } from '@/lib/demo/create-account'
+import { isDemoMode } from '@/lib/demo/mode'
+import { isSupportedLanguage } from '@/lib/i18n/languages'
 import prisma from '@/lib/prisma'
 import { clearLoginFailures, isLoginLocked, recordLoginFailure } from '@/lib/rate-limit'
 
+class TooManyDemosError extends CredentialsSignin {
+  code = 'tooMany'
+}
+
+/** Signs a visitor in to a new temporary account, with example notes in `language`. */
+const demoProvider = () =>
+  Credentials({
+    id: 'demo',
+    name: 'Demo',
+    credentials: { language: {} },
+    async authorize({ language }) {
+      const code = String(language)
+      const account = await createDemoAccount(isSupportedLanguage(code) ? code : 'en')
+      if (account === 'tooMany') throw new TooManyDemosError()
+      return account
+    },
+  })
+
 export function buildAuthProviders() {
+  // The demo has no other way in: nobody can reach an administrator account there.
+  if (isDemoMode()) return [demoProvider()]
+
   const providers = []
 
   if (process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET) {
@@ -85,5 +110,5 @@ export function buildAuthProviders() {
 }
 
 export function isGoogleAuthEnabled() {
-  return Boolean(process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET)
+  return !isDemoMode() && Boolean(process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET)
 }

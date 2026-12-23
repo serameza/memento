@@ -69,3 +69,16 @@ Die Glocke oben in der Seitenleiste zeigt die nächsten und die überfälligen E
 - Die beiden Symbole oben wechseln zwischen Liste und Kalender.
 
 Um eine Aufgabe hinzuzufügen, geben Sie in einer Notiz <kbd>/</kbd> ein und wählen Sie **Aufgabenliste**.
+
+## Ihr Tagebuch
+
+**Tagebuch** in der Seitenleiste enthält eine Notiz pro Tag.
+
+<p>
+  <img src="../../../public/help/journal.webp" width="720" alt="Die Seite „Tagebuch“">
+</p>
+
+- **Heutige Notiz** öffnet die Notiz des Tages und legt sie beim ersten Mal an. Dieselbe Schaltfläche steht oben auf der Seite „Heute“.
+- Klicken Sie im Kalender auf einen Tag, um dessen Notiz zu öffnen oder zu schreiben. Ein Punkt markiert die Tage, an denen Sie schon geschrieben haben.
+- Es sind gewöhnliche Notizen im Notizbuch **Tagebuch**: Sie können sie suchen, mit Labels versehen und verschieben.
+- Eine neue Notiz, die leer bleibt, wird nicht aufbewahrt.

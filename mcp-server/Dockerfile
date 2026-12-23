@@ -50,7 +50,7 @@ RUN printf '%s\n' '#!/bin/sh' \
 
 # Health check - works for both modes
 HEALTHCHECK --interval=30s --timeout=10s --start-period=10s --retries=3 \
-  CMD if [ "${MCP_MODE}" = "sse" ]; then wget --spider -q http://localhost:${PORT:-3001}/ 2>/dev/null || exit 1; else node -e "console.log('healthy')" || exit 1; fi
+  CMD if [ "${MCP_MODE}" = "sse" ]; then wget -q -O /dev/null http://localhost:${PORT:-3001}${MCP_HEALTH_PATH:-/health} || exit 1; else node -e "console.log('healthy')" || exit 1; fi
 
 # Start MCP server with mode selection
 CMD ["/app/start.sh"]

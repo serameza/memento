@@ -7,7 +7,8 @@ import prisma from '@/lib/prisma'
 import { parseNote } from '@/lib/utils'
 import { saveNoteFromEditor } from '@/app/actions/notes'
 import { editTask, extractTasks, type TaskNote } from '@/lib/tasks/note-tasks'
-import { TASK_PRIORITIES, parseDueDay, type NoteTask } from '@/lib/tasks/types'
+import { TASK_PRIORITIES, type NoteTask } from '@/lib/tasks/types'
+import { parseDayKey } from '@/lib/utils/format-localized-date'
 
 const TASK_NOTE_SELECT = {
   id: true,
@@ -101,7 +102,7 @@ const UpdateTaskSchema = z.object({
       due: z
         .string()
         .nullable()
-        .refine((value) => value === null || parseDueDay(value) !== null)
+        .refine((value) => value === null || parseDayKey(value) !== null)
         .optional(),
       priority: z.enum(TASK_PRIORITIES).nullable().optional(),
     })

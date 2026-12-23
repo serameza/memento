@@ -14,6 +14,7 @@ import { embeddingService } from '@/lib/ai/services/embedding.service'
 import { upsertNoteEmbedding } from '@/lib/embeddings'
 import DOMPurify from 'isomorphic-dompurify'
 import { hasUserAiConsent } from '@/lib/consent/server-consent'
+import { refuseDemoUpload } from '@/lib/demo/restrictions'
 
 function isBlockedUrl(url: string): boolean {
   try {
@@ -32,6 +33,8 @@ export async function POST(request: NextRequest) {
     if (!session?.user?.id) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
+    const refused = await refuseDemoUpload(request, session.user.id)
+    if (refused) return refused
 
     const body = await request.json()
     const url = typeof body.url === 'string' ? body.url.trim() : ''

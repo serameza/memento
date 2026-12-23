@@ -21,6 +21,7 @@ import {
   siteThemeForTemplate,
   type SiteSnapshot,
 } from '@/lib/publish/site-types'
+import { refuseInDemo } from '@/lib/demo/restrictions'
 
 type RouteContext = { params: Promise<{ id: string }> }
 
@@ -164,6 +165,8 @@ export async function POST(request: NextRequest, { params }: RouteContext) {
   try {
     const session = await auth()
     if (!session?.user?.id) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    const refused = await refuseInDemo()
+    if (refused) return refused
     const userId = session.user.id
     const { id: notebookId } = await params
 

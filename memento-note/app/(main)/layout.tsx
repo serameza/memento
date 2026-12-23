@@ -9,6 +9,8 @@ import { loadTranslations, getTranslationValue } from '@/lib/i18n/load-translati
 import { getAISettings } from '@/app/actions/ai-settings'
 import { ensureWelcomeNotes } from '@/lib/onboarding/welcome-notes'
 import { AIChatLayoutBridge } from '@/components/ai-chat-layout-bridge'
+import { DemoAssistant } from '@/components/demo-assistant'
+import { demoSignUpUrl, isDemoMode } from '@/lib/demo/mode'
 import { MobileNavigationBar } from '@/components/mobile-navigation-bar'
 import { MobileBottomNav } from '@/components/mobile-bottom-nav'
 import { AppUiScope } from '@/components/app-ui-scope'
@@ -51,7 +53,7 @@ export default async function MainLayout({
       <div className="app-ui flex h-screen overflow-hidden bg-shell text-foreground">
         <AppUiScope />
         <Suspense fallback={<div className="hidden w-[272px] shrink-0 md:block" />}>
-          <Sidebar user={session?.user} showLabs={showLabs} />
+          <Sidebar user={session?.user} showLabs={showLabs} demoSignUpUrl={demoSignUpUrl()} />
         </Suspense>
 
         <main
@@ -70,7 +72,7 @@ export default async function MainLayout({
           {children}
         </main>
 
-        {showAIAssistant && <AIChatLayoutBridge />}
+        {isDemoMode() ? <DemoAssistant /> : showAIAssistant && <AIChatLayoutBridge />}
         <Suspense fallback={null}>
           <MobileBottomNav />
         </Suspense>

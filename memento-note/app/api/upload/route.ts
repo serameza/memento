@@ -4,6 +4,7 @@ import path from 'path'
 import { randomUUID } from 'crypto'
 import { auth } from '@/auth'
 import { writeUploadMeta } from '@/lib/upload-access'
+import { refuseDemoUpload } from '@/lib/demo/restrictions'
 
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp']
 const MAX_SIZE = 5 * 1024 * 1024 // 5MB
@@ -14,6 +15,8 @@ export async function POST(request: NextRequest) {
     if (!session?.user?.id) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
+    const refused = await refuseDemoUpload(request, session.user.id)
+    if (refused) return refused
 
     const userId = session.user.id
     const formData = await request.formData()

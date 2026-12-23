@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { parseDayKey } from '@/lib/utils/format-localized-date'
 import { auth } from '@/auth'
 import { prisma } from '@/lib/prisma'
 import { revalidatePath } from 'next/cache'
 import { randomUUID } from 'crypto'
+import { refuseDemoUpload } from '@/lib/demo/restrictions'
 
 function parseDate(v: unknown): Date | null {
   if (!v) return null
@@ -16,6 +18,8 @@ export async function POST(req: NextRequest) {
     if (!session?.user?.id) {
       return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 })
     }
+    const refused = await refuseDemoUpload(req, session.user.id)
+    if (refused) return refused
 
     const userId = session.user.id
     const formData = await req.formData()
@@ -192,9 +196,21 @@ export async function POST(req: NextRequest) {
 
     // 3. Notes — preserve original IDs
     if (importData.data.notes?.length) {
+      // One note per day in the journal: an entry already written here keeps its day.
+      const journalDays = new Map<string | null, string>(
+        (
+          await prisma.note.findMany({
+            where: { userId, journalDay: { not: null } },
+            select: { id: true, journalDay: true },
+          })
+        ).map((note) => [note.journalDay, note.id]),
+      )
       for (const n of importData.data.notes) {
         try {
           const noteId = noteIdMap.get(n.id) ?? n.id
+          const day = parseDayKey(n.journalDay)
+          const journalDay = (journalDays.get(day) ?? noteId) === noteId ? day : null
+          if (journalDay) journalDays.set(journalDay, noteId)
           const labelIds: string[] = (n.labelIds || []).map(
             (id: string) => labelIdMap.get(id) ?? id,
           )
@@ -226,6 +242,7 @@ export async function POST(req: NextRequest) {
               links: n.links ?? undefined,
               trashedAt: parseDate(n.trashedAt),
               notebookId: resolveNotebookId(n.notebookId),
+              journalDay: n.journalDay === undefined ? undefined : journalDay,
               contentUpdatedAt: parseDate(n.contentUpdatedAt) ?? undefined,
               updatedAt: new Date(),
               labelRelations: {
@@ -250,6 +267,7 @@ export async function POST(req: NextRequest) {
               links: n.links ?? undefined,
               trashedAt: parseDate(n.trashedAt),
               notebookId: resolveNotebookId(n.notebookId),
+              journalDay,
               userId,
               createdAt: parseDate(n.createdAt) ?? new Date(),
               updatedAt: parseDate(n.updatedAt) ?? new Date(),

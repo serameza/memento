@@ -4,14 +4,10 @@ import { Flag, X } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { useLanguage } from '@/lib/i18n'
 import { dayFromNow } from '@/lib/tasks/format-due'
-import {
-  TASK_PRIORITIES,
-  parseDueDay,
-  type TaskDetails,
-  type TaskPriority,
-} from '@/lib/tasks/types'
+import { TASK_PRIORITIES, type TaskDetails, type TaskPriority } from '@/lib/tasks/types'
 import { segmentClass, segmentedTrackClass } from '@/components/view-header'
 import { cn } from '@/lib/utils'
+import { parseDayKey } from '@/lib/utils/format-localized-date'
 
 export const PRIORITY_TONE: Record<TaskPriority, string> = {
   high: 'text-destructive',
@@ -48,7 +44,7 @@ export function TaskDetailsForm({
             value={due ?? ''}
             onChange={(event) => {
               // Being typed: an incomplete date reads as empty and must not erase the saved one.
-              const day = parseDueDay(event.target.value)
+              const day = parseDayKey(event.target.value)
               if (day) onChange({ due: day })
             }}
             className="h-8 flex-1 bg-background font-mono text-[13px] tabular-nums"

@@ -1,7 +1,7 @@
 import { load } from 'cheerio'
 import type { CheckItem } from '@/lib/types'
+import { parseDayKey } from '@/lib/utils/format-localized-date'
 import {
-  parseDueDay,
   parseTaskPriority,
   type ParsedTask,
   type TaskEdit,
@@ -55,7 +55,7 @@ function parseHtmlTasks(html: string): HtmlTask[] {
       index: tasks.length,
       text: text.replace(/\s+/g, ' ').trim(),
       checked: checked === 'true' || checked === '',
-      due: parseDueDay(item.attr('data-due')),
+      due: parseDayKey(item.attr('data-due')),
       priority: parseTaskPriority(item.attr('data-priority')),
       itemTag,
       boxTag: startTagOf(item.children('label').find('input[type="checkbox"]').get(0)),
@@ -129,7 +129,7 @@ function parseMarkdownTasks(markdown: string): MarkdownTask[] {
         .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
         .trim(),
       checked: box !== ' ',
-      due: parseDueDay(rest.match(MD_DUE)?.[1]),
+      due: parseDayKey(rest.match(MD_DUE)?.[1]),
       priority: PRIORITY_OF_MARK[rest.match(MD_PRIORITY)?.[1] ?? ''] ?? null,
     })
   })

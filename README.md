@@ -8,6 +8,10 @@ A notebook that searches by meaning and brings back your older notes while you w
 computer or use it online at **[memento-note.com](https://memento-note.com)**. Notes, flashcards and web pages,
 with AI only if you want it.
 
+[<img src="docs/try-demo.png" alt="Try the demo" height="44">](https://demo.memento-note.com)
+
+One click, no account: ten example notes in a space of your own, erased after 24 hours. The demo has no AI.
+
 ![A few notes in Memento](docs/home.png)
 
 [![Buy me a coffee on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/mementonote)
@@ -19,6 +23,7 @@ with AI only if you want it.
 - **Answers from your notes.** Ask a question; the answer comes with the notes it was taken from.
 - **Notebooks your way.** As a list, gallery, table or kanban board, with sub-notebooks, labels and reminders.
 - **Tasks in one place.** Every checkbox from your notes, with a date and a priority, as a list or a calendar.
+- **A journal.** One note per day, with a calendar to open any day.
 - **Remembers with you.** Flashcards made from your notes, with spaced repetition.
 - **Thinks with you.** Brainstorms on a canvas, drawings, diagrams and slides.
 - **Publishes.** A note or a whole notebook becomes a web page.
@@ -35,7 +40,7 @@ It is also in the app, behind the **?** at the bottom of the sidebar.
 
 ## Quick Start
 
-Without installing anything: [memento-note.com](https://memento-note.com).
+Without installing anything: [the demo](https://demo.memento-note.com), or an account on [memento-note.com](https://memento-note.com).
 
 On your own computer, Memento runs in Docker, on Linux, on Windows and in WSL. The images are downloaded ready to
 run, for PC (amd64) and ARM (arm64, such as a Raspberry Pi 4 or 5) processors: about 500 MB for Memento, plus
@@ -171,6 +176,7 @@ A key only opens the notes of the person who created it.
 
 - 🌐 [Memento online](https://memento-note.com): the same Memento, hosted, updated and backed up for you.
   The free plan has unlimited notes. **Pro costs €9.90 a month** and includes the AI, with no key to manage.
+- 👀 [Demo without an account](https://demo.memento-note.com)
 - 🎬 [Installation video](https://youtu.be/qNw-sAuf6AA)
 - 📚 [User guide](memento-note/content/help/README.md)
 - 🔌 [Connect Claude, Cursor or any MCP client](#connect-claude-cursor-or-any-mcp-client)
@@ -185,6 +191,7 @@ A key only opens the notes of the person who created it.
   _Admin → Users_ or, for the only administrator, from the server:
   `docker compose exec app node scripts/reset-password.mjs person@example.com`
 - Memento does not encrypt your notes in the database. Protect the server and its backups.
+- To let people try Memento without an account, run a [public demo](docs/DEMO.md).
 
 ## Contributing
 

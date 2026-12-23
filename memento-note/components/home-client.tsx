@@ -92,6 +92,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { emitNoteChange, NOTE_CHANGE_EVENT, type NoteChangeEvent } from '@/lib/note-change-sync'
+import { forgetFreshNote, isFreshNote, markFreshNote } from '@/lib/navigation/fresh-notes'
 import { closeNoteTab } from '@/lib/navigation/note-tabs'
 import { removeRecentNote } from '@/lib/navigation/recent-notes'
 import { NoteTabs } from '@/components/note-editor/note-tabs'
@@ -645,9 +646,6 @@ export function HomeClient({
     [router, searchParams],
   )
 
-  /** Notes created here and not yet written in: closing them empty deletes them. */
-  const freshNoteIdsRef = useRef(new Set<string>())
-
   /** `fromUrlRequest`: the note was asked for by `?new=1`; once created, the URL points at it (`openNote`). */
   const handleAddNote = (fromUrlRequest = false) => {
     startCreating(async () => {
@@ -661,7 +659,7 @@ export function HomeClient({
         })
         if (!newNote) return
         handleNoteCreated(newNote)
-        freshNoteIdsRef.current.add(newNote.id)
+        markFreshNote(newNote.id)
         setEditingNote({ note: newNote })
         if (fromUrlRequest) {
           // Same URL as any opened note: the editor stays (a URL without `openNote` closes it) and the sidebar highlights it.
@@ -1431,6 +1429,10 @@ export function HomeClient({
       router.replace('/home', { scroll: false })
       return
     }
+    if (from === 'journal') {
+      router.replace('/journal')
+      return
+    }
     const params = new URLSearchParams(searchParams.toString())
     params.delete('openNote')
     params.delete('peekNote')
@@ -1445,7 +1447,7 @@ export function HomeClient({
   }, [router, searchParams])
 
   const handleEmptyNoteDiscarded = useCallback((noteId: string) => {
-    freshNoteIdsRef.current.delete(noteId)
+    forgetFreshNote(noteId)
     setNotes((prev) => prev.filter((n) => n.id !== noteId))
     // The note no longer exists: out of "Recent", the sidebar tree and previous/next too.
     removeRecentNote(noteId)
@@ -1490,9 +1492,7 @@ export function HomeClient({
               // One editor per note: switching notes saves the previous one and resets undo history.
               key={editingNote.note.id}
               onDiscardedIfEmpty={
-                freshNoteIdsRef.current.has(editingNote.note.id)
-                  ? handleEmptyNoteDiscarded
-                  : undefined
+                isFreshNote(editingNote.note.id) ? handleEmptyNoteDiscarded : undefined
               }
               note={editingNote.note}
               onClose={handleEditorClose}

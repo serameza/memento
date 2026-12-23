@@ -125,6 +125,10 @@ export default function DataSettingsPage() {
       for (const file of files) formData.append('files', file)
       const response = await fetch('/api/notes/import/external', { method: 'POST', body: formData })
       const result = await response.json()
+      if (!response.ok && result.errorKey) {
+        toast.error(result.error)
+        return
+      }
       if (!response.ok) throw new Error(result.error)
       toast.success(t('dataManagement.importExternal.success', { count: result.created }))
       if (result.skippedFiles?.length) {

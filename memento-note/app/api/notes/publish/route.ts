@@ -23,6 +23,7 @@ import { collectPageText } from '@/lib/interactive-page/page-text'
 import { getSystemConfig } from '@/lib/config'
 import { getSlidesProvider } from '@/lib/ai/factory'
 import { generateInteractivePageFromContent } from '@/lib/ai/services/interactive-page-generate.service'
+import { refuseInDemo } from '@/lib/demo/restrictions'
 
 function moderationUnavailableResponse() {
   return NextResponse.json(
@@ -114,6 +115,8 @@ function slugTakenResponse() {
 export async function POST(request: NextRequest) {
   const session = await auth()
   if (!session?.user?.id) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const refused = await refuseInDemo()
+  if (refused) return refused
 
   const body = await request.json().catch(() => null)
   if (!body || typeof body !== 'object') {

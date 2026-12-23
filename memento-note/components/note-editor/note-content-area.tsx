@@ -7,21 +7,16 @@ import { MarkdownSlashCommands } from '@/components/markdown-slash-commands'
 import { GhostTags } from '@/components/ghost-tags'
 import { Textarea } from '@/components/ui/textarea'
 import { useLanguage } from '@/lib/i18n'
+import { uploadImage } from '@/lib/client/upload-image'
+import { freshNoteTitle } from '@/lib/navigation/fresh-notes'
 import { cn } from '@/lib/utils'
 
 export function NoteContentArea() {
   const { state, actions, readOnly, fullPage, textareaRef, note, richTextEditorRef } =
     useNoteEditorContext()
   const { t } = useLanguage()
-
-  const uploadImageFile = async (file: File) => {
-    const formData = new FormData()
-    formData.append('file', file)
-    const response = await fetch('/api/upload', { method: 'POST', body: formData })
-    if (!response.ok) throw new Error('Upload failed')
-    const data = await response.json()
-    return data.url
-  }
+  // A new journal entry already has its title, the date: straight to the text.
+  const hasAutomaticTitle = freshNoteTitle(note.id) !== ''
 
   // Markdown preview mode
   if (state.isMarkdown && state.showMarkdownPreview) {
@@ -104,11 +99,12 @@ export function NoteContentArea() {
           onChangeImmediate={(v: string) => actions.setContentImmediate(v)}
           readOnly={readOnly}
           className="min-h-[280px]"
-          onImageUpload={uploadImageFile}
+          onImageUpload={uploadImage}
           noteId={note.id}
           notebookId={note.notebookId}
           noteTitle={state.title || note.title || undefined}
           sourceUrl={note.sourceUrl}
+          autoFocus={hasAutomaticTitle}
         />
       </div>
     )
@@ -123,11 +119,12 @@ export function NoteContentArea() {
         onChangeImmediate={actions.setContentImmediate}
         readOnly={readOnly}
         className="min-h-[200px]"
-        onImageUpload={uploadImageFile}
+        onImageUpload={uploadImage}
         noteId={note.id}
         notebookId={note.notebookId}
         noteTitle={state.title || note.title || undefined}
         sourceUrl={note.sourceUrl}
+        autoFocus={hasAutomaticTitle}
       />
       <GhostTags
         suggestions={state.filteredSuggestions}

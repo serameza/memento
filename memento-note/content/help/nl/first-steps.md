@@ -45,6 +45,7 @@ Van boven naar beneden staat in de zijbalk:
 - **Postvak IN:** notities die nog niet in een notitieboek staan.
 - **Herinneringen:** notities met een datum.
 - **Taken:** de selectievakjes uit al je notities.
+- **Dagboek:** één notitie per dag.
 - **Gedeeld met mij:** notities die anderen met je hebben gedeeld. Dit verschijnt zodra iemand er een deelt.
 - **Herhalen:** de kaarten die vandaag aan de beurt zijn.
 - **Vier kleine pictogrammen:** Agenten, Verbanden, Assistent en Labs.

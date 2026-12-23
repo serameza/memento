@@ -15,6 +15,7 @@ const createSchema = z.object({
 })
 
 import { PROVIDER_MODEL_SUGGESTIONS } from '@/lib/ai/models-list'
+import { refuseInDemo } from '@/lib/demo/restrictions'
 
 export async function GET() {
   const session = await auth()
@@ -39,6 +40,8 @@ export async function POST(req: NextRequest) {
   if (!session?.user?.id) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
+  const refused = await refuseInDemo()
+  if (refused) return refused
 
   let body: z.infer<typeof createSchema>
   try {

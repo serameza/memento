@@ -3,14 +3,14 @@ import prisma from '@/lib/prisma'
 import type { SupportedLanguage } from '@/lib/i18n/languages'
 import { getTranslationValue, loadTranslations } from '@/lib/i18n/load-translations'
 
-const escapeHtml = (text: string) =>
+export const escapeHtml = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
-const list = (items: string[]) =>
+export const list = (items: string[]) =>
   `<ul>${items.map((item) => `<li><p>${escapeHtml(item)}</p></li>`).join('')}</ul>`
 
 /** The three notes, in the order they are read. Their texts are under `welcomeNotes` in the locales. */
-async function welcomeNotes(language: SupportedLanguage) {
+export async function welcomeNotes(language: SupportedLanguage) {
   const translations = await loadTranslations(language)
   const t = (key: string) => getTranslationValue(translations, key)
   // The notes name the menus as the interface does.

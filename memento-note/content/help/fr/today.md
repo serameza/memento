@@ -69,3 +69,16 @@ La cloche, en haut de la barre latérale, montre les prochains rappels et ceux q
 - Les deux icônes en haut de la page passent de la liste au calendrier.
 
 Pour ajouter une tâche, tapez <kbd>/</kbd> dans une note et choisissez **Liste de tâches**.
+
+## Votre journal
+
+**Journal**, dans la barre latérale, garde une note par jour.
+
+<p>
+  <img src="../../../public/help/journal.webp" width="720" alt="La page Journal">
+</p>
+
+- **Note du jour** ouvre la note d’aujourd’hui, et la crée la première fois. Le même bouton est en haut de la page Aujourd’hui.
+- Cliquez sur un jour du calendrier pour ouvrir sa note, ou pour l’écrire. Un point marque les jours déjà écrits.
+- Ce sont des notes ordinaires, rangées dans le carnet **Journal** : vous pouvez les chercher, les étiqueter et les déplacer.
+- Une nouvelle note laissée vide n’est pas conservée.

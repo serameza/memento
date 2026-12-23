@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import prisma from '@/lib/prisma'
 import { getServerTranslator } from '@/lib/i18n/server-translator'
+import { refuseDemoUpload } from '@/lib/demo/restrictions'
 
 function escapeCSV(value: string): string {
   if (!value) return ''
@@ -94,6 +95,8 @@ export async function POST(request: NextRequest) {
     if (!session?.user?.id) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
+    const refused = await refuseDemoUpload(request, session.user.id)
+    if (refused) return refused
 
     const { notebookId, csvData } = await request.json()
     if (!notebookId || !csvData) {

@@ -45,6 +45,7 @@ De haut en bas, la barre latérale contient :
 - **Boîte de réception :** les notes qui ne sont pas encore dans un carnet.
 - **Rappels :** les notes qui ont une date.
 - **Tâches :** les cases à cocher de toutes vos notes.
+- **Journal :** une note par jour.
 - **Partagées avec moi :** les notes que d’autres personnes ont partagées avec vous. Cette ligne apparaît dès que quelqu’un en partage une.
 - **Révisions :** les cartes à revoir aujourd’hui.
 - **Quatre petites icônes :** Agents, Connexions, Assistant et Labs.

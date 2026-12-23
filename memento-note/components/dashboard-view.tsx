@@ -5,7 +5,7 @@ import dynamic from 'next/dynamic'
 import { useRouter } from 'next/navigation'
 import { useSession } from 'next-auth/react'
 import { useReducedMotion } from 'motion/react'
-import { Loader2, PenLine, Sparkles } from 'lucide-react'
+import { Loader2, NotebookPen, PenLine, Sparkles } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n'
 import { useNotebooks } from '@/context/notebooks-context'
 import { cn } from '@/lib/utils'
@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button'
 import { useAiConsent } from '@/components/legal/ai-consent-provider'
 import { redirectToAiConsentSettings } from '@/lib/consent/ai-consent-redirect'
 import { createNote } from '@/app/actions/notes'
+import { useOpenJournalDay } from '@/hooks/use-open-journal-day'
 import { emitNoteChange } from '@/lib/note-change-sync'
 import { addExampleNotes } from '@/components/onboarding/add-example-notes'
 import { toast } from 'sonner'
@@ -254,6 +255,7 @@ export function DashboardView({ onNoteSelect }: DashboardViewProps) {
     void updateSession()
   }, [session?.user?.name, updateSession])
   const { notebooks, isLoading: notebooksLoading } = useNotebooks()
+  const { openDay, opening: openingDay } = useOpenJournalDay()
   const meeting = useNextMeeting(notebooks, notebooksLoading)
   const [organizeOpen, setOrganizeOpen] = useState(false)
   const narrow = useIsNarrow()
@@ -875,12 +877,7 @@ export function DashboardView({ onNoteSelect }: DashboardViewProps) {
           router.push('/revision')
           break
         case 'openDaily':
-          fetch('/api/notes/daily')
-            .then((r) => (r.ok ? r.json() : null))
-            .then((json) => {
-              if (json?.note?.id) onNoteSelect(json.note.id, json.note.notebookId ?? null)
-            })
-            .catch(() => toast.error(t('homeDashboard.captureError')))
+          void openDay()
           break
         default:
           break
@@ -895,17 +892,9 @@ export function DashboardView({ onNoteSelect }: DashboardViewProps) {
       handleCreateBridgeSuggestion,
       handleAcceptSuggestion,
       router,
+      openDay,
     ],
   )
-
-  const handleOpenDailyNote = useCallback(() => {
-    fetch('/api/notes/daily')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((json) => {
-        if (json?.note?.id) onNoteSelect(json.note.id, json.note.notebookId ?? null)
-      })
-      .catch(() => toast.error(t('homeDashboard.captureError')))
-  }, [onNoteSelect, t])
 
   const dailyReviewItems = useMemo(
     () => [
@@ -1002,7 +991,7 @@ export function DashboardView({ onNoteSelect }: DashboardViewProps) {
           )
         case 'daily-note':
           return wrap(
-            <DashboardDailyNoteWidget loading={briefingLoading} onOpen={handleOpenDailyNote} />,
+            <DashboardDailyNoteWidget loading={briefingLoading} onOpen={() => void openDay()} />,
           )
         case 'link-suggestions':
           return wrap(
@@ -1258,7 +1247,7 @@ export function DashboardView({ onNoteSelect }: DashboardViewProps) {
       handlePathAction,
       dailyReviewItems,
       linkSuggestionPaths,
-      handleOpenDailyNote,
+      openDay,
       flashcardStats,
       focusNote,
       requestSentiment,
@@ -1292,6 +1281,7 @@ export function DashboardView({ onNoteSelect }: DashboardViewProps) {
   }
   // The AI modules wait for the AI consent: until then, one invitation stands in for all of them.
   const aiAllowed = hasAiConsent
+  const isDemo = session?.user?.demoExpiresAt !== undefined
   const extras = layout.widgets
     .filter((w) => w.visible && !FIXED_DASHBOARD_WIDGET_IDS.has(w.id))
     .sort((a, b) => a.order - b.order)
@@ -1400,8 +1390,19 @@ export function DashboardView({ onNoteSelect }: DashboardViewProps) {
         <header className="flex flex-col gap-2.5 sm:gap-[18px]">
           <div className="flex min-h-8 items-center justify-between gap-4">
             <DashboardDateLine />
-            {layoutLoaded && (
-              <div className="shrink-0">
+            <div className="flex shrink-0 items-center gap-1.5">
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={openingDay}
+                title={t('journal.todayHint')}
+                onClick={() => void openDay()}
+                className="h-8 rounded-full border border-border px-3 text-body-ink hover:bg-surface-subtle hover:text-foreground"
+              >
+                <NotebookPen className="size-3.5" aria-hidden />
+                {t('journal.today')}
+              </Button>
+              {layoutLoaded && (
                 <DashboardCustomizeMenu
                   layout={layout}
                   onToggle={(id) => {
@@ -1410,8 +1411,8 @@ export function DashboardView({ onNoteSelect }: DashboardViewProps) {
                   onReset={reset}
                   onOpen={() => setEditingLayout(true)}
                 />
-              </div>
-            )}
+              )}
+            </div>
           </div>
 
           <DashboardGreeting firstName={firstName} />
@@ -1584,18 +1585,20 @@ export function DashboardView({ onNoteSelect }: DashboardViewProps) {
               id="dashboard-ai-invite"
               className="min-w-0 flex-1 text-sm leading-relaxed text-body-ink"
             >
-              {t('homeDashboard.aiInvite.text')}
+              {isDemo ? t('demo.noAi') : t('homeDashboard.aiInvite.text')}
             </p>
-            <Button
-              variant="ai"
-              size="sm"
-              className="h-8 shrink-0 self-start px-3 sm:self-center"
-              onClick={() => {
-                void acceptAiFromInvite()
-              }}
-            >
-              {t('homeDashboard.aiInvite.cta')}
-            </Button>
+            {!isDemo && (
+              <Button
+                variant="ai"
+                size="sm"
+                className="h-8 shrink-0 self-start px-3 sm:self-center"
+                onClick={() => {
+                  void acceptAiFromInvite()
+                }}
+              >
+                {t('homeDashboard.aiInvite.cta')}
+              </Button>
+            )}
           </section>
         )}
 
