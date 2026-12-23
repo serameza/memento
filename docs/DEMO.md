@@ -2,7 +2,8 @@
 
 With `DEMO_MODE=true`, the sign-in page has a single button, **Try the demo**. One click opens a temporary
 account with example notes, in the language of the visitor's browser: notebooks shown as a list, a gallery or a
-board, and two notes to file. Nothing is asked of visitors, and everything they did is erased after 24 hours.
+board, and two notes to file. The demo opens on the first gallery, where every note has a picture. Nothing is
+asked of visitors, and everything they did is erased after 24 hours.
 
 ## Simulated AI
 

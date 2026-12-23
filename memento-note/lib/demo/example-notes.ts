@@ -103,6 +103,49 @@ export async function exampleNotes(
       view: 'list',
       notes: welcome.notes.map((note) => ({ ...note, id: newId(), labels: [], links: [] })),
     },
+    // First gallery: the demo opens on it (first-page.ts), so each of its notes has a picture.
+    {
+      name: t('demoNotes.travel'),
+      icon: 'flight_takeoff',
+      color: 'ochre',
+      view: 'grid',
+      notes: [
+        {
+          ...lisbon,
+          image: '/demo/lisbon.webp',
+          labels: [t('demoNotes.labelFriends')],
+          links: [],
+          hasReminder: true,
+          content:
+            list([t('demoNotes.lisbonSaturday'), t('demoNotes.lisbonSunday')]) +
+            callout(t('demoNotes.lisbonShoes')) +
+            tasks([
+              [t('demoNotes.lisbonTrain'), false],
+              [t('demoNotes.lisbonHotel'), false],
+            ]) +
+            `<img src="/demo/funicular.webp" alt="${escapeHtml(t('demoNotes.lisbonFunicular'))}">`,
+        },
+        {
+          ...lake,
+          image: '/demo/mountain-lake.webp',
+          labels: [],
+          links: [],
+          content:
+            paragraph(t('demoNotes.lakeIntro')) +
+            list([t('demoNotes.lakePicnic'), t('demoNotes.lakeSwim'), t('demoNotes.lakeAgain')]),
+        },
+        {
+          id: newId(),
+          title: t('demoNotes.seaTitle'),
+          image: '/demo/seaside.webp',
+          labels: [],
+          links: [],
+          content:
+            paragraph(t('demoNotes.seaRental')) +
+            list([t('demoNotes.seaBring'), t('demoNotes.seaMarket')]),
+        },
+      ],
+    },
     {
       name: t('demoNotes.home'),
       icon: 'heart',
@@ -158,48 +201,6 @@ export async function exampleNotes(
               [t('demoNotes.kitchenQuotes'), false],
               [t('demoNotes.kitchenHob'), false],
             ]),
-        },
-      ],
-    },
-    {
-      name: t('demoNotes.travel'),
-      icon: 'flight_takeoff',
-      color: 'ochre',
-      view: 'grid',
-      notes: [
-        {
-          ...lisbon,
-          image: '/demo/lisbon.webp',
-          labels: [t('demoNotes.labelFriends')],
-          links: [],
-          hasReminder: true,
-          content:
-            list([t('demoNotes.lisbonSaturday'), t('demoNotes.lisbonSunday')]) +
-            callout(t('demoNotes.lisbonShoes')) +
-            tasks([
-              [t('demoNotes.lisbonTrain'), false],
-              [t('demoNotes.lisbonHotel'), false],
-            ]) +
-            `<img src="/demo/funicular.webp" alt="${escapeHtml(t('demoNotes.lisbonFunicular'))}">`,
-        },
-        {
-          ...lake,
-          image: '/demo/mountain-lake.webp',
-          labels: [],
-          links: [],
-          content:
-            paragraph(t('demoNotes.lakeIntro')) +
-            list([t('demoNotes.lakePicnic'), t('demoNotes.lakeSwim'), t('demoNotes.lakeAgain')]),
-        },
-        {
-          id: newId(),
-          title: t('demoNotes.seaTitle'),
-          image: '/demo/seaside.webp',
-          labels: [],
-          links: [],
-          content:
-            paragraph(t('demoNotes.seaRental')) +
-            list([t('demoNotes.seaBring'), t('demoNotes.seaMarket')]),
         },
       ],
     },

@@ -7,7 +7,7 @@
 
 services:
   memento:
-    image: 'ghcr.io/serameza/memento:1.2.0'
+    image: 'ghcr.io/serameza/memento:1.2.1'
     environment:
       - SERVICE_URL_MEMENTO_3000
       - NEXTAUTH_URL=$SERVICE_URL_MEMENTO
@@ -39,7 +39,7 @@ services:
       retries: 20
       start_period: 30s
   mcp:
-    image: 'ghcr.io/serameza/memento-mcp:1.2.0'
+    image: 'ghcr.io/serameza/memento-mcp:1.2.1'
     environment:
       - DATABASE_URL=postgresql://memento:$SERVICE_PASSWORD_POSTGRES@postgresql:5432/memento
       - APP_BASE_URL=http://memento:3000

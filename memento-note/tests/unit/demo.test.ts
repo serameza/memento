@@ -6,6 +6,7 @@ const db = vi.hoisted(() => ({
   users: vi.fn(),
   notes: vi.fn(),
   notebooks: vi.fn(),
+  firstNotebook: vi.fn(),
   labels: vi.fn(),
   links: vi.fn(),
   deleteAccount: vi.fn(),
@@ -20,7 +21,7 @@ vi.mock('@/lib/prisma', () => {
   const prisma = {
     user: { findMany: db.users },
     note: { findMany: db.notes, findFirst: async () => ({ language: db.language }) },
-    notebook: { findMany: db.notebooks },
+    notebook: { findMany: db.notebooks, findFirst: db.firstNotebook },
     label: { findMany: db.labels },
     noteLink: { findMany: db.links },
   }
@@ -41,6 +42,7 @@ import { getProviderInstance } from '@/lib/ai/factory'
 import { AiNotConfiguredError } from '@/lib/ai/router'
 import { isRegistrationOpen } from '@/lib/auth/registration-open'
 import { exampleNotes } from '@/lib/demo/example-notes'
+import { demoFirstPage } from '@/lib/demo/first-page'
 import { DEMO_MAX_FILE_MB, DEMO_MAX_FILES, isDemoMode, isDemoOver } from '@/lib/demo/mode'
 import { purgeExpiredDemoAccounts } from '@/lib/demo/purge'
 import { refuseDemoUpload, refuseInDemo } from '@/lib/demo/restrictions'
@@ -196,6 +198,22 @@ describe('notes d’exemple', () => {
     const images = texts.match(/\/demo\/[\w-]+\.webp/g) ?? []
     expect(images.length).toBeGreaterThan(5)
     for (const image of images) expect(existsSync(`public${image}`), image).toBe(true)
+  })
+
+  it('s’ouvrent sur un carnet où chaque note a une photo', async () => {
+    const { notebooks } = await exampleNotes('fr')
+    const first = notebooks.find((notebook) => notebook.view === 'grid')
+    expect(first?.notes.length).toBeGreaterThan(2)
+    expect(first?.notes.every((note) => note.image)).toBe(true)
+
+    db.firstNotebook.mockResolvedValueOnce({ id: 'n1' })
+    expect(await demoFirstPage('u')).toBe('/home?notebook=n1')
+    expect(db.firstNotebook.mock.calls[0][0].where).toMatchObject({ userId: 'u', viewMode: 'grid' })
+    db.firstNotebook.mockResolvedValueOnce(null)
+    expect(await demoFirstPage('u')).toBeUndefined()
+    vi.stubEnv('DEMO_MODE', '')
+    expect(await demoFirstPage('u')).toBeUndefined()
+    expect(db.firstNotebook).toHaveBeenCalledTimes(2)
   })
 })
 
