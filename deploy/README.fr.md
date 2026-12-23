@@ -27,8 +27,8 @@ l’administrateur.**
 | OpenMediaVault | [`compose.yaml`](compose.yaml)                             | Le coller dans le module compose.                                                                                                                           |
 | Portainer      | [`compose.yaml`](compose.yaml)                             | Ajouter une stack, coller le fichier.                                                                                                                       |
 
-Chaque fichier a été démarré avec Docker sur un PC et utilisé dans un navigateur. Ceux de CasaOS et de Cosmos ont aussi
-été installés depuis les écrans de CasaOS et de Cosmos. Les autres plateformes n’ont pas encore été essayées : si quelque
+Chaque fichier a été démarré avec Docker sur un PC et utilisé dans un navigateur. Ceux de CasaOS, Cosmos et Dokploy ont
+aussi été installés depuis les écrans de ces trois plateformes. Les autres plateformes n’ont pas encore été essayées : si quelque
 chose ne marche pas sur la vôtre, [dites-le](https://github.com/serameza/memento/issues).
 
 ## Adresse et port

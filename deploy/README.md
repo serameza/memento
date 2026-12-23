@@ -26,8 +26,8 @@ Then open `http://<address of your server>:3000` and create your account. **The 
 | OpenMediaVault | [`compose.yaml`](compose.yaml)                             | Paste it in the compose plugin.                                                                                                                      |
 | Portainer      | [`compose.yaml`](compose.yaml)                             | Add a stack, paste the file.                                                                                                                         |
 
-Each file was started with Docker on a PC and used in a browser. The CasaOS and Cosmos files were also installed from
-the screens of CasaOS and Cosmos. The other platforms have not been tried yet: if something does not work on yours, [tell us](https://github.com/serameza/memento/issues).
+Each file was started with Docker on a PC and used in a browser. The CasaOS, Cosmos and Dokploy files were also
+installed from the screens of these three platforms. The other platforms have not been tried yet: if something does not work on yours, [tell us](https://github.com/serameza/memento/issues).
 
 ## Address and port
 
