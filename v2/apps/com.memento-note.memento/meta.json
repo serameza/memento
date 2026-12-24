@@ -22,13 +22,13 @@
   "title": "Memento",
   "base_url": "https://raw.githubusercontent.com/serameza/memento/casaos/v2",
   "id": "com.memento-note.memento",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "categories": [
     "productivity"
   ],
   "min_memory": 0,
   "min_image_size": {
-    "amd64": 675498938,
-    "arm64": 665815957
+    "amd64": 678616452,
+    "arm64": 668960598
   }
 }

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-24T10:44:28Z",
+  "updated_at": "2026-12-24T15:06:42Z",
   "app_count": 1,
   "base_url": "https://raw.githubusercontent.com/serameza/memento/casaos/v2",
   "apps": [
@@ -22,8 +22,8 @@
       "thumbnail": "/apps/com.memento-note.memento/assets/thumbnail.webp",
       "compose_url": "/apps/com.memento-note.memento/docker-compose.yml",
       "meta_url": "/apps/com.memento-note.memento/meta.json",
-      "content_hash": "5c870aae",
-      "version": "1.2.2"
+      "content_hash": "dc4b6f31",
+      "version": "1.2.3"
     }
   ]
 }
