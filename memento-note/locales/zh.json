@@ -1228,7 +1228,9 @@
       "unattributed": "后台任务",
       "unattributedHint": "没有人直接发起的调用：为搜索建立笔记索引、定时任务、自动建议。",
       "deletedAccount": "已删除的账户"
-    }
+    },
+    "secretSaved": "已保存。留空则保持不变。",
+    "encryptionKeyMissing": "未保存任何内容。请在服务器的 .env 文件中设置 MASTER_ENCRYPTION_KEY(至少 32 个字符),重启 Memento 后重试。"
   },
   "about": {
     "title": "关于",

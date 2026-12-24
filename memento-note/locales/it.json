@@ -1228,7 +1228,9 @@
       "unattributed": "Attività in background",
       "unattributedHint": "Chiamate che nessuno ha richiesto direttamente: indicizzazione delle note per la ricerca, attività pianificate, suggerimenti automatici.",
       "deletedAccount": "Account eliminato"
-    }
+    },
+    "secretSaved": "Già salvato. Lasciare vuoto per mantenerlo.",
+    "encryptionKeyMissing": "Non è stato salvato nulla. Impostare MASTER_ENCRYPTION_KEY (almeno 32 caratteri) nel file .env del server, riavviare Memento e riprovare."
   },
   "about": {
     "title": "Informazioni",

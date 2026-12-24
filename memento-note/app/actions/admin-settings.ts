@@ -2,7 +2,10 @@
 
 import prisma from '@/lib/prisma'
 import { auth } from '@/auth'
+import { getSystemConfig, configSecretContext, isSecretConfigKey } from '@/lib/config'
+import { MissingEncryptionKeyError, sealSecret } from '@/lib/crypto'
 import { sendEmail } from '@/lib/mail'
+import { revalidatePath } from 'next/cache'
 
 async function checkAdmin() {
   const session = await auth()
@@ -37,11 +40,23 @@ export async function testEmail(provider: 'resend' | 'smtp' = 'smtp') {
   return result
 }
 
-export async function getSystemConfig() {
+/**
+ * Settings shown on the admin page. Secrets stay on the server: the page only learns which ones
+ * are saved.
+ */
+export async function getAdminConfig() {
   await checkAdmin()
-  // Reuse the cached version from lib/config
-  const { getSystemConfig: getCachedConfig } = await import('@/lib/config')
-  return getCachedConfig()
+  const settings: Record<string, string> = {}
+  const savedSecrets: string[] = []
+  for (const [key, value] of Object.entries(await getSystemConfig())) {
+    if (isSecretConfigKey(key)) {
+      if (value) savedSecrets.push(key)
+    } else if (/^[A-Z]/.test(key)) {
+      // Other rows of this table (MCP keys) belong to their owners.
+      settings[key] = value
+    }
+  }
+  return { settings, savedSecrets }
 }
 
 /** Keys that may be cleared (empty string) to fall back to chat / defaults. */
@@ -63,7 +78,9 @@ export async function updateSystemConfig(data: Record<string, string>) {
         continue
       }
       if (value === '') continue
-      toUpsert[key] = value
+      toUpsert[key] = isSecretConfigKey(key)
+        ? await sealSecret(value, configSecretContext(key))
+        : value
     }
 
     const operations = [
@@ -81,8 +98,10 @@ export async function updateSystemConfig(data: Record<string, string>) {
       await prisma.$transaction(operations)
     }
 
+    revalidatePath('/admin/settings')
     return { success: true }
   } catch (error) {
+    if (error instanceof MissingEncryptionKeyError) return { error: 'ENCRYPTION_KEY_MISSING' }
     console.error('Failed to update settings:', error)
     return { error: 'Failed to update settings' }
   }

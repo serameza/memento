@@ -18,22 +18,13 @@ import {
   SettingsRow,
   SettingsSelect,
 } from '@/components/settings/settings-rows'
+import {
+  API_KEY_CONFIG,
+  BASE_URL_CONFIG,
+  DEFAULT_BASE_URLS,
+  type AIProvider,
+} from '@/lib/ai/provider-settings'
 import { AdminField, adminIconButton, adminInputClass, adminPillLink } from '@/components/admin-ui'
-
-type AIProvider =
-  | 'ollama'
-  | 'openai'
-  | 'anthropic'
-  | 'anthropic_custom'
-  | 'custom'
-  | 'deepseek'
-  | 'openrouter'
-  | 'mistral'
-  | 'zai'
-  | 'lmstudio'
-  | 'google'
-  | 'minimax'
-  | 'glm'
 
 /** Providers that cannot be used for embeddings in Memento (no embedding API wired). */
 const PROVIDERS_WITHOUT_EMBEDDINGS: AIProvider[] = ['anthropic', 'anthropic_custom']
@@ -142,55 +133,6 @@ const PROVIDER_META: Record<
   },
 }
 
-// Config key names for each provider's API key (used to read/save from config)
-const API_KEY_CONFIG: Record<AIProvider, string> = {
-  ollama: '',
-  openai: 'OPENAI_API_KEY',
-  anthropic: 'ANTHROPIC_API_KEY',
-  anthropic_custom: 'ANTHROPIC_CUSTOM_API_KEY',
-  deepseek: 'DEEPSEEK_API_KEY',
-  openrouter: 'OPENROUTER_API_KEY',
-  mistral: 'MISTRAL_API_KEY',
-  zai: 'ZAI_API_KEY',
-  lmstudio: 'LMSTUDIO_API_KEY',
-  custom: 'CUSTOM_OPENAI_API_KEY',
-  google: 'GOOGLE_GENERATIVE_AI_API_KEY',
-  minimax: 'MINIMAX_API_KEY',
-  glm: 'GLM_API_KEY',
-}
-
-const BASE_URL_CONFIG: Record<AIProvider, string> = {
-  ollama: 'OLLAMA_BASE_URL',
-  openai: '',
-  anthropic: '',
-  anthropic_custom: 'ANTHROPIC_CUSTOM_BASE_URL',
-  deepseek: '',
-  openrouter: '',
-  mistral: '',
-  zai: '',
-  lmstudio: 'LMSTUDIO_BASE_URL',
-  custom: 'CUSTOM_OPENAI_BASE_URL',
-  google: '',
-  minimax: '',
-  glm: '',
-}
-
-const DEFAULT_BASE_URLS: Record<AIProvider, string> = {
-  ollama: 'http://localhost:11434',
-  openai: '',
-  anthropic: '',
-  anthropic_custom: '',
-  deepseek: 'https://api.deepseek.com/v1',
-  openrouter: 'https://openrouter.ai/api/v1',
-  mistral: 'https://api.mistral.ai/v1',
-  zai: 'https://api.zukijourney.com/v1',
-  lmstudio: 'http://localhost:1234/v1',
-  custom: '',
-  google: '',
-  minimax: 'https://api.minimax.io/v1',
-  glm: 'https://open.bigmodel.ai/api/paas/v4',
-}
-
 // Suggested models per provider (shown as hints in Combobox - user can always type a custom name)
 const SUGGESTED_MODELS: Record<string, string[]> = {
   openai: [
@@ -254,8 +196,21 @@ const SUGGESTED_EMBEDDINGS: Record<string, string[]> = {
 
 type ModelPurpose = 'tags' | 'embeddings' | 'chat' | 'slides'
 
-export function AdminSettingsForm({ config }: { config: Record<string, string> }) {
+export function AdminSettingsForm({
+  config,
+  savedSecrets,
+}: {
+  config: Record<string, string>
+  /** Names of the keys and passwords already saved. Their values stay on the server. */
+  savedSecrets: string[]
+}) {
   const { t } = useLanguage()
+  const isSaved = (key: string) => savedSecrets.includes(key)
+  const savedHint = (key: string) => (isSaved(key) ? t('admin.secretSaved') : undefined)
+  const secretPlaceholder = (key: string, example: string) =>
+    isSaved(key) ? '••••••••••••' : example
+  const saveError = (error: string, fallback: string) =>
+    error === 'ENCRYPTION_KEY_MISSING' ? t('admin.encryptionKeyMissing') : fallback
   const tp = usePlural()
   const [activeAiTab, setActiveAiTab] = useState<'tags' | 'embeddings' | 'chat' | 'slides'>('tags')
   const [isSaving, setIsSaving] = useState(false)
@@ -273,7 +228,7 @@ export function AdminSettingsForm({ config }: { config: Record<string, string> }
 
   // Email provider state
   const [emailProvider, setEmailProvider] = useState<'resend' | 'smtp'>(
-    (config.EMAIL_PROVIDER as 'resend' | 'smtp') || (config.RESEND_API_KEY ? 'resend' : 'smtp'),
+    (config.EMAIL_PROVIDER as 'resend' | 'smtp') || (isSaved('RESEND_API_KEY') ? 'resend' : 'smtp'),
   )
   const [emailTestResult, setEmailTestResult] = useState<{
     provider: 'resend' | 'smtp'
@@ -354,13 +309,11 @@ export function AdminSettingsForm({ config }: { config: Record<string, string> }
     ) => {
       setIsLoadingModels((prev) => ({ ...prev, [purpose]: true }))
       try {
-        const params = new URLSearchParams({
-          type: provider === 'ollama' ? 'ollama' : 'custom',
-          url,
-          kind: purpose,
+        const res = await fetch('/api/admin/models', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ provider, url, kind: purpose, apiKey }),
         })
-        if (apiKey) params.set('key', apiKey)
-        const res = await fetch(`/api/admin/models?${params}`)
         const result = await res.json()
 
         if (result.success && result.models.length > 0) {
@@ -396,8 +349,9 @@ export function AdminSettingsForm({ config }: { config: Record<string, string> }
         void fetchModels(purpose, provider, url, undefined, { silent: true })
       } else if (PROVIDER_META[provider]?.hasApiKey && provider !== 'anthropic_custom') {
         const url = DEFAULT_BASE_URLS[provider]
-        const key = config[API_KEY_CONFIG[provider]]
-        if (url && key) void fetchModels(purpose, provider, url, key, { silent: true })
+        if (url && isSaved(API_KEY_CONFIG[provider])) {
+          void fetchModels(purpose, provider, url, undefined, { silent: true })
+        }
       }
     }
     // Only the saved configuration counts here, not the choices made on the page since.
@@ -577,7 +531,7 @@ export function AdminSettingsForm({ config }: { config: Record<string, string> }
       setIsSaving(false)
 
       if (result.error) {
-        toast.error(t('admin.ai.updateFailed') + ': ' + result.error)
+        toast.error(saveError(result.error, `${t('admin.ai.updateFailed')}: ${result.error}`))
       } else {
         toast.success(t('admin.ai.updateSuccess'))
 
@@ -646,7 +600,7 @@ export function AdminSettingsForm({ config }: { config: Record<string, string> }
     setIsSaving(false)
 
     if (result.error) {
-      toast.error(t('admin.smtp.updateFailed'))
+      toast.error(saveError(result.error, t('admin.smtp.updateFailed')))
     } else {
       toast.success(t('admin.smtp.updateSuccess'))
     }
@@ -679,10 +633,9 @@ export function AdminSettingsForm({ config }: { config: Record<string, string> }
         (document.getElementById('SEARXNG_URL') as HTMLInputElement)?.value ||
         config.SEARXNG_URL ||
         'http://localhost:8080'
+      // Empty: the server uses the saved key.
       const apiKey =
-        (document.getElementById('BRAVE_SEARCH_API_KEY') as HTMLInputElement)?.value ||
-        config.BRAVE_SEARCH_API_KEY ||
-        ''
+        (document.getElementById('BRAVE_SEARCH_API_KEY') as HTMLInputElement)?.value || ''
       const res = await fetch('/api/admin/test-search', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -710,7 +663,7 @@ export function AdminSettingsForm({ config }: { config: Record<string, string> }
     setIsSaving(false)
 
     if (result.error) {
-      toast.error(t('admin.tools.updateFailed'))
+      toast.error(saveError(result.error, t('admin.tools.updateFailed')))
     } else {
       toast.success(t('admin.tools.updateSuccess'))
     }
@@ -746,6 +699,7 @@ export function AdminSettingsForm({ config }: { config: Record<string, string> }
         {meta.hasApiKey && (
           <SettingsRow
             label={t('admin.ai.apiKey')}
+            description={savedHint(API_KEY_CONFIG[provider])}
             htmlFor={`API_KEY_${provider}_${purpose}`}
             stack
             control={
@@ -754,8 +708,11 @@ export function AdminSettingsForm({ config }: { config: Record<string, string> }
                   id={`API_KEY_${provider}_${purpose}`}
                   name={`API_KEY_${provider}_${purpose}`}
                   type="password"
-                  defaultValue={config[API_KEY_CONFIG[provider]] || ''}
-                  placeholder={`${API_KEY_CONFIG[provider]}...`}
+                  autoComplete="new-password"
+                  placeholder={secretPlaceholder(
+                    API_KEY_CONFIG[provider],
+                    `${API_KEY_CONFIG[provider]}...`,
+                  )}
                   className={cn(adminInputClass, 'font-mono text-xs')}
                 />
                 {!meta.hasBaseUrl &&
@@ -765,8 +722,9 @@ export function AdminSettingsForm({ config }: { config: Record<string, string> }
                         `API_KEY_${provider}_${purpose}`,
                       ) as HTMLInputElement
                       const url = DEFAULT_BASE_URLS[provider] || ''
-                      const key = keyInput?.value || config[API_KEY_CONFIG[provider]] || ''
-                      if (url && key) fetchModels(purpose, provider, url, key)
+                      const typed = keyInput?.value
+                      if (url && (typed || isSaved(API_KEY_CONFIG[provider])))
+                        fetchModels(purpose, provider, url, typed)
                     },
                     loading || provider === 'anthropic',
                     loading,
@@ -820,10 +778,7 @@ export function AdminSettingsForm({ config }: { config: Record<string, string> }
                         ) as HTMLInputElement)
                       : null
                     const url = urlInput?.value || DEFAULT_BASE_URLS[provider] || ''
-                    const key =
-                      keyInput?.value ||
-                      (meta.hasApiKey ? config[API_KEY_CONFIG[provider]] : undefined)
-                    if (url) fetchModels(purpose, provider, url, key)
+                    if (url) fetchModels(purpose, provider, url, keyInput?.value)
                   },
                   loading || provider === 'anthropic_custom',
                   loading,
@@ -1239,8 +1194,8 @@ export function AdminSettingsForm({ config }: { config: Record<string, string> }
             stack
             control={
               <>
-                <SettingsPill dot tone={config.RESEND_API_KEY ? 'success' : 'neutral'}>
-                  Resend{config.RESEND_API_KEY ? ` · ${t('admin.email.keySet')}` : ''}
+                <SettingsPill dot tone={isSaved('RESEND_API_KEY') ? 'success' : 'neutral'}>
+                  Resend{isSaved('RESEND_API_KEY') ? ` · ${t('admin.email.keySet')}` : ''}
                 </SettingsPill>
                 <SettingsPill dot tone={config.SMTP_HOST ? 'success' : 'neutral'}>
                   SMTP
@@ -1271,7 +1226,7 @@ export function AdminSettingsForm({ config }: { config: Record<string, string> }
             <>
               <SettingsRow
                 label={t('admin.resend.apiKey')}
-                description={t('admin.resend.apiKeyHint')}
+                description={savedHint('RESEND_API_KEY') ?? t('admin.resend.apiKeyHint')}
                 htmlFor="RESEND_API_KEY"
                 stack
                 control={
@@ -1279,8 +1234,8 @@ export function AdminSettingsForm({ config }: { config: Record<string, string> }
                     id="RESEND_API_KEY"
                     name="RESEND_API_KEY"
                     type="password"
-                    defaultValue={config.RESEND_API_KEY || ''}
-                    placeholder="re_..."
+                    autoComplete="new-password"
+                    placeholder={secretPlaceholder('RESEND_API_KEY', 're_...')}
                     className={cn(adminInputClass, 'font-mono text-xs sm:w-72')}
                   />
                 }
@@ -1299,7 +1254,7 @@ export function AdminSettingsForm({ config }: { config: Record<string, string> }
                   />
                 }
               />
-              {config.RESEND_API_KEY && (
+              {isSaved('RESEND_API_KEY') && (
                 <SettingsRow
                   label={t('admin.resend.configured')}
                   control={
@@ -1354,6 +1309,7 @@ export function AdminSettingsForm({ config }: { config: Record<string, string> }
               />
               <SettingsRow
                 label={t('admin.smtp.password')}
+                description={savedHint('SMTP_PASS')}
                 htmlFor="SMTP_PASS"
                 stack
                 control={
@@ -1361,7 +1317,8 @@ export function AdminSettingsForm({ config }: { config: Record<string, string> }
                     id="SMTP_PASS"
                     name="SMTP_PASS"
                     type="password"
-                    defaultValue={config.SMTP_PASS || ''}
+                    autoComplete="new-password"
+                    placeholder={secretPlaceholder('SMTP_PASS', '')}
                     className={cn(adminInputClass, 'sm:w-72')}
                   />
                 }
@@ -1467,6 +1424,7 @@ export function AdminSettingsForm({ config }: { config: Record<string, string> }
           {(webSearchProvider === 'brave' || webSearchProvider === 'both') && (
             <SettingsRow
               label={t('admin.tools.braveKey')}
+              description={savedHint('BRAVE_SEARCH_API_KEY')}
               htmlFor="BRAVE_SEARCH_API_KEY"
               stack
               control={
@@ -1474,8 +1432,8 @@ export function AdminSettingsForm({ config }: { config: Record<string, string> }
                   id="BRAVE_SEARCH_API_KEY"
                   name="BRAVE_SEARCH_API_KEY"
                   type="password"
-                  defaultValue={config.BRAVE_SEARCH_API_KEY || ''}
-                  placeholder="BSA-..."
+                  autoComplete="new-password"
+                  placeholder={secretPlaceholder('BRAVE_SEARCH_API_KEY', 'BSA-...')}
                   className={cn(adminInputClass, 'font-mono text-xs sm:w-72')}
                 />
               }
@@ -1483,7 +1441,7 @@ export function AdminSettingsForm({ config }: { config: Record<string, string> }
           )}
           <SettingsRow
             label={t('admin.tools.jinaKey')}
-            description={t('admin.tools.jinaKeyDescription')}
+            description={savedHint('JINA_API_KEY') ?? t('admin.tools.jinaKeyDescription')}
             htmlFor="JINA_API_KEY"
             stack
             control={
@@ -1491,8 +1449,8 @@ export function AdminSettingsForm({ config }: { config: Record<string, string> }
                 id="JINA_API_KEY"
                 name="JINA_API_KEY"
                 type="password"
-                defaultValue={config.JINA_API_KEY || ''}
-                placeholder={t('admin.tools.jinaKeyOptional')}
+                autoComplete="new-password"
+                placeholder={secretPlaceholder('JINA_API_KEY', t('admin.tools.jinaKeyOptional'))}
                 className={cn(adminInputClass, 'font-mono text-xs sm:w-72')}
               />
             }

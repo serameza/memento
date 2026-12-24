@@ -14,83 +14,21 @@ import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import prisma from '@/lib/prisma'
 import {
-  readIntegrationMeta,
-  writeIntegrationMeta,
+  getGoogleOAuthCredentials,
+  getGoogleTokens,
+  refreshGoogleAccessToken,
 } from '@/lib/integrations/google-integration-tokens'
+import { readIntegrationMeta, writeIntegrationMeta } from '@/lib/integrations/integration-tokens'
 import { createOAuthState, setOAuthStateCookie } from '@/lib/integrations/oauth-state'
 import { getServerTranslator } from '@/lib/i18n/server-translator'
 import { detectUserLanguage } from '@/lib/i18n/detect-user-language'
 
 const CALENDAR_SCOPE = 'https://www.googleapis.com/auth/calendar.readonly'
 const GOOGLE_AUTH_URL = 'https://accounts.google.com/o/oauth2/v2/auth'
-const GOOGLE_TOKEN_URL = 'https://oauth2.googleapis.com/token'
 const GOOGLE_CALENDAR_API = 'https://www.googleapis.com/calendar/v3'
 
-function getClientId() {
-  return process.env.GOOGLE_CALENDAR_CLIENT_ID || process.env.AUTH_GOOGLE_ID || ''
-}
-function getClientSecret() {
-  return process.env.GOOGLE_CALENDAR_CLIENT_SECRET || process.env.AUTH_GOOGLE_SECRET || ''
-}
 function getRedirectUri(baseUrl: string) {
   return `${baseUrl}/api/integrations/calendar/callback`
-}
-
-async function getStoredTokens(
-  userId: string,
-): Promise<{ accessToken: string; refreshToken: string } | null> {
-  const aiSettings = await prisma.userAISettings.findUnique({
-    where: { userId },
-    select: { integrationTokens: true },
-  })
-  try {
-    const meta =
-      typeof aiSettings?.integrationTokens === 'string'
-        ? JSON.parse(aiSettings.integrationTokens)
-        : ((aiSettings?.integrationTokens as Record<string, unknown> | null) ?? {})
-    if (meta?.calendarAccessToken && meta?.calendarRefreshToken) {
-      return {
-        accessToken: meta.calendarAccessToken as string,
-        refreshToken: meta.calendarRefreshToken as string,
-      }
-    }
-  } catch {
-    /* no-op */
-  }
-  return null
-}
-
-async function refreshAccessToken(userId: string, refreshToken: string): Promise<string | null> {
-  const res = await fetch(GOOGLE_TOKEN_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({
-      client_id: getClientId(),
-      client_secret: getClientSecret(),
-      refresh_token: refreshToken,
-      grant_type: 'refresh_token',
-    }),
-  })
-  const data = await res.json()
-  if (!data.access_token) return null
-
-  // Persist refreshed access token
-  const aiSettings = await prisma.userAISettings.findUnique({
-    where: { userId },
-    select: { integrationTokens: true },
-  })
-  const meta =
-    typeof aiSettings?.integrationTokens === 'string'
-      ? JSON.parse(aiSettings.integrationTokens)
-      : {}
-  meta.calendarAccessToken = data.access_token
-  await prisma.userAISettings.upsert({
-    where: { userId },
-    update: { integrationTokens: JSON.stringify(meta) },
-    create: { userId, integrationTokens: JSON.stringify(meta) },
-  })
-
-  return data.access_token
 }
 
 /** GET /api/integrations/calendar — status check or redirect to OAuth */
@@ -107,13 +45,13 @@ export async function GET(req: NextRequest) {
 
   // Check connection status
   if (!connect && !events) {
-    const tokens = await getStoredTokens(userId)
+    const tokens = await getGoogleTokens(userId, 'calendar')
     return NextResponse.json({ connected: !!tokens })
   }
 
   // Start OAuth flow
   if (connect === '1') {
-    const clientId = getClientId()
+    const { clientId } = getGoogleOAuthCredentials()
     if (!clientId) {
       return NextResponse.json({ error: 'Google OAuth not configured' }, { status: 503 })
     }
@@ -134,7 +72,7 @@ export async function GET(req: NextRequest) {
 
   // Fetch today's events
   if (events === '1') {
-    const tokens = await getStoredTokens(userId)
+    const tokens = await getGoogleTokens(userId, 'calendar')
     if (!tokens) {
       return NextResponse.json({ error: 'Calendar not connected' }, { status: 400 })
     }
@@ -166,7 +104,7 @@ export async function GET(req: NextRequest) {
 
     // Token might be expired — refresh and retry
     if (res.status === 401 && tokens.refreshToken) {
-      const newToken = await refreshAccessToken(userId, tokens.refreshToken)
+      const newToken = await refreshGoogleAccessToken(userId, 'calendar', tokens.refreshToken)
       if (!newToken) {
         return NextResponse.json(
           { error: 'Token refresh failed — please reconnect Calendar' },

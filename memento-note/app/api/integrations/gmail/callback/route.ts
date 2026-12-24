@@ -1,9 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import {
-  getGoogleOAuthCredentials,
-  readIntegrationMeta,
-  writeIntegrationMeta,
-} from '@/lib/integrations/google-integration-tokens'
+import { getGoogleOAuthCredentials } from '@/lib/integrations/google-integration-tokens'
+import { readIntegrationMeta, writeIntegrationMeta } from '@/lib/integrations/integration-tokens'
 import { auth } from '@/auth'
 import { clearOAuthState, verifyOAuthState } from '@/lib/integrations/oauth-state'
 

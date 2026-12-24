@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
+import { getSystemConfig } from '@/lib/config'
 import { getServerTranslator } from '@/lib/i18n/server-translator'
 
 export async function POST(request: NextRequest) {
@@ -8,7 +9,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ success: false, message: 'Unauthorized' }, { status: 401 })
   }
 
-  const { provider, searxngUrl, braveApiKey } = await request.json()
+  const { provider, searxngUrl, braveApiKey: typedKey } = await request.json()
+  const braveApiKey = typedKey || (await getSystemConfig()).BRAVE_SEARCH_API_KEY
 
   const t = await getServerTranslator()
   const searchFailed = (status: number) =>

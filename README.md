@@ -141,7 +141,7 @@ docker compose cp postgres:/tmp/memento.dump memento.dump
 ```
 
 Uploaded files are in the `uploads` volume, and your secrets in `.env`. Keep both with the database: without
-`MASTER_ENCRYPTION_KEY`, the AI keys that people saved cannot be read again.
+`MASTER_ENCRYPTION_KEY`, the API keys, the SMTP password and the integration tokens saved in Memento cannot be read again.
 
 To restore:
 
@@ -190,7 +190,8 @@ A key only opens the notes of the person who created it.
 - Without an SMTP server, forgotten passwords cannot be reset by e-mail. Give the person a new one in
   _Admin → Users_ or, for the only administrator, from the server:
   `docker compose exec app node scripts/reset-password.mjs person@example.com`
-- Memento does not encrypt your notes in the database. Protect the server and its backups.
+- Passwords are hashed. API keys, the SMTP password and the integration tokens are encrypted in the database, and
+  the admin page never shows them again. Your notes are not encrypted: protect the server and its backups.
 - To let people try Memento without an account, run a [public demo](docs/DEMO.md).
 
 ## Contributing

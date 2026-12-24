@@ -7,6 +7,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import prisma from '@/lib/prisma'
+import { readIntegrationMeta, writeIntegrationMeta } from '@/lib/integrations/integration-tokens'
 import { getServerTranslator } from '@/lib/i18n/server-translator'
 import { sanitizeRichHtml } from '@/lib/sanitize-content'
 
@@ -58,16 +59,6 @@ async function fetchAllPages<T>(url: string, token: string): Promise<T[]> {
   return results
 }
 
-/** The integration tokens column holds either an object or its JSON text. */
-function parseTokens(raw: unknown): Record<string, unknown> {
-  try {
-    const value = typeof raw === 'string' ? JSON.parse(raw) : raw
-    return value && typeof value === 'object' ? (value as Record<string, unknown>) : {}
-  } catch {
-    return {}
-  }
-}
-
 function buildNoteContent(
   book: ReadwiseBook,
   highlights: ReadwiseHighlight[],
@@ -107,30 +98,14 @@ export async function POST(req: NextRequest) {
 
   const userId = session.user.id
 
-  // Retrieve stored Readwise token from UserAISettings metadata
-  const aiSettings = await prisma.userAISettings.findUnique({
-    where: { userId },
-    select: { integrationTokens: true },
-  })
-
-  const tokens = parseTokens(aiSettings?.integrationTokens)
+  const tokens = await readIntegrationMeta(userId)
   let token = tokens.readwiseToken as string | undefined
 
-  // Allow passing token directly (for test/setup)
+  // A token in the request replaces the saved one.
   const body = await req.json().catch(() => ({}))
   if (body.token && typeof body.token === 'string') {
     token = body.token
-    // Persist token
-    await prisma.userAISettings.upsert({
-      where: { userId },
-      update: {
-        integrationTokens: JSON.stringify({ ...tokens, readwiseToken: body.token }),
-      },
-      create: {
-        userId,
-        integrationTokens: { readwiseToken: body.token },
-      },
-    })
+    await writeIntegrationMeta(userId, { ...tokens, readwiseToken: body.token })
   }
 
   if (!token) {
@@ -219,12 +194,7 @@ export async function GET() {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
-  const aiSettings = await prisma.userAISettings.findUnique({
-    where: { userId: session.user.id },
-    select: { integrationTokens: true },
-  })
-
-  const connected = !!parseTokens(aiSettings?.integrationTokens).readwiseToken
+  const connected = !!(await readIntegrationMeta(session.user.id)).readwiseToken
 
   return NextResponse.json({ connected })
 }
@@ -239,19 +209,10 @@ export async function DELETE() {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
-  const userId = session.user.id
-  const aiSettings = await prisma.userAISettings.findUnique({
-    where: { userId },
-    select: { integrationTokens: true },
-  })
-
-  if (aiSettings) {
-    const meta = parseTokens(aiSettings.integrationTokens)
+  const meta = await readIntegrationMeta(session.user.id)
+  if (meta.readwiseToken) {
     delete meta.readwiseToken
-    await prisma.userAISettings.update({
-      where: { userId },
-      data: { integrationTokens: JSON.stringify(meta) },
-    })
+    await writeIntegrationMeta(session.user.id, meta)
   }
 
   return NextResponse.json({ success: true })

@@ -4,11 +4,8 @@
 
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
-import {
-  getGoogleOAuthCredentials,
-  readIntegrationMeta,
-  writeIntegrationMeta,
-} from '@/lib/integrations/google-integration-tokens'
+import { getGoogleOAuthCredentials } from '@/lib/integrations/google-integration-tokens'
+import { readIntegrationMeta, writeIntegrationMeta } from '@/lib/integrations/integration-tokens'
 import { gmailScannerService } from '@/lib/integrations/gmail-scanner.service'
 import { createOAuthState, setOAuthStateCookie } from '@/lib/integrations/oauth-state'
 

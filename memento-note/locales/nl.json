@@ -1228,7 +1228,9 @@
       "unattributed": "Achtergrondtaken",
       "unattributedHint": "Aanroepen waar niemand direct om vroeg: notities indexeren voor het zoeken, geplande taken, automatische suggesties.",
       "deletedAccount": "Verwijderd account"
-    }
+    },
+    "secretSaved": "Al opgeslagen. Laat leeg om de waarde te behouden.",
+    "encryptionKeyMissing": "Er is niets opgeslagen. Stel MASTER_ENCRYPTION_KEY (minstens 32 tekens) in het .env-bestand van de server in, herstart Memento en probeer het opnieuw."
   },
   "about": {
     "title": "Over",

@@ -1235,7 +1235,9 @@
       "unattributed": "Background tasks",
       "unattributedHint": "Calls that nobody asked for directly: indexing notes for search, scheduled jobs, automatic suggestions.",
       "deletedAccount": "Deleted account"
-    }
+    },
+    "secretSaved": "Already saved. Leave empty to keep it.",
+    "encryptionKeyMissing": "Nothing was saved. Set MASTER_ENCRYPTION_KEY (at least 32 characters) in the server's .env file, restart Memento, then try again."
   },
   "about": {
     "title": "About",

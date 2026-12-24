@@ -1241,7 +1241,9 @@
       "unattributed": "Tâches de fond",
       "unattributedHint": "Appels que personne n’a demandés directement : indexation des notes pour la recherche, tâches planifiées, suggestions automatiques.",
       "deletedAccount": "Compte supprimé"
-    }
+    },
+    "secretSaved": "Déjà enregistré. Laissez vide pour le conserver.",
+    "encryptionKeyMissing": "Rien n’a été enregistré. Définissez MASTER_ENCRYPTION_KEY (au moins 32 caractères) dans le fichier .env du serveur, redémarrez Memento, puis réessayez."
   },
   "about": {
     "title": "À propos",

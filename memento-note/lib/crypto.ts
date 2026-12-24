@@ -6,29 +6,31 @@ const IV_LEN = 16
 const SALT_LEN = 16
 const TAG_LEN = 16
 
-/**
- * Former hard-coded fallback key. It is public (it was in the source), so it is only kept
- * to DECRYPT values written before MASTER_ENCRYPTION_KEY was configured.
- * Re-encrypt them with `npx tsx scripts/reencrypt-api-keys.ts`.
- */
-const LEGACY_FALLBACK_PASSPHRASE = 'development-only-passphrase-never-for-real-data'
+/** Outside production only, so that `npm run dev` works without a key. Never used on a real server. */
+const DEVELOPMENT_PASSPHRASE = 'development-only-passphrase-never-for-real-data'
 
-function getConfiguredPassphrase(): string | null {
-  const master = process.env.MASTER_ENCRYPTION_KEY
-  return master && master.length >= 32 ? master : null
+export class MissingEncryptionKeyError extends Error {
+  constructor() {
+    super('MASTER_ENCRYPTION_KEY must be set (minimum 32 characters)')
+    this.name = 'MissingEncryptionKeyError'
+  }
 }
 
-/** Passphrase for new ciphertexts: the configured key, required in production. */
 function getEncryptionPassphrase(): string {
-  const master = getConfiguredPassphrase()
-  if (master) return master
-  if (process.env.NODE_ENV === 'production') {
-    throw new Error('MASTER_ENCRYPTION_KEY must be set (minimum 32 characters)')
+  const master = process.env.MASTER_ENCRYPTION_KEY
+  if (master && master.length >= 32) return master
+  if (process.env.NODE_ENV === 'production') throw new MissingEncryptionKeyError()
+  return DEVELOPMENT_PASSPHRASE
+}
+
+/** Whether secrets can be encrypted on this server. */
+export function hasEncryptionKey(): boolean {
+  try {
+    getEncryptionPassphrase()
+    return true
+  } catch {
+    return false
   }
-  console.warn(
-    '[crypto] WARNING: MASTER_ENCRYPTION_KEY is not set or is too short. Using development fallback key.',
-  )
-  return LEGACY_FALLBACK_PASSPHRASE
 }
 
 async function deriveKey(salt: Buffer, passphrase: string): Promise<Buffer> {
@@ -50,46 +52,66 @@ export async function encryptApiKey(plaintext: string): Promise<string> {
   return Buffer.concat([salt, iv, tag, encrypted]).toString('base64')
 }
 
-function decryptWithPassphrase(buf: Buffer, key: Buffer): string {
-  const iv = buf.subarray(SALT_LEN, SALT_LEN + IV_LEN)
-  const tag = buf.subarray(SALT_LEN + IV_LEN, SALT_LEN + IV_LEN + TAG_LEN)
-  const ciphertext = buf.subarray(SALT_LEN + IV_LEN + TAG_LEN)
-  const decipher = createDecipheriv(ALGORITHM, key, iv)
-  decipher.setAuthTag(tag)
-  return Buffer.concat([decipher.update(ciphertext), decipher.final()]).toString('utf8')
-}
-
-/** Decrypts with the configured key, then with the legacy fallback key (pre-rotation values). */
 export async function decryptApiKey(payload: string): Promise<string> {
-  const { plaintext } = await decryptApiKeyWithSource(payload)
-  return plaintext
-}
-
-async function decryptApiKeyWithSource(
-  payload: string,
-): Promise<{ plaintext: string; usedLegacyKey: boolean }> {
   const buf = Buffer.from(payload, 'base64')
   if (buf.length < SALT_LEN + IV_LEN + TAG_LEN + 1) {
     throw new Error('Invalid encrypted key payload')
   }
-  const salt = buf.subarray(0, SALT_LEN)
-  const configured = getConfiguredPassphrase()
-  if (configured) {
-    try {
-      return {
-        plaintext: decryptWithPassphrase(buf, await deriveKey(salt, configured)),
-        usedLegacyKey: false,
-      }
-    } catch {
-      // fall through to the legacy key
-    }
-  }
-  return {
-    plaintext: decryptWithPassphrase(buf, await deriveKey(salt, LEGACY_FALLBACK_PASSPHRASE)),
-    usedLegacyKey: true,
-  }
+  const key = await deriveKey(buf.subarray(0, SALT_LEN), getEncryptionPassphrase())
+  const iv = buf.subarray(SALT_LEN, SALT_LEN + IV_LEN)
+  const tag = buf.subarray(SALT_LEN + IV_LEN, SALT_LEN + IV_LEN + TAG_LEN)
+  const decipher = createDecipheriv(ALGORITHM, key, iv)
+  decipher.setAuthTag(tag)
+  const ciphertext = buf.subarray(SALT_LEN + IV_LEN + TAG_LEN)
+  return Buffer.concat([decipher.update(ciphertext), decipher.final()]).toString('utf8')
 }
 
 export function hashApiKey(plaintext: string): string {
   return createHash('sha256').update(plaintext, 'utf8').digest('hex')
+}
+
+// ── Secrets of the server and of its integrations ────────────────────────────
+// Read on almost every request, so they share one derived key instead of one salt per value.
+
+const SEALED_PREFIX = 'enc:v1:'
+const SEALED_SALT = Buffer.from('memento/stored-secrets/v1')
+const SEALED_IV_LEN = 12
+
+let sealingKey: { passphrase: string; key: Promise<Buffer> } | null = null
+
+function getSealingKey(): Promise<Buffer> {
+  const passphrase = getEncryptionPassphrase()
+  if (sealingKey?.passphrase !== passphrase) {
+    sealingKey = { passphrase, key: deriveKey(SEALED_SALT, passphrase) }
+  }
+  return sealingKey.key
+}
+
+export function isSealed(value: unknown): value is string {
+  return typeof value === 'string' && value.startsWith(SEALED_PREFIX)
+}
+
+/** Encrypts a secret. `context` says where it is stored: the result cannot be read from elsewhere. */
+export async function sealSecret(plaintext: string, context: string): Promise<string> {
+  const iv = randomBytes(SEALED_IV_LEN)
+  const cipher = createCipheriv(ALGORITHM, await getSealingKey(), iv)
+  cipher.setAAD(Buffer.from(context))
+  const encrypted = Buffer.concat([cipher.update(plaintext, 'utf8'), cipher.final()])
+  return SEALED_PREFIX + Buffer.concat([iv, cipher.getAuthTag(), encrypted]).toString('base64')
+}
+
+/** Reads a secret. Values saved before Memento 1.2.2 are not encrypted: they come back unchanged. */
+export async function openSecret(stored: string, context: string): Promise<string> {
+  if (!isSealed(stored)) return stored
+  const buf = Buffer.from(stored.slice(SEALED_PREFIX.length), 'base64')
+  const tagEnd = SEALED_IV_LEN + TAG_LEN
+  const decipher = createDecipheriv(
+    ALGORITHM,
+    await getSealingKey(),
+    buf.subarray(0, SEALED_IV_LEN),
+    { authTagLength: TAG_LEN },
+  )
+  decipher.setAAD(Buffer.from(context))
+  decipher.setAuthTag(buf.subarray(SEALED_IV_LEN, tagEnd))
+  return Buffer.concat([decipher.update(buf.subarray(tagEnd)), decipher.final()]).toString('utf8')
 }

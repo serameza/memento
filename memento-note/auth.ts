@@ -1,5 +1,6 @@
 import NextAuth from 'next-auth'
 import { PrismaAdapter } from '@auth/prisma-adapter'
+import type { Adapter } from 'next-auth/adapters'
 import { authConfig } from './auth.config'
 import prisma from '@/lib/prisma'
 import { buildAuthProviders } from '@/lib/auth-providers'
@@ -9,9 +10,18 @@ import { isRegistrationOpen } from '@/lib/auth/registration-open'
 import { isSeenStale, markUserSeen } from '@/lib/auth/last-seen'
 import { isDemoOver } from '@/lib/demo/mode'
 
+const prismaAdapter = PrismaAdapter(prisma)
+
+/** Google's tokens are not kept: Memento never uses them once the person is signed in. */
+const adapter: Adapter = {
+  ...prismaAdapter,
+  linkAccount: ({ access_token, refresh_token, id_token, ...account }) =>
+    prismaAdapter.linkAccount!(account),
+}
+
 export const { auth, signIn, handlers } = NextAuth({
   ...authConfig,
-  adapter: PrismaAdapter(prisma),
+  adapter,
   providers: buildAuthProviders(),
   events: {
     async createUser({ user }) {

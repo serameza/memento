@@ -1228,7 +1228,9 @@
       "unattributed": "Zadania w tle",
       "unattributedHint": "Wywołania, o które nikt bezpośrednio nie prosił: indeksowanie notatek na potrzeby wyszukiwania, zaplanowane zadania, automatyczne sugestie.",
       "deletedAccount": "Usunięte konto"
-    }
+    },
+    "secretSaved": "Już zapisano. Pozostaw puste, aby zachować tę wartość.",
+    "encryptionKeyMissing": "Nic nie zostało zapisane. Ustaw MASTER_ENCRYPTION_KEY (co najmniej 32 znaki) w pliku .env serwera, uruchom ponownie Memento i spróbuj jeszcze raz."
   },
   "about": {
     "title": "O programie",

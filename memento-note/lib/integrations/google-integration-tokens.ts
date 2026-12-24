@@ -1,32 +1,10 @@
-import prisma from '@/lib/prisma'
+import { readIntegrationMeta, writeIntegrationMeta } from '@/lib/integrations/integration-tokens'
 
 export function getGoogleOAuthCredentials() {
   return {
     clientId: process.env.GOOGLE_CALENDAR_CLIENT_ID || process.env.AUTH_GOOGLE_ID || '',
     clientSecret: process.env.GOOGLE_CALENDAR_CLIENT_SECRET || process.env.AUTH_GOOGLE_SECRET || '',
   }
-}
-
-export async function readIntegrationMeta(userId: string): Promise<Record<string, unknown>> {
-  const aiSettings = await prisma.userAISettings.findUnique({
-    where: { userId },
-    select: { integrationTokens: true },
-  })
-  try {
-    const raw = aiSettings?.integrationTokens
-    if (!raw) return {}
-    return typeof raw === 'string' ? JSON.parse(raw) : (raw as Record<string, unknown>)
-  } catch {
-    return {}
-  }
-}
-
-export async function writeIntegrationMeta(userId: string, meta: Record<string, unknown>) {
-  await prisma.userAISettings.upsert({
-    where: { userId },
-    update: { integrationTokens: JSON.stringify(meta) },
-    create: { userId, integrationTokens: JSON.stringify(meta) },
-  })
 }
 
 export async function getGoogleTokens(

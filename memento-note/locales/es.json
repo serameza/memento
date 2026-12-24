@@ -1228,7 +1228,9 @@
       "unattributed": "Tareas en segundo plano",
       "unattributedHint": "Llamadas que nadie pidió directamente: indexación de notas para la búsqueda, tareas programadas, sugerencias automáticas.",
       "deletedAccount": "Cuenta eliminada"
-    }
+    },
+    "secretSaved": "Ya está guardado. Déjelo vacío para conservarlo.",
+    "encryptionKeyMissing": "No se ha guardado nada. Defina MASTER_ENCRYPTION_KEY (al menos 32 caracteres) en el archivo .env del servidor, reinicie Memento e inténtelo de nuevo."
   },
   "about": {
     "title": "Acerca de",

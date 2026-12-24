@@ -1228,7 +1228,9 @@
       "unattributed": "バックグラウンド処理",
       "unattributedHint": "誰かが直接操作したものではない呼び出しです。検索用のノートの索引作成、スケジュールされた処理、自動の提案など。",
       "deletedAccount": "削除されたアカウント"
-    }
+    },
+    "secretSaved": "保存済みです。変更しない場合は空欄のままにしてください。",
+    "encryptionKeyMissing": "何も保存されませんでした。サーバーの .env ファイルに MASTER_ENCRYPTION_KEY(32 文字以上)を設定し、Memento を再起動してから、もう一度お試しください。"
   },
   "about": {
     "title": "Memento について",

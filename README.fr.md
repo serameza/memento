@@ -144,7 +144,8 @@ docker compose cp postgres:/tmp/memento.dump memento.dump
 ```
 
 Les fichiers envoyés sont dans le volume `uploads`, et vos secrets dans `.env`. Gardez les deux avec la base de
-données : sans `MASTER_ENCRYPTION_KEY`, les clés d’IA enregistrées par les personnes ne peuvent plus être relues.
+données : sans `MASTER_ENCRYPTION_KEY`, les clés d’API, le mot de passe SMTP et les jetons des intégrations enregistrés
+dans Memento ne peuvent plus être relus.
 
 Pour restaurer :
 
@@ -193,7 +194,9 @@ Une clé n’ouvre que les notes de la personne qui l’a créée.
 - Sans serveur SMTP, un mot de passe oublié ne peut pas être réinitialisé par e-mail. Donnez-en un nouveau à la
   personne dans _Administration → Utilisateurs_ ou, pour le seul administrateur, depuis le serveur :
   `docker compose exec app node scripts/reset-password.mjs person@example.com`
-- Memento ne chiffre pas vos notes dans la base de données. Protégez le serveur et ses sauvegardes.
+- Les mots de passe sont hachés. Les clés d’API, le mot de passe SMTP et les jetons des intégrations sont chiffrés dans
+  la base de données, et la page d’administration ne les affiche plus jamais. Vos notes ne sont pas chiffrées :
+  protégez le serveur et ses sauvegardes.
 - Pour faire essayer Memento sans compte, ouvrez une [démo publique](docs/DEMO.md) (page en anglais).
 
 ## Contribuer

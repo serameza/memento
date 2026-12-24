@@ -1228,7 +1228,9 @@
       "unattributed": "Hintergrundaufgaben",
       "unattributedHint": "Aufrufe, die niemand direkt ausgelöst hat: Indexierung der Notizen für die Suche, geplante Aufgaben, automatische Vorschläge.",
       "deletedAccount": "Gelöschtes Konto"
-    }
+    },
+    "secretSaved": "Bereits gespeichert. Leer lassen, um den Wert beizubehalten.",
+    "encryptionKeyMissing": "Es wurde nichts gespeichert. Setzen Sie MASTER_ENCRYPTION_KEY (mindestens 32 Zeichen) in der .env-Datei des Servers, starten Sie Memento neu und versuchen Sie es erneut."
   },
   "about": {
     "title": "Über",

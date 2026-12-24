@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 import { gmailScannerService } from '@/lib/integrations/gmail-scanner.service'
+import { parseIntegrationMeta } from '@/lib/integrations/integration-tokens'
 import { isAuthorizedCronRequest } from '@/lib/cron-auth'
 
 export const dynamic = 'force-dynamic'
@@ -20,18 +21,11 @@ export async function POST(request: NextRequest) {
     take: 200,
   })
 
-  const connected = users.filter((u) => {
-    if (!u.integrationTokens) return false
-    try {
-      const meta =
-        typeof u.integrationTokens === 'string'
-          ? JSON.parse(u.integrationTokens)
-          : u.integrationTokens
-      return !!(meta?.gmailAccessToken && meta?.gmailRefreshToken)
-    } catch {
-      return false
-    }
-  })
+  const connected: typeof users = []
+  for (const user of users) {
+    const meta = await parseIntegrationMeta(user.userId, user.integrationTokens)
+    if (meta.gmailAccessToken && meta.gmailRefreshToken) connected.push(user)
+  }
 
   let totalCreated = 0
   for (const row of connected) {

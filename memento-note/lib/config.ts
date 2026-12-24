@@ -1,3 +1,4 @@
+import { openSecret } from './crypto'
 import prisma from './prisma'
 
 // Environment variable fallbacks for system config keys
@@ -60,17 +61,27 @@ const ENV_FALLBACKS: Record<string, string> = {
   NEXTAUTH_URL: process.env.NEXTAUTH_URL || '',
 }
 
+/** API keys and passwords: encrypted in the database, and never sent to the browser. */
+export function isSecretConfigKey(key: string): boolean {
+  return /_(API_KEY|PASS|PASSWORD|SECRET|TOKEN)$/.test(key)
+}
+
+/** Binds an encrypted setting to its name, see `sealSecret`. */
+export const configSecretContext = (key: string) => `SystemConfig:${key}`
+
+/** Settings of the server with their secrets, for server code only. */
 export async function getSystemConfig() {
-  let dbConfig: Record<string, string> = {}
+  const dbConfig: Record<string, string> = {}
   try {
-    const configs = await prisma.systemConfig.findMany()
-    dbConfig = configs.reduce(
-      (acc, conf) => {
-        acc[conf.key] = conf.value
-        return acc
-      },
-      {} as Record<string, string>,
-    )
+    for (const { key, value } of await prisma.systemConfig.findMany()) {
+      try {
+        dbConfig[key] = isSecretConfigKey(key)
+          ? await openSecret(value, configSecretContext(key))
+          : value
+      } catch {
+        console.error(`[config] ${key} cannot be decrypted. Did MASTER_ENCRYPTION_KEY change?`)
+      }
+    }
   } catch (e) {
     console.error('Failed to load system config from DB:', e)
   }

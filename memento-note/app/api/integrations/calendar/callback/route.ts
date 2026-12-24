@@ -4,8 +4,8 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server'
-import prisma from '@/lib/prisma'
 import { auth } from '@/auth'
+import { readIntegrationMeta, writeIntegrationMeta } from '@/lib/integrations/integration-tokens'
 import { clearOAuthState, verifyOAuthState } from '@/lib/integrations/oauth-state'
 
 const GOOGLE_TOKEN_URL = 'https://oauth2.googleapis.com/token'
@@ -46,26 +46,10 @@ export async function GET(req: NextRequest) {
     return NextResponse.redirect(`${url.origin}/settings/integrations?error=calendar_token_failed`)
   }
 
-  // Persist tokens in UserAISettings.integrationTokens
-  const aiSettings = await prisma.userAISettings.findUnique({
-    where: { userId },
-    select: { integrationTokens: true },
-  })
-  const meta =
-    typeof aiSettings?.integrationTokens === 'string'
-      ? JSON.parse(aiSettings.integrationTokens)
-      : ((aiSettings?.integrationTokens as Record<string, unknown> | null) ?? {})
-
+  const meta = await readIntegrationMeta(userId)
   meta.calendarAccessToken = tokenData.access_token
-  if (tokenData.refresh_token) {
-    meta.calendarRefreshToken = tokenData.refresh_token
-  }
-
-  await prisma.userAISettings.upsert({
-    where: { userId },
-    update: { integrationTokens: JSON.stringify(meta) },
-    create: { userId, integrationTokens: JSON.stringify(meta) },
-  })
+  if (tokenData.refresh_token) meta.calendarRefreshToken = tokenData.refresh_token
+  await writeIntegrationMeta(userId, meta)
 
   const res = NextResponse.redirect(`${url.origin}/settings/integrations?connected=calendar`)
   clearOAuthState(res, 'calendar')

@@ -1,6 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { auth } from '@/auth'
 import { appIdentityHeaders } from '@/lib/ai/app-headers'
+import {
+  API_KEY_CONFIG,
+  BASE_URL_CONFIG,
+  DEFAULT_BASE_URLS,
+  type AIProvider,
+} from '@/lib/ai/provider-settings'
+import { getSystemConfig } from '@/lib/config'
 
 async function requireAdmin() {
   const session = await auth()
@@ -9,46 +16,42 @@ async function requireAdmin() {
 }
 
 /**
- * GET /api/admin/models?type=ollama&url=<base_url>
- * GET /api/admin/models?type=custom&url=<base_url>&key=<api_key>&kind=tags|embeddings
- * GET /api/admin/models?type=deepseek&key=<api_key>&kind=tags|embeddings
- * GET /api/admin/models?type=openrouter&key=<api_key>&kind=tags|embeddings
- * GET /api/admin/models?type=mistral&key=<api_key>&kind=tags|embeddings
- * GET /api/admin/models?type=zai&key=<api_key>&kind=tags|embeddings
- * GET /api/admin/models?type=lmstudio&url=<base_url>
- *
- * Route API for fetching AI model lists from providers.
+ * The key typed on the page or, when the field is empty, the saved one. A saved key only goes to the
+ * address it was saved for, so this route cannot be used to read it.
  */
-export async function GET(request: NextRequest) {
+async function resolveApiKey(provider: AIProvider, url: string, typed: unknown) {
+  if (typeof typed === 'string' && typed) return typed
+  const config = await getSystemConfig()
+  const savedUrl = config[BASE_URL_CONFIG[provider]] || DEFAULT_BASE_URLS[provider]
+  if (!savedUrl || withoutTrailingSlash(url) !== withoutTrailingSlash(savedUrl)) return undefined
+  return config[API_KEY_CONFIG[provider]] || undefined
+}
+
+const withoutTrailingSlash = (url: string) => url.replace(/\/+$/, '')
+
+/**
+ * POST { provider, url, kind, apiKey? } → names of the models a provider offers.
+ * The key travels in the body: addresses end up in the logs of reverse proxies.
+ */
+export async function POST(request: NextRequest) {
   if (!(await requireAdmin())) {
     return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 })
   }
 
-  const { searchParams } = request.nextUrl
-  const type = searchParams.get('type')
-  const rawUrl = searchParams.get('url') ?? ''
-  const apiKey = searchParams.get('key') ?? undefined
-  const kind = searchParams.get('kind') ?? 'tags'
-
-  // Provider-specific base URLs (used when url param is empty)
-  const PROVIDER_URLS: Record<string, string> = {
-    deepseek: 'https://api.deepseek.com/v1',
-    openrouter: 'https://openrouter.ai/api/v1',
-    mistral: 'https://api.mistral.ai/v1',
-    zai: 'https://api.zukijourney.com/v1',
-    lmstudio: 'http://localhost:1234/v1',
+  const body = await request.json().catch(() => ({}))
+  const { kind = 'tags', url } = body
+  if (typeof body.provider !== 'string' || !Object.hasOwn(API_KEY_CONFIG, body.provider)) {
+    return NextResponse.json({ success: false, models: [], error: 'Unknown provider' })
+  }
+  const provider = body.provider as AIProvider
+  const rawUrl = typeof url === 'string' && url ? url : DEFAULT_BASE_URLS[provider]
+  if (!rawUrl) {
+    return NextResponse.json({ success: false, models: [], error: 'url is required' })
   }
 
   try {
     // Ollama: uses native /api/tags endpoint
-    if (type === 'ollama') {
-      if (!rawUrl) {
-        return NextResponse.json({
-          success: false,
-          models: [],
-          error: 'url parameter is required for Ollama',
-        })
-      }
+    if (provider === 'ollama') {
       const baseUrl = rawUrl.replace(/\/$/, '').replace(/\/api$/, '')
       const res = await fetch(`${baseUrl}/api/tags`, {
         headers: { 'Content-Type': 'application/json' },
@@ -63,17 +66,14 @@ export async function GET(request: NextRequest) {
     }
 
     // All other providers: use OpenAI-compatible /v1/models endpoint
-    const baseUrl = rawUrl ? rawUrl.replace(/\/$/, '') : PROVIDER_URLS[type || ''] || ''
-
-    if (!baseUrl) {
-      return NextResponse.json({ success: false, models: [], error: 'url parameter is required' })
-    }
+    const baseUrl = withoutTrailingSlash(rawUrl)
+    const apiKey = await resolveApiKey(provider, rawUrl, body.apiKey)
 
     const headers: Record<string, string> = { 'Content-Type': 'application/json' }
     if (apiKey) headers['Authorization'] = `Bearer ${apiKey}`
 
     // For OpenRouter, add required headers
-    if (type === 'openrouter') {
+    if (provider === 'openrouter') {
       Object.assign(headers, appIdentityHeaders())
     }
 

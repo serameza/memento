@@ -1228,7 +1228,9 @@
       "unattributed": "백그라운드 작업",
       "unattributedHint": "누구도 직접 요청하지 않은 호출입니다. 검색을 위한 노트 색인, 예약 작업, 자동 제안 등이 해당합니다.",
       "deletedAccount": "삭제된 계정"
-    }
+    },
+    "secretSaved": "이미 저장되어 있습니다. 유지하려면 비워 두세요.",
+    "encryptionKeyMissing": "아무것도 저장되지 않았습니다. 서버의 .env 파일에 MASTER_ENCRYPTION_KEY(32자 이상)를 설정하고 Memento를 다시 시작한 후 다시 시도하세요."
   },
   "about": {
     "title": "정보",
