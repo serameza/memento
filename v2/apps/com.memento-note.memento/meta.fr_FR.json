@@ -1,0 +1,8 @@
+{
+  "id": "com.memento-note.memento",
+  "tagline": "Logiciel de prise de notes qui retrouve ce que vous avez oublié",
+  "description": "Memento est un logiciel de prise de notes. Il retrouve une note par son sens, propose un titre, des étiquettes et un endroit où la ranger, montre les anciennes notes sur le même sujet pendant que vous écrivez, et répond à vos questions à partir de vos notes.\n\nIl a aussi des onglets, une page avec toutes vos tâches, des cartes de révision, la publication sur le web, et l’import depuis Evernote, Notion et Markdown. L’IA est facultative et peut tourner sur votre machine avec Ollama. L’interface et le guide sont en 15 langues.\n",
+  "tips": {
+    "before_install": "Le premier compte créé est l’administrateur."
+  }
+}

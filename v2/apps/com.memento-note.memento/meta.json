@@ -1,0 +1,34 @@
+{
+  "category": "Productivity",
+  "author": "serameza",
+  "developer": "serameza",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "thumbnail": "/apps/com.memento-note.memento/assets/thumbnail.webp",
+  "screenshot_link": [
+    "/apps/com.memento-note.memento/assets/screenshot-1.webp",
+    "/apps/com.memento-note.memento/assets/screenshot-2.webp",
+    "/apps/com.memento-note.memento/assets/screenshot-3.webp"
+  ],
+  "website": "https://memento-note.com",
+  "repo": "https://github.com/serameza/memento",
+  "tagline": "Note-taking app that finds what you forgot",
+  "description": "Memento is a note-taking app. It finds a note by its meaning, suggests a title, labels and where to file it, shows older notes on the same subject while you write, and answers questions from your notes.\n\nIt also has tabs, a page with all your tasks, flashcards, web publishing, and imports from Evernote, Notion and Markdown. AI is optional and can run on your own machine with Ollama. The interface and the guide are in 15 languages.\n",
+  "tips": {
+    "before_install": "The first account created is the administrator."
+  },
+  "title": "Memento",
+  "base_url": "https://raw.githubusercontent.com/serameza/memento/casaos/v2",
+  "id": "com.memento-note.memento",
+  "version": "1.2.2",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 675498938,
+    "arm64": 665815957
+  }
+}

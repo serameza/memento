@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "store_id": "memento-note",
+  "name": "Memento",
+  "description": "Memento, the note-taking app that finds what you forgot.",
+  "maintainer": "Memento",
+  "url": "https://github.com/serameza/memento"
+}
