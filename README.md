@@ -1,6 +1,6 @@
 [![Memento: the notebook that finds what you forgot. memento-note.com](docs/banner.png)](https://memento-note.com)
 
-**English** · [Français](README.fr.md)
+**English** · [Français](README.fr.md) · [فارسی](README.fa.md)
 
 # Memento – The notebook that finds what you forgot
 

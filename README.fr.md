@@ -1,6 +1,6 @@
 [![Memento : le logiciel de prise de notes qui retrouve ce que vous avez oublié. memento-note.com](docs/banner.fr.png)](https://memento-note.com)
 
-[English](README.md) · **Français**
+[English](README.md) · **Français** · [فارسی](README.fa.md)
 
 # Memento – Le logiciel de prise de notes qui retrouve ce que vous avez oublié
 
