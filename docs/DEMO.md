@@ -1,7 +1,7 @@
 # Run a public demo
 
 With `DEMO_MODE=true`, the sign-in page has a single button, **Try the demo**. One click opens a temporary
-account with example notes, in the language of the visitor's browser: notebooks shown as a list, a gallery or a
+account with example notes, in the language of the visitor's browser or the one chosen on that page: notebooks shown as a list, a gallery or a
 board, and two notes to file. The demo opens on the first gallery, where every note has a picture. Nothing is
 asked of visitors, and everything they did is erased after 24 hours.
 
@@ -28,6 +28,9 @@ The photographs in [`public/demo`](../memento-note/public/demo) come from [Stock
 [funicular](https://stocksnap.io/photo/tramcar-streetcar-2174058CFB) and [seaside](https://stocksnap.io/photo/beach-sand-5DBDA4A300) by Skitter Photo,
 [mountain lake](https://stocksnap.io/photo/mountain-lake-5IGV8IZMBT) by Aukje Leermakers, [lemon cake](https://stocksnap.io/photo/slice-cake-EQRBUSHVRN) by Foodie Girl,
 [kitchen](https://stocksnap.io/photo/farmhouse-kitchen-QSX4WH8BDB) by Matt Bango and [leaf](https://stocksnap.io/photo/leaf-droplets-X3WP073JSZ) by Free Nature Stock.
+
+The sign-in page shows what the button opens: [`public/demo/welcome`](../memento-note/public/demo/welcome) holds one
+screenshot of the demo per language, for large screens and for phones. Take them again when the demo changes.
 
 ## Put it online
 

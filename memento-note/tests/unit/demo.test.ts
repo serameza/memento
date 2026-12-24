@@ -200,6 +200,11 @@ describe('notes d’exemple', () => {
     for (const image of images) expect(existsSync(`public${image}`), image).toBe(true)
   })
 
+  it.each(SUPPORTED_LANGUAGES)('se voient sur la page d’arrivée (%s)', (language) => {
+    for (const screen of ['', '-phone'])
+      expect(existsSync(`public/demo/welcome/${language}${screen}.webp`), screen).toBe(true)
+  })
+
   it('s’ouvrent sur un carnet où chaque note a une photo', async () => {
     const { notebooks } = await exampleNotes('fr')
     const first = notebooks.find((notebook) => notebook.view === 'grid')

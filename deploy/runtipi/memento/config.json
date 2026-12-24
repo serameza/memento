@@ -7,8 +7,8 @@
   "port": 8391,
   "categories": ["utilities", "ai"],
   "description": "Note-taking app with optional AI: search by meaning, suggested titles and labels, answers taken from your notes.",
-  "tipi_version": 5,
-  "version": "1.2.2",
+  "tipi_version": 6,
+  "version": "1.2.3",
   "source": "https://github.com/serameza/memento",
   "website": "https://memento-note.com",
   "exposable": true,
@@ -42,7 +42,7 @@
   ],
   "supported_architectures": ["arm64", "amd64"],
   "created_at": 1797984000000,
-  "updated_at": 1797984000000,
+  "updated_at": 1798124338000,
   "$schema": "../app-info-schema.json",
   "min_tipi_version": "4.5.0"
 }

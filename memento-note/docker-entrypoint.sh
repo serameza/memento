@@ -100,6 +100,19 @@ else
   node scripts/scheduler.mjs &
 fi
 
+# --- Listening address ---
+# "::" takes IPv4 and IPv6 together. Kept only when it answers in IPv4 too: a system without IPv6 stays on 0.0.0.0.
+if [ "${HOSTNAME:-}" = "0.0.0.0" ] && node -e "
+  const net = require('net');
+  setTimeout(() => process.exit(1), 3000);
+  const server = net.createServer().on('error', () => process.exit(1));
+  server.listen(0, '::', () => {
+    net.createConnection(server.address().port, '127.0.0.1', () => process.exit(0)).on('error', () => process.exit(1));
+  });
+" 2>/dev/null; then
+  export HOSTNAME="::"
+fi
+
 # --- Start server ---
 log "Starting server..."
 exec node server.js

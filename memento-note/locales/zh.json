@@ -1288,7 +1288,8 @@
     "tooManyFiles": "演示版最多接受 {count} 个文件。",
     "notice": "演示：此空间将在 {hours} 小时后清除。",
     "install": "安装 Memento",
-    "simulated": "在演示版中，这些建议是模拟的，没有使用 AI。"
+    "simulated": "在演示版中，这些建议是模拟的，没有使用 AI。",
+    "language": "语言"
   },
   "demoNotes": {
     "home": "家",

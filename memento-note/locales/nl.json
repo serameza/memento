@@ -1288,7 +1288,8 @@
     "tooManyFiles": "De demo accepteert hoogstens {count} bestanden.",
     "notice": "Demo: deze ruimte wordt over {hours} uur gewist.",
     "install": "Memento installeren",
-    "simulated": "In de demo zijn deze voorstellen gesimuleerd, zonder AI."
+    "simulated": "In de demo zijn deze voorstellen gesimuleerd, zonder AI.",
+    "language": "Taal"
   },
   "demoNotes": {
     "home": "Thuis",

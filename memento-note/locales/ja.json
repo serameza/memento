@@ -1288,7 +1288,8 @@
     "tooManyFiles": "デモで受け付けるファイルは {count} 件までです。",
     "notice": "デモ：このスペースはあと {hours} 時間で消去されます。",
     "install": "Memento をインストール",
-    "simulated": "デモでは、これらの提案は AI を使わずに再現したものです。"
+    "simulated": "デモでは、これらの提案は AI を使わずに再現したものです。",
+    "language": "言語"
   },
   "demoNotes": {
     "home": "家",

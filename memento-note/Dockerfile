@@ -63,6 +63,8 @@ RUN mkdir -p ./data/uploads/notes ./data/backups && chown -R nextjs:nodejs ./dat
 # Next.js standalone output
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+# Next.js writes its cache here, also when the container runs as another user (`user:` in Compose).
+RUN mkdir -p ./.next/cache && chown nextjs:nodejs ./.next/cache && chmod 1777 ./.next/cache
 
 # Prisma: schema + migrations + generated client + CLI
 COPY --from=builder --chown=nextjs:nodejs /app/prisma ./prisma

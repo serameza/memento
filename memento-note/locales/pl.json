@@ -1288,7 +1288,8 @@
     "tooManyFiles": "Demo przyjmuje najwyżej {count} plików.",
     "notice": "Demo: ta przestrzeń zostanie usunięta za {hours} godz.",
     "install": "Zainstaluj Memento",
-    "simulated": "W demo te propozycje są symulowane, bez AI."
+    "simulated": "W demo te propozycje są symulowane, bez AI.",
+    "language": "Język"
   },
   "demoNotes": {
     "home": "Dom",

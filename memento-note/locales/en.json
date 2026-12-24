@@ -1295,7 +1295,8 @@
     "tooManyFiles": "The demo accepts {count} files at most.",
     "notice": "Demo: this space will be erased in {hours} h.",
     "install": "Install Memento",
-    "simulated": "In the demo, these suggestions are simulated, without AI."
+    "simulated": "In the demo, these suggestions are simulated, without AI.",
+    "language": "Language"
   },
   "demoNotes": {
     "home": "Home",
