@@ -1,4 +1,4 @@
-ghcr.io/serameza/memento-mcp:1.2.3 sha256:0734f7f0a68bf7833b5611ff5071f39a77a2d6596bc53a9107ecbd532ef2f136
-ghcr.io/serameza/memento:1.2.3 sha256:fbaa14ae2ada6cd22053d3fd940d27fd546038d668ddbe1aae8a4f4c225c1d5b
+ghcr.io/serameza/memento-mcp:1.3.0 sha256:5f402bdb3f8d7bd143d2c761794be8d5e4edf2ac6fbe0b9922506b48b940a72a
+ghcr.io/serameza/memento:1.3.0 sha256:6a5aa9d0e6e3970b2876d14a8fc54bca17894bc9776cf3fe750cdbf371d5834e
 pgvector/pgvector:pg16 sha256:e838cd233b5941791bc946b55c6bfc7daa2eaab344941e33345e734908a940d5
 redis:7-alpine sha256:e4ee3e03ce8f75471f40937a7c6b2b0e500390b6812fcdf5cb32c01295ded446

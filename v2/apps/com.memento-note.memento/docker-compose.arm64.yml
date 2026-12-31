@@ -45,7 +45,7 @@ services:
       - /DATA/AppData/memento/redis:/data
 
   app:
-    image: ghcr.io/serameza/memento:1.2.3@sha256:28f2cc209d580613696d37ac02d1f44b8233f30954ee08e72cc1d0c5fea03940
+    image: ghcr.io/serameza/memento:1.3.0@sha256:2d690dd82211e1cd9ff22df1d195b82b8141a84979fd78adaf6ce865829e7b4e
     restart: unless-stopped
     networks:
       - memento
@@ -80,7 +80,7 @@ services:
 
   # Lets Claude, Cursor and other assistants work with your notes, at <your address>/mcp.
   mcp:
-    image: ghcr.io/serameza/memento-mcp:1.2.3@sha256:7742d6d65af38aea0d2393258dd4ff7fd340981b27072abf354bfc22d899f85d
+    image: ghcr.io/serameza/memento-mcp:1.3.0@sha256:b76c5732acba48335a93984b29e68a2854b107571254da85240abedd31ffb07c
     restart: unless-stopped
     networks:
       - memento
@@ -109,7 +109,7 @@ x-casaos:
   index: /
   port_map: '3080'
   scheme: http
-  version: '1.2.3'
+  version: '1.3.0'
   icon: https://raw.githubusercontent.com/serameza/memento/casaos/v2/apps/com.memento-note.memento/assets/icon.png
   title:
     en_US: Memento
