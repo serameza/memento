@@ -48,7 +48,7 @@ Von oben nach unten enthält die Seitenleiste:
 - **Tagebuch:** eine Notiz pro Tag.
 - **Mit mir geteilt:** Notizen, die andere mit Ihnen geteilt haben. Der Eintrag erscheint, sobald jemand eine Notiz mit Ihnen teilt.
 - **Wiederholen:** die Karten, die Sie heute durchgehen sollten.
-- **Vier kleine Symbole:** Agenten, Verbindungen, Assistent und Labs.
+- **Agenten · Verbindungen · Assistent · Labs**
 - **Angeheftet · Zuletzt geöffnet:** die Notizen, die Sie griffbereit halten, und die, die Sie zuletzt geöffnet haben.
 - **Notizbücher:** Ihre Notizbücher, deren Unternotizbücher und deren Notizen.
 - **Ganz unten:** Ihr Konto, das Archiv, der Papierkorb, dieses Handbuch und die Einstellungen.

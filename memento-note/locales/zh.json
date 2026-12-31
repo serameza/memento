@@ -4302,7 +4302,9 @@
     "close": "关闭标签页",
     "closeNamed": "关闭标签页“{title}”",
     "closeOthers": "关闭其他标签页",
-    "unavailable": "此笔记已无法访问"
+    "unavailable": "此笔记已无法访问",
+    "open": "已打开",
+    "openHint": "已在标签页中打开"
   },
   "sidebarNav": {
     "pinned": "已置顶",

@@ -4311,7 +4311,9 @@
     "close": "Tabblad sluiten",
     "closeNamed": "Tabblad ‘{title}’ sluiten",
     "closeOthers": "Andere tabbladen sluiten",
-    "unavailable": "Deze notitie is niet meer beschikbaar"
+    "unavailable": "Deze notitie is niet meer beschikbaar",
+    "open": "Geopend",
+    "openHint": "Geopend in een tabblad"
   },
   "sidebarNav": {
     "pinned": "Vastgezet",

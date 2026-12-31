@@ -4,7 +4,7 @@ _Nécessite l’IA._ Posez une question à vos notes, améliorez un texte ou tra
 
 ## Demander à vos notes
 
-Cliquez sur l’icône d’étincelle dans la barre latérale, ou appuyez sur <kbd>Ctrl</kbd> <kbd>J</kbd>. Tapez une question : Memento cherche les notes qui y répondent et les nomme dans sa réponse.
+Cliquez sur **Assistant** dans la barre latérale, ou appuyez sur <kbd>Ctrl</kbd> <kbd>J</kbd>. Tapez une question : Memento cherche les notes qui y répondent et les nomme dans sa réponse.
 
 <p>
   <img src="../../../public/help/assistant-answer.webp" width="430" alt="Une réponse tirée des notes" title="Deux devis comparés, à partir de trois notes différentes.">

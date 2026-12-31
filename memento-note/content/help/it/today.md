@@ -11,8 +11,8 @@ Ciò che conta oggi, e un posto dove annotare un'idea.
 - **Un riepilogo della giornata:** il prossimo promemoria, le note da smistare, le carte da ripassare.
 - **Annota un’idea:** il testo va nella posta in arrivo.
 - **Chiedi alle tue note:** apre l'[assistente](./assistant.md).
-- **Da smistare:** le ultime note della posta in arrivo.
 - **Continua:** le note su cui stavi lavorando.
+- **Da smistare:** le ultime note della posta in arrivo.
 
 ## Scegliere i blocchi
 

@@ -29,7 +29,7 @@ Beim Zusammenführen sehen Sie immer zuerst das Ergebnis. Sie entscheiden, ob di
 
 ## Die Karte Ihrer Notizen
 
-Das Symbol **Verbindungen** in der Seitenleiste öffnet die Karte. Memento gruppiert Ihre Notizen nach Themen und gibt jedem Thema einen Namen. Sie brauchen mindestens 10 Notizen.
+**Verbindungen** in der Seitenleiste öffnet die Karte. Memento gruppiert Ihre Notizen nach Themen und gibt jedem Thema einen Namen. Sie brauchen mindestens 10 Notizen.
 
 <p>
   <img src="../../../public/help/insights.webp" width="720" alt="Die Karte der Themen" title="Jeder Kreis ist ein Thema, jeder Punkt eine Notiz. Klicken Sie auf ein Thema, um rechts seine Notizen zu sehen.">

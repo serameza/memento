@@ -29,7 +29,7 @@ La fusion vous montre toujours le résultat d’abord. Vous choisissez si les no
 
 ## La carte de vos notes
 
-L’icône **Connexions**, dans la barre latérale, ouvre la carte. Memento regroupe vos notes par thème et donne un nom à chaque thème. Il faut au moins 10 notes.
+**Connexions**, dans la barre latérale, ouvre la carte. Memento regroupe vos notes par thème et donne un nom à chaque thème. Il faut au moins 10 notes.
 
 <p>
   <img src="../../../public/help/insights.webp" width="720" alt="La carte des thèmes" title="Chaque cercle est un thème, chaque point est une note. Cliquez sur un thème pour voir ses notes à droite.">

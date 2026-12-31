@@ -12,7 +12,7 @@ Você não precisa salvar nada manualmente: o Memento guarda o que você digita 
 
 ## Manter várias notas abertas
 
-No computador, cada nota que você abre mantém a sua aba acima do texto. Um clique basta para passar de uma nota a outra.
+No computador, cada nota que você abre mantém a sua aba acima do texto. Um clique basta para passar de uma nota a outra. Na barra lateral e no caderno, um ponto verde indica as notas abertas.
 
 - Feche uma aba com o X ou com o botão do meio do mouse. A nota em si não é excluída.
 - Arraste uma aba para movê-la.

@@ -1,8 +1,11 @@
 'use client'
 
 import React, { useRef } from 'react'
-import { FileText } from 'lucide-react'
+import { FileText, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useLanguage } from '@/lib/i18n'
+import { closeNoteTab, useOpenNoteIds } from '@/lib/navigation/note-tabs'
+import { OpenNoteMark } from '@/components/open-note-mark'
 import { HUE_TINT_CLASS, hueVars } from './tree-metrics'
 
 /** Custom drag type carried by note rows; notebook rows and the inbox accept it. */
@@ -64,9 +67,21 @@ export function SidebarNoteRow({
   onOpen,
   onMenu,
 }: SidebarNoteRowProps) {
+  const { t } = useLanguage()
   const rowRef = useRef<HTMLDivElement>(null)
   const isTree = variant === 'tree'
-  const Action = action?.icon
+  // Open in a tab but not on screen: the note on screen already has its tinted row.
+  const inTab = useOpenNoteIds().has(note.id) && !isOpen
+  const closeTab: RowAction | undefined =
+    isTree && inTab
+      ? {
+          icon: X,
+          label: t('noteTabs.closeNamed', { title: note.title }),
+          onClick: () => closeNoteTab(note.id),
+        }
+      : undefined
+  const rowAction = action ?? closeTab
+  const Action = rowAction?.icon
 
   return (
     <div
@@ -107,7 +122,13 @@ export function SidebarNoteRow({
         }}
         aria-current={isOpen ? 'page' : undefined}
         title={note.title}
-        aria-label={displayTitle && displayTitle !== note.title ? note.title : undefined}
+        aria-label={
+          displayTitle && displayTitle !== note.title
+            ? inTab
+              ? `${note.title}, ${t('noteTabs.openHint')}`
+              : note.title
+            : undefined
+        }
         data-group-id={isTree ? groupId : undefined}
         data-tree-item={isTree ? 'note' : undefined}
         data-parent-id={isTree ? (note.notebookId ?? undefined) : undefined}
@@ -116,7 +137,9 @@ export function SidebarNoteRow({
           isTree ? 'gap-1.5' : 'gap-3',
           isOpen
             ? 'font-medium text-foreground'
-            : 'text-muted-foreground group-hover:text-foreground',
+            : inTab
+              ? 'text-foreground'
+              : 'text-muted-foreground group-hover:text-foreground',
         )}
       >
         {isTree ? (
@@ -132,20 +155,24 @@ export function SidebarNoteRow({
           />
         )}
         <span className="truncate">{displayTitle ?? note.title}</span>
+        {inTab && <OpenNoteMark noteId={note.id} className={isTree ? 'ms-0.5' : '-ms-1'} />}
       </button>
-      {action && Action && (
+      {rowAction && Action && (
         <button
           type="button"
           onClick={(e) => {
             e.stopPropagation()
-            action.onClick()
+            rowAction.onClick()
           }}
           className={cn(
             actionClass,
-            'ms-1 hidden group-hover:flex group-focus-within:flex max-md:flex',
+            'ms-1 hidden group-hover:flex group-focus-within:flex',
+            // A phone has no hover, and no tabs to close.
+            action && 'max-md:flex',
+            !action && 'max-md:!hidden',
           )}
-          title={action.label}
-          aria-label={action.label}
+          title={rowAction.label}
+          aria-label={rowAction.label}
         >
           <Action size={12} />
         </button>

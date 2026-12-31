@@ -12,7 +12,7 @@ There is nothing to save by hand: Memento keeps what you type as you go. The wor
 
 ## Keep several notes open
 
-On a computer, every note you open keeps its tab above the text. One click takes you from one note to another.
+On a computer, every note you open keeps its tab above the text. One click takes you from one note to another. In the sidebar and in the notebook, a green dot marks the notes that are open.
 
 - Close a tab with its cross or a middle click. The note itself is not deleted.
 - Drag a tab to move it.

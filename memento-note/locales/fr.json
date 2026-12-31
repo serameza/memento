@@ -4324,7 +4324,9 @@
     "close": "Fermer l'onglet",
     "closeNamed": "Fermer l'onglet « {title} »",
     "closeOthers": "Fermer les autres onglets",
-    "unavailable": "Cette note n'est plus accessible"
+    "unavailable": "Cette note n'est plus accessible",
+    "open": "Ouverte",
+    "openHint": "Ouverte dans un onglet"
   },
   "sidebarNav": {
     "pinned": "Épinglées",

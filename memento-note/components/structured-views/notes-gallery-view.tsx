@@ -6,6 +6,7 @@ import type { NotebookSchemaPayload, NotePropertyValues } from '@/lib/structured
 import { formatPropertyDisplay } from '@/lib/structured-views/property-utils'
 import { getNoteDisplayTitle, getNoteFeedImage } from '@/lib/note-preview'
 import { useLanguage } from '@/lib/i18n'
+import { OpenNoteMark } from '@/components/open-note-mark'
 import { sanitizeIllustrationSvg } from '@/lib/sanitize-content'
 
 type NotesGalleryViewProps = {
@@ -103,6 +104,7 @@ function GalleryCard({
         <h3 className="font-reading text-[15px] font-medium line-clamp-2 group-hover:text-brand-accent transition-colors">
           {title}
         </h3>
+        <OpenNoteMark noteId={note.id} withLabel />
         {!hover && previewProps.length > 0 && (
           <div className="space-y-1">
             {previewProps.map((p) => (

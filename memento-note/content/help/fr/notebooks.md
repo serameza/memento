@@ -37,7 +37,7 @@ C’est la vue par défaut. Chaque note affiche son titre, ses premières lignes
 
 ## La liste, sans vignettes
 
-Cliquez sur le deuxième des deux petits boutons au-dessus de la liste pour passer à la liste **compacte** : une ligne par note, sans image. C’est pratique pour un long carnet.
+Cliquez sur le bouton avec des lignes, dans la barre au-dessus de la liste, pour passer à la liste **compacte** : une ligne par note, sans image. C’est pratique pour un long carnet.
 
 <p>
   <img src="../../../public/help/list-compact.webp" width="720" alt="Le même genre de liste, en version compacte" title="La liste compacte : une ligne par note.">

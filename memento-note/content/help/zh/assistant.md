@@ -4,7 +4,7 @@ _需要 AI。_ 向你的笔记提问，改进一段文字，或把一条笔记�
 
 ## 向笔记提问
 
-点击侧边栏中的星光图标，或按 <kbd>Ctrl</kbd> <kbd>J</kbd>。输入一个问题：Memento 会查找能回答问题的笔记，并在回答中列出它们的名称。
+点击侧边栏中的**助手**，或按 <kbd>Ctrl</kbd> <kbd>J</kbd>。输入一个问题：Memento 会查找能回答问题的笔记，并在回答中列出它们的名称。
 
 <p>
   <img src="../../../public/help/assistant-answer.webp" width="430" alt="根据笔记得出的回答" title="比较两份报价，内容来自三条不同的笔记。">

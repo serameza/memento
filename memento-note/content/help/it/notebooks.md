@@ -37,7 +37,7 @@ Le note con titoli che iniziano con le stesse parole sono riunite sotto un solo 
 
 ## L'elenco, senza miniature
 
-Fai clic sul secondo dei due piccoli pulsanti sopra l'elenco per passare all'elenco **compatto**: una riga per nota, nessuna immagine. È pratico per un quaderno lungo.
+Fai clic sul pulsante con le linee, nella barra sopra l'elenco, per passare all'elenco **compatto**: una riga per nota, nessuna immagine. È pratico per un quaderno lungo.
 
 <p>
   <img src="../../../public/help/list-compact.webp" width="720" alt="Lo stesso tipo di elenco, compatto" title="L'elenco compatto: una riga per nota.">

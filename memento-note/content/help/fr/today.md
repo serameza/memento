@@ -11,8 +11,8 @@ Ce qui compte aujourd’hui, et un endroit où noter une idée.
 - **Un résumé de la journée :** le prochain rappel, les notes à trier, les cartes à réviser.
 - **Notez une idée :** le texte va dans la boîte de réception.
 - **Demandez à vos notes :** ouvre l’[assistant](./assistant.md).
-- **À trier :** les notes les plus récentes de la boîte de réception.
 - **Reprendre ici :** les notes sur lesquelles vous travailliez.
+- **À trier :** les notes les plus récentes de la boîte de réception.
 
 ## Choisir vos blocs
 

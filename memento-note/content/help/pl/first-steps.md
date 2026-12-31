@@ -48,7 +48,7 @@ Na pasku bocznym znajdują się, od góry do dołu:
 - **Dziennik:** jedna notatka na każdy dzień.
 - **Udostępniono mi:** notatki, które udostępniły Ci inne osoby. Pojawia się, gdy ktoś udostępni Ci pierwszą notatkę.
 - **Powtarzaj:** fiszki do przejrzenia dzisiaj.
-- **Cztery małe ikony:** Agenci, Powiązania, Asystent i Labs.
+- **Agenci · Powiązania · Asystent · Labs**
 - **Przypięte · Ostatnie:** notatki, które chcesz mieć pod ręką, i te ostatnio otwarte.
 - **Notatniki:** Twoje notatniki, ich podnotatniki i notatki.
 - **Na dole:** Twoje konto, archiwum, kosz, ten przewodnik i ustawienia.

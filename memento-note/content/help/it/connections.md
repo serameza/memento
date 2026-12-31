@@ -29,7 +29,7 @@ Prima di unire due note, Memento ti mostra sempre il risultato. Scegli tu se arc
 
 ## La mappa delle tue note
 
-L'icona **Connessioni**, nella barra laterale, apre la mappa. Memento raggruppa le tue note per tema e dà un nome a ogni tema. Servono almeno 10 note.
+**Connessioni**, nella barra laterale, apre la mappa. Memento raggruppa le tue note per tema e dà un nome a ogni tema. Servono almeno 10 note.
 
 <p>
   <img src="../../../public/help/insights.webp" width="720" alt="La mappa dei temi" title="Ogni cerchio è un tema, ogni punto è una nota. Fai clic su un tema per vedere le sue note a destra.">

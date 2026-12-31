@@ -37,7 +37,7 @@ Esta é a visualização padrão. Cada nota mostra o título, as primeiras linha
 
 ## A lista, sem miniaturas
 
-Clique no segundo dos dois botões pequenos acima da lista para passar à lista **compacta**: uma linha por nota, sem imagem. É prática para um caderno longo.
+Clique no botão com linhas, na barra acima da lista, para passar à lista **compacta**: uma linha por nota, sem imagem. É prática para um caderno longo.
 
 <p>
   <img src="../../../public/help/list-compact.webp" width="720" alt="O mesmo tipo de lista, compacta" title="A lista compacta: uma linha por nota.">

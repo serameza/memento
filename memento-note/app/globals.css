@@ -267,6 +267,7 @@ html.font-system body {
   --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
+  --color-open-mark: var(--open-mark);
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
   --color-accent-foreground: var(--accent-foreground);
@@ -322,6 +323,8 @@ html.font-system body {
   /* State colours: ≥ 4.5:1 on every surface, text on fills ≥ 4.5:1. */
   --success: #276b4a;
   --success-foreground: #ffffff;
+  /* Dot of a note open in a tab: ≥ 3:1 on the sidebar and on the canvas. */
+  --open-mark: #2a9057;
   --warning: #8a5006;
   --warning-foreground: #ffffff;
   --border: #ddd8cc;
@@ -390,6 +393,7 @@ html.dark {
   --destructive-foreground: #1a1714;
   --success: #7ccb9f;
   --success-foreground: #1a1714;
+  --open-mark: #5cc489;
   --warning: #f5b14c;
   --warning-foreground: #1a1714;
   --border: #3a3631;
@@ -713,6 +717,23 @@ html.font-system * {
 /* But allow interaction with the toast itself (buttons, close, etc) */
 [data-sonner-toast] {
   pointer-events: auto !important;
+}
+
+/* A message with two buttons: the text keeps the full width, the buttons go under it. In one row,
+   they left the text a few pixels, one letter per line. */
+[data-sonner-toast][data-styled='true']:has([data-cancel]) {
+  flex-wrap: wrap;
+  row-gap: 12px;
+}
+[data-sonner-toast][data-styled='true']:has([data-cancel]) [data-content] {
+  flex: 1 1 calc(100% - 32px);
+  min-width: 0;
+}
+[data-sonner-toast][data-styled='true']:has([data-cancel]) [data-button] {
+  flex: 1 1 auto;
+  justify-content: center;
+  height: 32px;
+  margin: 0;
 }
 
 /* Also ensure any overlay or background doesn't block */

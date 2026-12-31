@@ -29,7 +29,7 @@ Bij het samenvoegen zie je altijd eerst het resultaat. Jij kiest of de oorspronk
 
 ## De kaart van je notities
 
-Het pictogram **Verbanden** in de zijbalk opent de kaart. Memento groepeert je notities per thema en geeft elk thema een naam. Je hebt minstens 10 notities nodig.
+**Verbanden** in de zijbalk opent de kaart. Memento groepeert je notities per thema en geeft elk thema een naam. Je hebt minstens 10 notities nodig.
 
 <p>
   <img src="../../../public/help/insights.webp" width="720" alt="De kaart met de thema's" title="Elke cirkel is een thema, elke stip is een notitie. Klik op een thema om rechts de notities ervan te zien.">

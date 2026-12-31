@@ -781,6 +781,8 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
       (editor: any) => {
         if (htmlDebounceRef.current) clearTimeout(htmlDebounceRef.current)
         htmlDebounceRef.current = setTimeout(() => {
+          // The note was left in the meantime: its text was already saved on the way out.
+          if (editor.isDestroyed) return
           emitContentChange(editor.getHTML())
         }, 400)
       },

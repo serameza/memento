@@ -11,8 +11,8 @@ Was heute wichtig ist, und ein Platz, um eine Idee zu notieren.
 - **Eine Zusammenfassung des Tages:** die nächste Erinnerung, die Notizen zum Einsortieren, die Karten zum Wiederholen.
 - **Notieren Sie eine Idee:** Der Text kommt in den Posteingang.
 - **Fragen Sie Ihre Notizen:** öffnet den [Assistenten](./assistant.md).
-- **Zu sortieren:** die neuesten Notizen im Posteingang.
 - **Fortfahren:** die Notizen, an denen Sie gearbeitet haben.
+- **Zu sortieren:** die neuesten Notizen im Posteingang.
 
 ## Ihre Blöcke auswählen
 

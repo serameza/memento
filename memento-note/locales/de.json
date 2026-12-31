@@ -4311,7 +4311,9 @@
     "close": "Tab schließen",
     "closeNamed": "Tab „{title}“ schließen",
     "closeOthers": "Andere Tabs schließen",
-    "unavailable": "Diese Notiz ist nicht mehr verfügbar"
+    "unavailable": "Diese Notiz ist nicht mehr verfügbar",
+    "open": "Geöffnet",
+    "openHint": "In einem Tab geöffnet"
   },
   "sidebarNav": {
     "pinned": "Angeheftet",

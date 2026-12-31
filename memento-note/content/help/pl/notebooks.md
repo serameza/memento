@@ -37,7 +37,7 @@ To widok domyślny. Każda notatka pokazuje swój tytuł, pierwsze wiersze, etyk
 
 ## Lista bez miniatur
 
-Kliknij drugi z dwóch małych przycisków nad listą, aby przejść do listy **zwartej**: jeden wiersz na notatkę, bez obrazu. Przydaje się w długim notatniku.
+Kliknij przycisk z liniami na pasku nad listą, aby przejść do listy **zwartej**: jeden wiersz na notatkę, bez obrazu. Przydaje się w długim notatniku.
 
 <p>
   <img src="../../../public/help/list-compact.webp" width="720" alt="Taka sama lista w wersji zwartej" title="Lista zwarta: jeden wiersz na notatkę.">

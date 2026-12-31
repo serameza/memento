@@ -4,7 +4,7 @@ _Richiede l'IA._ Fai una domanda alle tue note, migliora un testo o trasforma un
 
 ## Fare domande alle tue note
 
-Fai clic sull'icona a forma di scintilla nella barra laterale, oppure premi <kbd>Ctrl</kbd> <kbd>J</kbd>. Scrivi una domanda: Memento cerca le note che contengono la risposta e le cita quando ti risponde.
+Fai clic su **Assistente** nella barra laterale, oppure premi <kbd>Ctrl</kbd> <kbd>J</kbd>. Scrivi una domanda: Memento cerca le note che contengono la risposta e le cita quando ti risponde.
 
 <p>
   <img src="../../../public/help/assistant-answer.webp" width="430" alt="Una risposta tratta dalle note" title="Due preventivi confrontati, a partire da tre note diverse.">

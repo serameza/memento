@@ -11,8 +11,8 @@ Lo importante de hoy y un lugar para anotar una idea.
 - **Un resumen del día:** el próximo recordatorio, las notas por ordenar, las tarjetas por repasar.
 - **Anota una idea:** el texto va a la bandeja de entrada.
 - **Pregunta a tus notas:** abre el [asistente](./assistant.md).
-- **Por ordenar:** las últimas notas de la bandeja de entrada.
 - **Continuar:** las notas en las que estabas trabajando.
+- **Por ordenar:** las últimas notas de la bandeja de entrada.
 
 ## Elegir tus bloques
 

@@ -4302,7 +4302,9 @@
     "close": "タブを閉じる",
     "closeNamed": "「{title}」のタブを閉じる",
     "closeOthers": "他のタブを閉じる",
-    "unavailable": "このノートは利用できなくなりました"
+    "unavailable": "このノートは利用できなくなりました",
+    "open": "開いています",
+    "openHint": "タブで開いています"
   },
   "sidebarNav": {
     "pinned": "ピン留め",

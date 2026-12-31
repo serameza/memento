@@ -29,7 +29,7 @@ Przy łączeniu notatek zawsze najpierw widzisz wynik. To Ty decydujesz, czy ory
 
 ## Mapa Twoich notatek
 
-Ikona **Powiązania** na pasku bocznym otwiera mapę. Memento grupuje Twoje notatki według motywów i nadaje każdemu motywowi nazwę. Potrzebujesz co najmniej 10 notatek.
+Pozycja **Powiązania** na pasku bocznym otwiera mapę. Memento grupuje Twoje notatki według motywów i nadaje każdemu motywowi nazwę. Potrzebujesz co najmniej 10 notatek.
 
 <p>
   <img src="../../../public/help/insights.webp" width="720" alt="Mapa motywów" title="Każde koło to motyw, każda kropka to notatka. Kliknij motyw, aby zobaczyć po prawej jego notatki.">

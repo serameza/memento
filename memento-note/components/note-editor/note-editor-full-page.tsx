@@ -75,7 +75,17 @@ export function NoteEditorFullPage({ onClose }: NoteEditorFullPageProps) {
   const [comparisonSimilarity, setComparisonSimilarity] = useState<number | undefined>()
   const scrollRootRef = useRef<HTMLDivElement>(null)
   const articleRef = useRef<HTMLElement>(null)
-  const { placement: echoPlacement, articleShift } = useEchoPlacement(scrollRootRef, articleRef)
+  const { placement: measuredPlacement, articleShift } = useEchoPlacement(scrollRootRef, articleRef)
+  // The text stays centred: it moves aside only for a note that opens with connections to show.
+  // One found later, while writing, goes to the corner so the text never jumps.
+  const [marginNoteId, setMarginNoteId] = useState<string | null>(null)
+  const hasEchoConnections = (echoConnections?.length ?? 0) > 0
+  const savedThisSession = state.lastSavedAt !== null
+  useEffect(() => {
+    if (hasEchoConnections && !savedThisSession) setMarginNoteId(note.id)
+  }, [hasEchoConnections, savedThisSession, note.id])
+  const echoPlacement =
+    measuredPlacement === 'margin' && marginNoteId !== note.id ? 'corner' : measuredPlacement
   // Memory Echo is on screen whatever the inspector shows, except when it already lists the
   // related notes ("Connexions" tab): never hidden for good by a panel left open.
   // Labels and attached files of a shared note belong to its owner.

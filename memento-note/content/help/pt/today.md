@@ -11,8 +11,8 @@ O que importa hoje e um lugar para anotar uma ideia.
 - **Um resumo do dia:** o próximo lembrete, as notas por arrumar, os cartões para rever.
 - **Anote uma ideia:** o texto vai para a caixa de entrada.
 - **Pergunte às suas notas:** abre o [assistente](./assistant.md).
-- **Por arrumar:** as notas mais recentes da caixa de entrada.
 - **Continuar:** as notas em que você estava trabalhando.
+- **Por arrumar:** as notas mais recentes da caixa de entrada.
 
 ## Escolher seus blocos
 

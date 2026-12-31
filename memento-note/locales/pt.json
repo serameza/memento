@@ -4311,7 +4311,9 @@
     "close": "Fechar aba",
     "closeNamed": "Fechar a aba “{title}”",
     "closeOthers": "Fechar as outras abas",
-    "unavailable": "Esta nota não está mais disponível"
+    "unavailable": "Esta nota não está mais disponível",
+    "open": "Aberta",
+    "openHint": "Aberta em uma aba"
   },
   "sidebarNav": {
     "pinned": "Fixadas",

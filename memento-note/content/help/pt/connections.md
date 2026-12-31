@@ -29,7 +29,7 @@ A mesclagem sempre mostra o resultado antes. Você escolhe se as notas originais
 
 ## O mapa das suas notas
 
-O ícone **Conexões**, na barra lateral, abre o mapa. O Memento agrupa suas notas por tema e dá um nome a cada tema. Você precisa de pelo menos 10 notas.
+**Conexões**, na barra lateral, abre o mapa. O Memento agrupa suas notas por tema e dá um nome a cada tema. Você precisa de pelo menos 10 notas.
 
 <p>
   <img src="../../../public/help/insights.webp" width="720" alt="O mapa dos temas" title="Cada círculo é um tema, cada ponto é uma nota. Clique em um tema para ver as notas dele à direita.">

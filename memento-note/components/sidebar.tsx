@@ -73,6 +73,8 @@ import { performSignOut } from '@/lib/auth-client'
 import { isDashboardHomeRoute } from '@/lib/dashboard/home-route'
 import { getNotebookHue } from '@/lib/theme/notebook-colors'
 import { openAssistant } from '@/lib/ai/assistant-availability'
+import { saveBeforeLeavingNote } from '@/lib/navigation/leave-note'
+import { useOpenNoteIds } from '@/lib/navigation/note-tabs'
 import { NOTE_NAV_INDEX_KEY, useNoteNavIndex } from '@/lib/navigation/use-note-nav-index'
 import { setNoteListsOwner } from '@/lib/navigation/note-list-store'
 import { NOTE_DRAG_MIME, SidebarNoteRow, isNoteDrag } from '@/components/sidebar/note-row'
@@ -150,7 +152,12 @@ function RowCount({ value, className }: { value: number; className?: string }) {
 
 type NavRowProps = {
   icon: React.ComponentType<{ size?: number; className?: string; 'aria-hidden'?: boolean }>
+  iconClassName?: string
   label: string
+  /** Keyboard shortcut, shown at the end of the row on hover and keyboard focus. */
+  shortcut?: string
+  /** Set on a row that opens and closes the rows under it. */
+  expanded?: boolean
   isActive: boolean
   href?: string
   onClick?: () => void
@@ -163,7 +170,10 @@ type NavRowProps = {
 
 function NavRow({
   icon: Icon,
+  iconClassName,
   label,
+  shortcut,
+  expanded,
   isActive,
   href,
   onClick,
@@ -197,7 +207,7 @@ function NavRow({
   const className = cn(
     'group flex w-full items-center gap-2.5 rounded-lg text-start text-[13px] transition-colors duration-150',
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-    sub ? 'h-7 ps-[34px] pe-2.5 max-md:h-10' : 'h-7 px-2.5 max-md:h-11',
+    sub ? 'h-7 ps-[34px] pe-2.5 max-md:h-10' : 'h-7 pe-3 ps-2.5 max-md:h-11',
     isActive
       ? 'bg-shell-active font-medium text-foreground'
       : 'text-muted-foreground hover:bg-shell-hover hover:text-foreground',
@@ -212,10 +222,26 @@ function NavRow({
           className={cn(
             'shrink-0',
             isActive ? 'text-primary' : 'text-muted-foreground group-hover:text-foreground',
+            iconClassName,
           )}
         />
       )}
       <span className="min-w-0 flex-1 truncate">{label}</span>
+      {shortcut && (
+        <kbd className="shrink-0 font-mono text-xs opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none max-md:hidden">
+          {shortcut}
+        </kbd>
+      )}
+      {expanded !== undefined && (
+        <ChevronRight
+          size={12}
+          aria-hidden
+          className={cn(
+            'shrink-0 transition-transform duration-150 motion-reduce:transition-none rtl:-scale-x-100',
+            expanded && 'rotate-90 rtl:-rotate-90',
+          )}
+        />
+      )}
       {count !== undefined && (
         <span aria-label={countLabel}>
           <RowCount value={count} />
@@ -241,72 +267,12 @@ function NavRow({
       type="button"
       onClick={onClick}
       aria-current={isActive ? 'page' : undefined}
+      aria-expanded={expanded}
       className={className}
       {...dropProps}
     >
       {content}
     </button>
-  )
-}
-
-/** One tool of the icon row (Agents, Connexions, Assistant, Labs): its name shows in the tooltip. */
-function ToolIcon({
-  icon: Icon,
-  iconClassName,
-  label,
-  shortcut,
-  href,
-  onClick,
-  isActive = false,
-  expanded,
-}: {
-  icon: React.ComponentType<{ size?: number; className?: string; 'aria-hidden'?: boolean }>
-  iconClassName?: string
-  label: string
-  shortcut?: string
-  href?: string
-  onClick?: () => void
-  isActive?: boolean
-  expanded?: boolean
-}) {
-  const className = cn(
-    'flex h-7 w-8 items-center justify-center rounded-lg transition-colors duration-150 max-md:h-11 max-md:w-11',
-    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-    isActive
-      ? 'bg-shell-active text-foreground'
-      : 'text-muted-foreground hover:bg-shell-hover hover:text-foreground',
-  )
-  const icon = <Icon size={16} aria-hidden className={cn('shrink-0', iconClassName)} />
-  return (
-    <Tooltip delayDuration={300}>
-      <TooltipTrigger asChild>
-        {href ? (
-          <Link
-            href={href}
-            onClick={onClick}
-            aria-label={label}
-            aria-current={isActive ? 'page' : undefined}
-            className={className}
-          >
-            {icon}
-          </Link>
-        ) : (
-          <button
-            type="button"
-            onClick={onClick}
-            aria-label={label}
-            aria-expanded={expanded}
-            className={className}
-          >
-            {icon}
-          </button>
-        )}
-      </TooltipTrigger>
-      <TooltipContent side="bottom">
-        {label}
-        {shortcut && <kbd className="ms-2 font-mono text-xs opacity-70">{shortcut}</kbd>}
-      </TooltipContent>
-    </Tooltip>
   )
 }
 
@@ -847,6 +813,7 @@ export function Sidebar({
 
   const currentNotebookId = searchParams.get('notebook')
   const openNoteId = searchParams.get('openNote')
+  const tabNoteIds = useOpenNoteIds()
   const newNoteHref = useNewNoteHref()
 
   // Which notebooks are unfolded survives a reload. (Declared persist-then-load: the first run
@@ -1057,7 +1024,9 @@ export function Sidebar({
     onCountsChange: refreshCounts,
   })
 
-  const handleCarnetClick = (notebookId: string) => {
+  const handleCarnetClick = async (notebookId: string) => {
+    // An open note is saved first; if that fails, the user stays on it.
+    if (!(await saveBeforeLeavingNote())) return
     const params = new URLSearchParams()
     params.set('notebook', notebookId)
     params.set('forceList', '1')
@@ -1206,6 +1175,21 @@ export function Sidebar({
     })
   }, [openGroupId, groupsLoaded, setCollapsedGroups])
 
+  // A notebook lists its first notes, plus the open ones further down: they are the ones looked for.
+  const entriesInTree = useCallback(
+    (entries: TreeEntry<(typeof navNotes)[number]>[]) => {
+      const isOpenNote = (id: string) => id === openNoteId || tabNoteIds.has(id)
+      return entries.filter(
+        (entry, index) =>
+          index < TREE_NOTE_LIMIT ||
+          (entry.kind === 'group'
+            ? entry.members.some((m) => isOpenNote(m.note.id))
+            : isOpenNote(entry.note.id)),
+      )
+    },
+    [openNoteId, tabNoteIds],
+  )
+
   // Notes on screen in the unfolded tree: "Recent" leaves them out, so a note is not listed
   // twice (or three times, with "Pinned") in the sidebar.
   const treeVisibleNoteIds = useMemo(() => {
@@ -1224,7 +1208,7 @@ export function Sidebar({
     for (const nb of orderedNotebooks) {
       if (!isOpen(nb.id) || !ancestorsOpen(nb)) continue
       if (filteredNotebookIds && !filteredNotebookIds.has(nb.id)) continue
-      for (const entry of (notebookEntries.get(nb.id) ?? []).slice(0, TREE_NOTE_LIMIT)) {
+      for (const entry of entriesInTree(notebookEntries.get(nb.id) ?? [])) {
         if (entry.kind === 'note') ids.add(entry.note.id)
         else if (!collapsedGroups.has(`${nb.id}:${entry.key}`))
           for (const m of entry.members) ids.add(m.note.id)
@@ -1238,6 +1222,7 @@ export function Sidebar({
     filteredNotebookIds,
     notebookEntries,
     collapsedGroups,
+    entriesInTree,
   ])
 
   const toggleExpand = useCallback((id: string) => {
@@ -1367,7 +1352,7 @@ export function Sidebar({
         const notes = notebookNotes.get(notebook.id) || []
         // Groups count as one row each toward the limit; "Show more" counts the notes left out.
         const entries = notebookEntries.get(notebook.id) || []
-        const shownEntries = entries.slice(0, TREE_NOTE_LIMIT)
+        const shownEntries = entriesInTree(entries)
         const hiddenCount = notes.length - countEntryNotes(shownEntries)
         const isDragging = draggedId === notebook.id
         const children = childNotebooks.get(notebook.id) || []
@@ -1463,10 +1448,11 @@ export function Sidebar({
                 isActive={isActive}
                 noteCount={notebookTotals.get(notebook.id) ?? notes.length}
                 onCarnetClick={() => {
-                  if (currentNotebookId === notebook.id) {
+                  // Folds only from the notebook's own page: with a note open, the click goes back to it.
+                  if (currentNotebookId === notebook.id && !openNoteId) {
                     if (hasContent) toggleExpand(notebook.id)
                   } else {
-                    handleCarnetClick(notebook.id)
+                    void handleCarnetClick(notebook.id)
                   }
                 }}
                 onNewNote={() =>
@@ -1526,6 +1512,11 @@ export function Sidebar({
                         count={entry.members.length}
                         expanded={groupExpanded}
                         holdsOpenNote={holdsOpenNote}
+                        tabNoteId={
+                          entry.members.find(
+                            (m) => m.note.id !== openNoteId && tabNoteIds.has(m.note.id),
+                          )?.note.id
+                        }
                         indentPx={treeLabelStart(level)}
                         groupId={groupId}
                         notebookId={notebook.id}
@@ -1562,7 +1553,7 @@ export function Sidebar({
                 {hiddenCount > 0 && (
                   <button
                     type="button"
-                    onClick={() => handleCarnetClick(notebook.id)}
+                    onClick={() => void handleCarnetClick(notebook.id)}
                     data-tree-item="more"
                     data-parent-id={notebook.id}
                     className="flex h-[28px] w-full items-center rounded-lg pe-2 text-start text-[12.5px] text-muted-foreground transition-colors hover:bg-shell-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
@@ -1583,6 +1574,8 @@ export function Sidebar({
       filteredNotebookIds,
       currentNotebookId,
       openNoteId,
+      tabNoteIds,
+      entriesInTree,
       openNote,
       openMenu,
       moveNote,
@@ -1852,40 +1845,39 @@ export function Sidebar({
           />
         </nav>
 
-        {/* ── Less frequent tools: one row of icons (name in the tooltip) ── */}
-        <div className="mx-2 mt-1.5 shrink-0 border-t border-shell-guide pt-1.5">
-          <div className="flex items-center gap-0.5">
-            <ToolIcon
-              icon={Bot}
-              label={t('nav.agents')}
-              href="/agents"
-              isActive={pathname.startsWith('/agents')}
+        {/* ── Less frequent tools, with their names like the rest of the menu ── */}
+        <div className="mx-2 mt-1.5 shrink-0 space-y-px border-t border-shell-guide pt-1.5">
+          <NavRow
+            icon={Bot}
+            label={t('nav.agents')}
+            href="/agents"
+            isActive={pathname.startsWith('/agents')}
+          />
+          <NavRow
+            icon={Waypoints}
+            label={t('nav.insights')}
+            href="/insights"
+            isActive={pathname === '/insights'}
+          />
+          {/* Global assistant: chat with all the notes (also ⌘J / Ctrl J) */}
+          <NavRow
+            icon={Sparkles}
+            iconClassName="text-ai group-hover:text-ai"
+            label={t('shell.assistant')}
+            shortcut={assistantShortcut}
+            isActive={false}
+            onClick={() => openAssistant()}
+          />
+          {/* "Labs" (the name of the setting that shows them): Atelier and Brainstorm. */}
+          {showLabsLinks && (
+            <NavRow
+              icon={FlaskConical}
+              label={t('shell.labs')}
+              onClick={toggleLabs}
+              expanded={!labsFolded}
+              isActive={isLabsSection && labsFolded}
             />
-            <ToolIcon
-              icon={Waypoints}
-              label={t('nav.insights')}
-              href="/insights"
-              isActive={pathname === '/insights'}
-            />
-            {/* Global assistant: chat with all the notes (also ⌘J / Ctrl J) */}
-            <ToolIcon
-              icon={Sparkles}
-              iconClassName="text-ai"
-              label={t('shell.assistant')}
-              shortcut={assistantShortcut}
-              onClick={() => openAssistant()}
-            />
-            {/* "Labs" (the name of the setting that shows them): Atelier and Brainstorm. */}
-            {showLabsLinks && (
-              <ToolIcon
-                icon={FlaskConical}
-                label={t('shell.labs')}
-                onClick={toggleLabs}
-                expanded={!labsFolded}
-                isActive={(isLabsSection && labsFolded) || !labsFolded}
-              />
-            )}
-          </div>
+          )}
           {showLabsLinks && !labsFolded && (
             <div className="mt-0.5 space-y-px">
               <NavRow

@@ -12,7 +12,7 @@ No hay nada que guardar a mano: Memento conserva lo que escribes sobre la marcha
 
 ## Mantener varias notas abiertas
 
-En un ordenador, cada nota que abres conserva su pestaña encima del texto. Basta un clic para pasar de una nota a otra.
+En un ordenador, cada nota que abres conserva su pestaña encima del texto. Basta un clic para pasar de una nota a otra. En la barra lateral y en el cuaderno, un punto verde señala las notas abiertas.
 
 - Cierra una pestaña con su cruz o con el botón central del ratón. La nota en sí no se elimina.
 - Arrastra una pestaña para moverla.

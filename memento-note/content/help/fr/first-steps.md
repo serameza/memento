@@ -48,7 +48,7 @@ De haut en bas, la barre latérale contient :
 - **Journal :** une note par jour.
 - **Partagées avec moi :** les notes que d’autres personnes ont partagées avec vous. Cette ligne apparaît dès que quelqu’un en partage une.
 - **Révisions :** les cartes à revoir aujourd’hui.
-- **Quatre petites icônes :** Agents, Connexions, Assistant et Labs.
+- **Agents · Connexions · Assistant · Labs**
 - **Épinglées · Récents :** les notes que vous gardez sous la main et les dernières que vous avez ouvertes.
 - **Carnets :** vos carnets, leurs sous-carnets et leurs notes.
 - **En bas :** votre compte, les archives, la corbeille, ce guide et les paramètres.

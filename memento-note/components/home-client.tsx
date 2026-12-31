@@ -89,6 +89,7 @@ import {
   Trash2,
   Rows3,
   AlignJustify,
+  PanelRight,
   SlidersHorizontal,
   type LucideIcon,
 } from 'lucide-react'
@@ -329,8 +330,7 @@ function formatRelativeShort(timestamp: number, language: string): string {
 }
 
 /** Content width of the shared frame (1232 px minus the 56 px gutters on each side). */
-const NOTEBOOK_FRAME_MAX = 'max-w-[1120px]'
-const NOTEBOOK_FRAME_CLASS = cn('mx-auto w-full', NOTEBOOK_FRAME_MAX)
+const NOTEBOOK_FRAME_CLASS = 'mx-auto w-full max-w-[1120px]'
 
 export function HomeClient({
   initialNotes,
@@ -1337,20 +1337,12 @@ export function HomeClient({
       )
     }
   }
+  const showListDisplay = layoutMode === 'list' && !isLoading && sortedNotes.length > 0
   // Gallery: date sections only when the order is chronological.
   const groupByDate = sortOrder === 'newest' || sortOrder === 'oldest'
-  const { readingPane, density, setDensity } = useListPreferences()
-  // The header (tile, title, view tabs) keeps one width in every view: only the content widens,
-  // so switching views never moves the title or the tabs.
-  // Shared page template (components/view-header.tsx, M10): the header column sits on the left edge
-  // of the frame, like every other view; only the content of the gallery, table and reading pane widens.
-  const headerWidthClass = 'max-w-[820px]'
-  const contentFrameClass = cn(
-    'mx-auto w-full',
-    layoutMode === 'list' && readingPane ? 'max-w-[1280px]' : NOTEBOOK_FRAME_MAX,
-  )
-  const contentWidthClass =
-    layoutMode === 'list' ? (readingPane ? 'max-w-[1280px]' : 'max-w-[820px]') : 'max-w-[1120px]'
+  const { readingPane, density, setDensity, setReadingPane } = useListPreferences()
+  // One width for the whole page: the title, the toolbar and the content (list, gallery, table,
+  // reading pane) start and end on the same edges, so switching views never moves anything.
   // Day headings and the reading pane stick right under the sticky toolbar: expose its height.
   const listScrollRef = useRef<HTMLDivElement>(null)
   const toolbarStickyRef = useRef<HTMLDivElement>(null)
@@ -1539,7 +1531,7 @@ export function HomeClient({
             )}
           >
             <div className={NOTEBOOK_FRAME_CLASS}>
-              <div className={cn('w-full', headerWidthClass)}>
+              <div className="w-full">
                 {/* Notebook not loaded yet: keep the space, without a placeholder title */}
                 {notebookFilter && !currentNotebook ? (
                   <div aria-hidden className="-mt-7 md:-mt-9">
@@ -1605,7 +1597,8 @@ export function HomeClient({
                 >
                   <h1
                     className={cn(
-                      'min-w-0 break-words font-serif text-[44px] font-normal leading-[1.02] tracking-[-0.025em] text-foreground [overflow-wrap:anywhere] sm:text-[56px]',
+                      // As wide as its text: a Latin title stays on the start side in a right-to-left interface.
+                      'w-fit min-w-0 max-w-full break-words font-serif text-[44px] font-normal leading-[1.02] tracking-[-0.025em] text-foreground [overflow-wrap:anywhere] sm:text-[56px]',
                       currentNotebook && 'mt-4 md:mt-[18px]',
                     )}
                     dir="auto"
@@ -1690,7 +1683,7 @@ export function HomeClient({
             className="sticky top-0 z-20 mt-8 bg-background px-5 sm:px-8 md:mt-9 lg:px-14"
           >
             <div className={NOTEBOOK_FRAME_CLASS}>
-              <div className={cn('w-full', headerWidthClass)}>
+              <div className="w-full">
                 <div
                   role="toolbar"
                   aria-label={t('notebookView.toolbar')}
@@ -1833,6 +1826,42 @@ export function HomeClient({
                   )}
 
                   <div className="ms-auto flex shrink-0 items-center gap-1">
+                    {/* List display: density, reading pane (on phones, density is in the "View" sheet) */}
+                    {showListDisplay && (
+                      <div className="me-1 flex items-center gap-0.5 max-md:hidden">
+                        <Button
+                          variant="ghost"
+                          size="icon-sm"
+                          aria-pressed={density === 'compact'}
+                          title={t('notebookView.densityCompact')}
+                          aria-label={t('notebookView.densityCompact')}
+                          onClick={() =>
+                            setDensity(density === 'compact' ? 'comfortable' : 'compact')
+                          }
+                          className={cn(
+                            'size-8 text-body-ink',
+                            density === 'compact' && 'bg-accent text-foreground',
+                            readingPane && '@min-[1000px]/canvas:hidden',
+                          )}
+                        >
+                          <AlignJustify />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon-sm"
+                          aria-pressed={readingPane}
+                          title={t('notebookView.readingPane')}
+                          aria-label={t('notebookView.readingPane')}
+                          onClick={() => setReadingPane(!readingPane)}
+                          className={cn(
+                            'hidden size-8 text-body-ink @min-[1000px]/canvas:inline-flex',
+                            readingPane && 'bg-accent text-foreground',
+                          )}
+                        >
+                          <PanelRight />
+                        </Button>
+                      </div>
+                    )}
                     {availableTags.length > 0 && (
                       <Button
                         variant="ghost"
@@ -2163,7 +2192,7 @@ export function HomeClient({
 
           <div className="px-5 sm:px-8 lg:px-14">
             <div className={NOTEBOOK_FRAME_CLASS}>
-              <div className={cn('w-full', headerWidthClass)}>
+              <div className="w-full">
                 {/* Tag filters */}
                 {availableTags.length > 0 && (
                   <div
@@ -2272,8 +2301,8 @@ export function HomeClient({
           </div>
 
           <div className="flex-1 px-5 pb-16 pt-3 sm:px-8 sm:pb-20 lg:px-14">
-            <div className={contentFrameClass}>
-              <div className={cn('w-full', contentWidthClass)}>
+            <div className={NOTEBOOK_FRAME_CLASS}>
+              <div className="w-full">
                 {isLoading || showStructuredLoading ? (
                   <NotesViewSkeleton layout={layoutMode} label={t('general.loading')} />
                 ) : showStructuredIntro ? (

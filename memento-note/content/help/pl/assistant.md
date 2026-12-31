@@ -4,7 +4,7 @@ _Wymaga AI._ Zadaj pytanie swoim notatkom, popraw tekst lub zamień notatkę w c
 
 ## Zapytaj swoje notatki
 
-Kliknij ikonę iskry na pasku bocznym lub naciśnij <kbd>Ctrl</kbd> <kbd>J</kbd>. Wpisz pytanie: Memento szuka notatek, które na nie odpowiadają, i wymienia je w odpowiedzi.
+Kliknij pozycję **Asystent** na pasku bocznym lub naciśnij <kbd>Ctrl</kbd> <kbd>J</kbd>. Wpisz pytanie: Memento szuka notatek, które na nie odpowiadają, i wymienia je w odpowiedzi.
 
 <p>
   <img src="../../../public/help/assistant-answer.webp" width="430" alt="Odpowiedź oparta na notatkach" title="Porównanie dwóch wycen na podstawie trzech różnych notatek.">

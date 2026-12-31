@@ -493,6 +493,10 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
     }
   }, [query, results, hasAiConsent, requestAiConsent, t])
 
+  const listRef = useRef<HTMLDivElement>(null)
+  const canAskOverview =
+    !overviewLoading && !overview && results.length > 0 && query.trim().length > 0
+
   // Reset selected index when results change
   useEffect(() => {
     setSelectedIndex(0)
@@ -612,7 +616,10 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
       }
     })
 
-    return matches.slice(0, 200) // capped for performance
+    // A note whose title and text both match is one result: its row already shows the title, so the
+    // title alone is not repeated above the line that was found.
+    const withLine = new Set(matches.filter((m) => m.lineIndex >= 0).map((m) => m.noteId))
+    return matches.filter((m) => m.lineIndex >= 0 || !withLine.has(m.noteId)).slice(0, 200) // capped for performance
   }, [results, wordResults, query, useRegex, caseSensitive, getNotebookPath, notebooks, t])
 
   // Empty query: the notes opened last come first (the one on screen is left out).
@@ -1056,18 +1063,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
         <div className="flex-1 flex overflow-hidden">
           {/* Left — results list */}
           <div className="flex h-full w-full flex-col overflow-hidden border-border md:w-[44%] md:border-e">
-            <div className="flex-1 space-y-px overflow-y-auto p-2">
-              {/* AI Overview (on demand) */}
-              {!overviewLoading && !overview && results.length > 0 && query.trim() && (
-                <button
-                  type="button"
-                  onClick={() => void requestOverview()}
-                  className="mb-1.5 flex h-10 w-full items-center gap-3 rounded-lg px-3 text-start text-sm text-ai transition-colors hover:bg-ai-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <Sparkles size={16} aria-hidden />
-                  <span>{t('searchModal.askAi')}</span>
-                </button>
-              )}
+            <div ref={listRef} className="flex-1 space-y-px overflow-y-auto p-2">
               {(overviewLoading || overview) && (
                 <div
                   className="mb-2 rounded-xl border border-ai/15 bg-ai-soft px-3.5 py-3"
@@ -1160,7 +1156,10 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
               )}
               {filteredMatches.map((m, idx) => {
                 const isSelected = idx + matchOffset === selectedIndex
-                const startsMeaning = m.byMeaning && !filteredMatches[idx - 1]?.byMeaning
+                const previous = filteredMatches[idx - 1]
+                const startsMeaning = m.byMeaning && !previous?.byMeaning
+                // Several lines of one note: its title and notebook show once, on the first.
+                const sameNote = previous?.noteId === m.noteId
                 return (
                   <Fragment key={m.id}>
                     {startsMeaning && (
@@ -1179,19 +1178,21 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                       )}
                     >
                       {/* Serif title, preceded by the notebook's dot */}
-                      <div className="flex min-w-0 items-center gap-2.5">
-                        <span
-                          aria-hidden
-                          className="size-2 shrink-0 rounded-[3px]"
-                          style={{ background: m.hue.solid }}
-                        />
-                        <span
-                          className="min-w-0 truncate font-serif text-[17px] leading-[1.25] text-foreground"
-                          dir="auto"
-                        >
-                          {m.noteTitle}
-                        </span>
-                      </div>
+                      {!sameNote && (
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <span
+                            aria-hidden
+                            className="size-2 shrink-0 rounded-[3px]"
+                            style={{ background: m.hue.solid }}
+                          />
+                          <span
+                            className="min-w-0 truncate font-serif text-[17px] leading-[1.25] text-foreground"
+                            dir="auto"
+                          >
+                            {m.noteTitle}
+                          </span>
+                        </div>
+                      )}
                       {m.type !== 'document' && (
                         <div
                           className="flex min-w-0 items-baseline gap-1.5 ps-[18px] text-[13px] leading-snug text-body-ink"
@@ -1210,9 +1211,14 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                           {renderHighlightedRow(m.matchedText)}
                         </div>
                       )}
-                      <div className="truncate ps-[18px] text-xs text-muted-foreground" dir="auto">
-                        {m.path}
-                      </div>
+                      {!sameNote && (
+                        <div
+                          className="truncate ps-[18px] text-xs text-muted-foreground"
+                          dir="auto"
+                        >
+                          {m.path}
+                        </div>
+                      )}
                     </div>
                   </Fragment>
                 )
@@ -1238,6 +1244,23 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                 </div>
               )}
             </div>
+
+            {/* AI overview, on demand: under the results, always in sight */}
+            {canAskOverview && (
+              <div className="shrink-0 border-t border-border p-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    listRef.current?.scrollTo({ top: 0 })
+                    void requestOverview()
+                  }}
+                  className="flex min-h-9 w-full items-center gap-3 rounded-lg px-3 py-1.5 text-start text-[13px] leading-snug text-ai transition-colors hover:bg-ai-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <Sparkles size={16} className="shrink-0" aria-hidden />
+                  <span className="min-w-0">{t('searchModal.askAi')}</span>
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Right — preview panel (hidden on phones: the list takes the full width) */}

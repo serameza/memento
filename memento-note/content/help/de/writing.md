@@ -12,7 +12,7 @@ Sie müssen nichts von Hand speichern: Memento behält, was Sie schreiben, währ
 
 ## Mehrere Notizen geöffnet halten
 
-Am Computer behält jede geöffnete Notiz ihren Tab über dem Text. Mit einem Klick wechseln Sie von einer Notiz zur anderen.
+Am Computer behält jede geöffnete Notiz ihren Tab über dem Text. Mit einem Klick wechseln Sie von einer Notiz zur anderen. In der Seitenleiste und im Notizbuch kennzeichnet ein grüner Punkt die geöffneten Notizen.
 
 - Schließen Sie einen Tab mit dem Kreuz oder der mittleren Maustaste. Die Notiz selbst wird nicht gelöscht.
 - Ziehen Sie einen Tab, um ihn zu verschieben.

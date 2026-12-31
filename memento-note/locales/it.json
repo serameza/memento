@@ -4311,7 +4311,9 @@
     "close": "Chiudi scheda",
     "closeNamed": "Chiudi la scheda «{title}»",
     "closeOthers": "Chiudi le altre schede",
-    "unavailable": "Questa nota non è più disponibile"
+    "unavailable": "Questa nota non è più disponibile",
+    "open": "Aperta",
+    "openHint": "Aperta in una scheda"
   },
   "sidebarNav": {
     "pinned": "Fissate",

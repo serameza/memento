@@ -11,8 +11,8 @@ What matters today, and a place to write down an idea.
 - **A summary of the day:** the next reminder, the notes to sort, the cards to review.
 - **Jot down an idea:** the text goes to the inbox.
 - **Ask your notes a question:** opens the [assistant](./assistant.md).
-- **To sort:** the latest notes in the inbox.
 - **Continue:** the notes you were working on.
+- **To sort:** the latest notes in the inbox.
 
 ## Choose your blocks
 

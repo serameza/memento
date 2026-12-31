@@ -11,8 +11,8 @@ To, co dziś ważne, i miejsce na zapisanie pomysłu.
 - **Podsumowanie dnia:** najbliższe przypomnienie, notatki do uporządkowania, fiszki do powtórki.
 - **Zanotuj pomysł:** tekst trafia do skrzynki odbiorczej.
 - **Zapytaj swoje notatki:** otwiera [asystenta](./assistant.md).
-- **Do uporządkowania:** najnowsze notatki w skrzynce odbiorczej.
 - **Kontynuuj:** Twoje ostatnio edytowane notatki.
+- **Do uporządkowania:** najnowsze notatki w skrzynce odbiorczej.
 
 ## Wybierz swoje bloki
 

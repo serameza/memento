@@ -199,32 +199,13 @@ export function TasksView({ initialTasks }: { initialTasks: NoteTask[] }) {
   const priorityLabel = (value: TaskPriority | null) =>
     value ? t(`tasks.priorities.${value}`) : t('tasks.anyPriority')
 
+  // A filter with nothing in it shows no figure.
+  const countOf = (value: (typeof FILTERS)[number]) =>
+    tasks.filter((task) => matchesFilter(task, value, today)).length
+
   return (
     <div className="flex min-h-full flex-col bg-background pb-20">
-      <ViewHeader
-        title={t('tasks.title')}
-        description={t('tasks.description')}
-        width="reading"
-        actions={
-          tasks.length > 0 && (
-            <div role="group" aria-label={t('notebookView.views')} className={segmentedTrackClass}>
-              {LAYOUTS.map(([value, Icon]) => (
-                <button
-                  key={value}
-                  type="button"
-                  aria-pressed={layout === value}
-                  aria-label={t(`tasks.layouts.${value}`)}
-                  title={t(`tasks.layouts.${value}`)}
-                  onClick={() => setLayout(value)}
-                  className={segmentClass(layout === value)}
-                >
-                  <Icon className="size-4" aria-hidden />
-                </button>
-              ))}
-            </div>
-          )
-        }
-      >
+      <ViewHeader title={t('tasks.title')} description={t('tasks.description')} width="wide">
         {tasks.length > 0 && (
           <div className="flex flex-wrap items-center gap-2">
             {layout === 'list' && (
@@ -242,11 +223,11 @@ export function TasksView({ initialTasks }: { initialTasks: NoteTask[] }) {
                     className={cn(segmentClass(filter === value), 'shrink-0')}
                   >
                     {t(`tasks.filters.${value}`)}
-                    <span className="font-mono text-xs tabular-nums text-muted-foreground">
-                      {number.format(
-                        tasks.filter((task) => matchesFilter(task, value, today)).length,
-                      )}
-                    </span>
+                    {countOf(value) > 0 && (
+                      <span className="font-mono text-xs tabular-nums text-muted-foreground">
+                        {number.format(countOf(value))}
+                      </span>
+                    )}
                   </button>
                 ))}
               </div>
@@ -275,7 +256,10 @@ export function TasksView({ initialTasks }: { initialTasks: NoteTask[] }) {
                     className={cn('size-3.5', priority && PRIORITY_TONE[priority])}
                     aria-hidden
                   />
-                  {priorityLabel(priority)}
+                  {/* Phones: the flag alone until a priority is chosen, so the row keeps one line. */}
+                  <span className={cn(!priority && 'max-sm:sr-only')}>
+                    {priorityLabel(priority)}
+                  </span>
                   <ChevronDown className="size-3.5" aria-hidden />
                 </button>
               </DropdownMenuTrigger>
@@ -292,11 +276,26 @@ export function TasksView({ initialTasks }: { initialTasks: NoteTask[] }) {
                 ))}
               </DropdownMenuContent>
             </DropdownMenu>
+            <div role="group" aria-label={t('notebookView.views')} className={segmentedTrackClass}>
+              {LAYOUTS.map(([value, Icon]) => (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={layout === value}
+                  aria-label={t(`tasks.layouts.${value}`)}
+                  title={t(`tasks.layouts.${value}`)}
+                  onClick={() => setLayout(value)}
+                  className={segmentClass(layout === value)}
+                >
+                  <Icon className="size-4" aria-hidden />
+                </button>
+              ))}
+            </div>
           </div>
         )}
       </ViewHeader>
 
-      <ViewFrame width={layout === 'calendar' ? 'wide' : 'reading'}>
+      <ViewFrame width="wide">
         {tasks.length === 0 ? (
           <ViewEmpty
             icon={<ListTodo aria-hidden />}

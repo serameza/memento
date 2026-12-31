@@ -4,7 +4,7 @@ _Needs AI._ Ask your notes a question, improve a text, or turn a note into somet
 
 ## Ask your notes
 
-Click the spark icon in the sidebar, or press <kbd>Ctrl</kbd> <kbd>J</kbd>. Type a question: Memento looks for the notes that answer it and names them in its reply.
+Click **Assistant** in the sidebar, or press <kbd>Ctrl</kbd> <kbd>J</kbd>. Type a question: Memento looks for the notes that answer it and names them in its reply.
 
 <p>
   <img src="../../public/help/assistant-answer.webp" width="430" alt="An answer drawn from the notes" title="Two quotes compared, from three different notes.">

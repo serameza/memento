@@ -4311,7 +4311,9 @@
     "close": "Cerrar pestaña",
     "closeNamed": "Cerrar la pestaña «{title}»",
     "closeOthers": "Cerrar las demás pestañas",
-    "unavailable": "Esta nota ya no está disponible"
+    "unavailable": "Esta nota ya no está disponible",
+    "open": "Abierta",
+    "openHint": "Abierta en una pestaña"
   },
   "sidebarNav": {
     "pinned": "Fijadas",

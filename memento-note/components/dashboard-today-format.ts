@@ -68,9 +68,13 @@ export function isSameDay(a: Date, b: Date): boolean {
   )
 }
 
-/** "14:00" or "2:00 PM", as the locale writes it. */
+/** "07:05" on a 24-hour clock (two digits, so times line up in a column) or "7:05 AM". */
 export function formatClock(date: Date, locale: string): string {
-  return date.toLocaleTimeString(locale, { hour: 'numeric', minute: '2-digit' })
+  const { hour12 } = new Intl.DateTimeFormat(locale, { hour: 'numeric' }).resolvedOptions()
+  return date.toLocaleTimeString(locale, {
+    hour: hour12 ? 'numeric' : '2-digit',
+    minute: '2-digit',
+  })
 }
 
 /** "in 3 h", "in 25 min". */

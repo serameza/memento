@@ -4,7 +4,7 @@ _Benötigt KI._ Stellen Sie Ihren Notizen eine Frage, verbessern Sie einen Text 
 
 ## Ihre Notizen fragen
 
-Klicken Sie in der Seitenleiste auf das Symbol mit dem Funkelstern oder drücken Sie <kbd>Ctrl</kbd> <kbd>J</kbd>. Geben Sie eine Frage ein: Memento sucht die Notizen, die sie beantworten, und nennt sie in seiner Antwort.
+Klicken Sie in der Seitenleiste auf **Assistent** oder drücken Sie <kbd>Ctrl</kbd> <kbd>J</kbd>. Geben Sie eine Frage ein: Memento sucht die Notizen, die sie beantworten, und nennt sie in seiner Antwort.
 
 <p>
   <img src="../../../public/help/assistant-answer.webp" width="430" alt="Eine Antwort aus den Notizen" title="Zwei Angebote im Vergleich, aus drei verschiedenen Notizen.">

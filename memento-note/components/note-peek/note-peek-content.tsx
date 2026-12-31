@@ -59,6 +59,10 @@ export function NotePeekContent({ note, className, children }: NotePeekContentPr
         [&_ul]:list-disc [&_ul]:ps-6 [&_ul]:my-3
         [&_ol]:list-decimal [&_ol]:ps-6 [&_ol]:my-3
         [&_li]:my-1
+        [&_ul[data-type=taskList]]:list-none [&_ul[data-type=taskList]]:ps-0
+        [&_ul[data-type=taskList]>li]:my-1.5 [&_ul[data-type=taskList]>li]:flex [&_ul[data-type=taskList]>li]:items-start [&_ul[data-type=taskList]>li]:gap-2.5 [&_ul[data-type=taskList]>li]:ps-0
+        [&_ul[data-type=taskList]>li>label]:pointer-events-none [&_ul[data-type=taskList]>li>label]:flex [&_ul[data-type=taskList]>li>label]:h-[1.625em] [&_ul[data-type=taskList]>li>label]:items-center [&_ul[data-type=taskList]_input]:size-4 [&_ul[data-type=taskList]_input]:accent-foreground
+        [&_ul[data-type=taskList]>li>div]:min-w-0 [&_ul[data-type=taskList]>li>div]:flex-1 [&_ul[data-type=taskList]>li>div>p]:my-0
         [&_blockquote]:border-l-4 [&_blockquote]:border-brand-accent [&_blockquote]:ps-4 [&_blockquote]:italic [&_blockquote]:text-muted-foreground [&_blockquote]:my-4
         [&_pre]:bg-muted [&_pre]: [&_pre]:p-4 [&_pre]:rounded-lg [&_pre]:overflow-x-auto [&_pre]:text-sm [&_pre]:my-4
         [&_code]:bg-muted [&_code]: [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-sm [&_code]:font-mono

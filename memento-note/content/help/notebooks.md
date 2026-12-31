@@ -37,7 +37,7 @@ This is the default view. Each note shows its title, its first lines, its labels
 
 ## The list, without thumbnails
 
-Click the second of the two small buttons above the list to switch to the **compact** list: one line per note, no image. Handy for a long notebook.
+Click the button with lines, in the bar above the list, to switch to the **compact** list: one line per note, no image. Handy for a long notebook.
 
 <p>
   <img src="../../public/help/list-compact.webp" width="720" alt="The same kind of list, compact" title="The compact list: one line per note.">

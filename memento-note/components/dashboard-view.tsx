@@ -54,11 +54,7 @@ import {
   DashboardFlashcardsProgressWidget,
   DashboardRemindersWidget,
 } from '@/components/dashboard-catalog-widgets'
-import {
-  DashboardMeetingCard,
-  DashboardNextReminderCard,
-  useNextMeeting,
-} from '@/components/dashboard-meeting'
+import { DashboardMeetingCard, useNextMeeting } from '@/components/dashboard-meeting'
 import {
   DashboardDateLine,
   DashboardGreeting,
@@ -308,7 +304,6 @@ export function DashboardView({ onNoteSelect }: DashboardViewProps) {
   const [captureError, setCaptureError] = useState(false)
   const [captureFocused, setCaptureFocused] = useState(false)
   const capturingLockRef = useRef(false)
-  const [inboxPulse, setInboxPulse] = useState(0)
   const [actingSuggestionId, setActingSuggestionId] = useState<string | null>(null)
   const [createdAgent, setCreatedAgent] = useState<{ id: string | null; topic: string } | null>(
     null,
@@ -605,7 +600,6 @@ export function DashboardView({ onNoteSelect }: DashboardViewProps) {
       if (note) {
         emitNoteChange({ type: 'created', note })
         setCaptureText('')
-        setInboxPulse((p) => p + 1)
         setData((prev) => (prev ? { ...prev, inboxCount: prev.inboxCount + 1 } : prev))
         toast.success(t('homeDashboard.captured'), { duration: 2000 })
       } else {
@@ -1421,29 +1415,23 @@ export function DashboardView({ onNoteSelect }: DashboardViewProps) {
             input={summaryInput}
             loading={(briefingLoading && !briefingError) || meeting.status === 'loading'}
             onOpenMeeting={meeting.status === 'ready' ? prepareMeeting : undefined}
+            reminderHref={nextReminder ? `/home?openNote=${nextReminder.id}&from=dashboard` : null}
           />
 
           <div className="pt-3 empty:hidden sm:pt-1.5">
             <DashboardActionStrip
-              inboxCount={inboxCount}
-              dueFlashcards={dueFlashcards}
               discoveryCount={linksCount}
               themeCount={themeCount}
-              inboxPulse={inboxPulse}
-              loading={briefingLoading && !briefingError}
-              onInbox={() => router.push('/home?forceList=1')}
-              onReview={() => router.push('/revision')}
               onDiscoveries={() =>
                 show('intelligence') ? scrollToWidget('intelligence') : router.push('/insights')
               }
               onThemes={() => router.push('/insights')}
-              prefersReducedMotion={!!prefersReducedMotion}
             />
           </div>
         </header>
 
-        {/* ── Floor 1 (end): the next meeting, or else the next reminder ── */}
-        {meeting.status === 'ready' ? (
+        {/* ── Floor 1 (end): the next meeting (the next reminder is a link in the sentence above) ── */}
+        {meeting.status === 'ready' && (
           <div className="mt-8 min-w-0">
             <DashboardMeetingCard
               event={meeting.event}
@@ -1452,14 +1440,7 @@ export function DashboardView({ onNoteSelect }: DashboardViewProps) {
               onSelectNote={onNoteSelect}
             />
           </div>
-        ) : meeting.status === 'none' && nextReminder && !briefingLoading ? (
-          <div className="mt-8 min-w-0">
-            <DashboardNextReminderCard
-              reminder={{ ...nextReminder, title: nextReminder.title || untitled }}
-              onOpen={() => onNoteSelect(nextReminder.id, nextReminder.notebookId)}
-            />
-          </div>
-        ) : null}
+        )}
 
         {/* ── Quick capture: one white bar, "Save" in the accent colour ── */}
         <div id="dashboard-widget-capture" className="mt-8 scroll-mt-6 sm:mt-10">
@@ -1568,10 +1549,10 @@ export function DashboardView({ onNoteSelect }: DashboardViewProps) {
           </Button>
         </form>
 
-        {/* ── Floor 2: what waits in the inbox (where a capture lands). Floor 3: pick up where you left off ── */}
+        {/* ── Floor 2: pick up where you left off, pictures first. Floor 3: what waits in the inbox ── */}
         <div className="mt-10 flex flex-col gap-10 sm:mt-12 sm:gap-12">
-          <div className="min-w-0">{renderWidget('inbox')}</div>
           <div className="min-w-0">{renderWidget('resume')}</div>
+          <div className="min-w-0">{renderWidget('inbox')}</div>
         </div>
 
         {/* ── Until the AI consent is given: one invitation, no empty AI modules ── */}

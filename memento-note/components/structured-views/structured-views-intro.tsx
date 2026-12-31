@@ -21,7 +21,7 @@ export function StructuredViewsIntro({
   const { t } = useLanguage()
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6 py-8">
+    <div className="max-w-2xl space-y-6 py-8">
       <div className="space-y-2">
         <div className="flex items-center gap-2.5">
           <Table2 size={16} className="text-muted-foreground" aria-hidden />

@@ -4329,7 +4329,9 @@
     "close": "Zamknij kartę",
     "closeNamed": "Zamknij kartę „{title}”",
     "closeOthers": "Zamknij pozostałe karty",
-    "unavailable": "Ta notatka nie jest już dostępna"
+    "unavailable": "Ta notatka nie jest już dostępna",
+    "open": "Otwarta",
+    "openHint": "Otwarta w karcie"
   },
   "sidebarNav": {
     "pinned": "Przypięte",

@@ -48,7 +48,7 @@ De arriba abajo, la barra lateral contiene:
 - **Diario:** una nota por día.
 - **Compartidas conmigo:** las notas que otras personas han compartido contigo. Aparece en cuanto alguien comparte una.
 - **Revisar:** las tarjetas que toca repasar hoy.
-- **Cuatro iconos pequeños:** Agentes, Conexiones, Asistente y Labs.
+- **Agentes · Conexiones · Asistente · Labs**
 - **Fijadas · Recientes:** las notas que tienes a mano y las últimas que has abierto.
 - **Cuadernos:** tus cuadernos, sus subcuadernos y sus notas.
 - **Abajo del todo:** tu cuenta, el archivo, la papelera, esta guía y la configuración.

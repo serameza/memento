@@ -4318,7 +4318,9 @@
     "close": "Close tab",
     "closeNamed": "Close tab “{title}”",
     "closeOthers": "Close other tabs",
-    "unavailable": "This note is no longer available"
+    "unavailable": "This note is no longer available",
+    "open": "Open",
+    "openHint": "Open in a tab"
   },
   "sidebarNav": {
     "pinned": "Pinned",

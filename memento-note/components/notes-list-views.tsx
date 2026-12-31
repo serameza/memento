@@ -18,6 +18,7 @@ import { useRouter } from 'next/navigation'
 import { useSession } from 'next-auth/react'
 import type { Note } from '@/lib/types'
 import { NotesEditorialView, EditorialNoteMenu } from '@/components/notes-editorial-view'
+import { OpenNoteMark } from '@/components/open-note-mark'
 import type { NoteCollectionActions } from '@/lib/note-change-sync'
 import {
   getNoteDisplayTitle,
@@ -45,18 +46,7 @@ import { NotePeekContent } from '@/components/note-peek/note-peek-content'
 import { Button } from '@/components/ui/button'
 import { motion } from 'motion/react'
 import { toast } from 'sonner'
-import {
-  Pin,
-  ChevronUp,
-  ChevronDown,
-  Wind,
-  Trash2,
-  Sparkles,
-  Loader2,
-  Rows3,
-  AlignJustify,
-  PanelRight,
-} from 'lucide-react'
+import { Pin, ChevronUp, ChevronDown, Wind, Trash2, Sparkles, Loader2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useHydrated } from '@/lib/use-hydrated'
 import { NoteSelectCheckbox } from '@/components/note-select-checkbox'
@@ -601,7 +591,8 @@ function NotesList({
   NoteCollectionActions) {
   const { t, language } = useLanguage()
   const hydrated = useHydrated()
-  const { density, readingPane, setDensity, setReadingPane } = useListPreferences()
+  // Density and reading pane are chosen in the toolbar of the page (home-client).
+  const { density, readingPane } = useListPreferences()
   const containerRef = useRef<HTMLDivElement>(null)
   const [wide, setWide] = useState(false)
 
@@ -685,14 +676,6 @@ function NotesList({
   }
 
   const compact = density === 'compact'
-  const segment = (active: boolean) =>
-    cn(
-      'flex h-7 w-8 items-center justify-center rounded-[7px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none',
-      active
-        ? 'bg-card text-foreground shadow-[0_1px_2px_rgb(36_30_24/0.08)]'
-        : 'text-muted-foreground hover:text-foreground',
-    )
-
   const list = (
     <div className="min-w-0">
       {listSections.map((section, i) => (
@@ -730,65 +713,17 @@ function NotesList({
   )
 
   return (
-    <div ref={containerRef} className="w-full" onKeyDown={handleKeyDown} onFocus={handleFocus}>
-      {/* Display controls: density, reading pane (on phones, density is in the "View" sheet) */}
-      <div className="flex items-center justify-end gap-2 pt-4 max-md:hidden">
-        {keyboardHint && (
-          <span className="me-auto hidden text-xs text-muted-foreground @min-[640px]/canvas:inline">
-            {t('notebookView.keyboardHint')}
-          </span>
-        )}
-        {!paneActive && (
-          <div
-            role="radiogroup"
-            aria-label={t('notebookView.density')}
-            className="flex items-center gap-0.5 rounded-[10px] bg-muted p-[3px]"
-          >
-            <button
-              type="button"
-              role="radio"
-              aria-checked={!compact}
-              title={t('notebookView.densityComfortable')}
-              aria-label={t('notebookView.densityComfortable')}
-              onClick={() => setDensity('comfortable')}
-              className={segment(!compact)}
-            >
-              <Rows3 size={14} aria-hidden />
-            </button>
-            <button
-              type="button"
-              role="radio"
-              aria-checked={compact}
-              title={t('notebookView.densityCompact')}
-              aria-label={t('notebookView.densityCompact')}
-              onClick={() => setDensity('compact')}
-              className={segment(compact)}
-            >
-              <AlignJustify size={14} aria-hidden />
-            </button>
-          </div>
-        )}
-        {wide && (
-          <button
-            type="button"
-            aria-pressed={readingPane}
-            title={t('notebookView.readingPane')}
-            aria-label={t('notebookView.readingPane')}
-            onClick={() => setReadingPane(!readingPane)}
-            className={cn(
-              'flex h-[34px] items-center gap-1.5 rounded-[10px] px-2.5 text-[13px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-              readingPane
-                ? 'bg-accent text-foreground'
-                : 'text-muted-foreground hover:bg-accent hover:text-foreground',
-            )}
-          >
-            <PanelRight size={15} aria-hidden />
-            <span className="hidden @min-[760px]/canvas:inline">
-              {t('notebookView.readingPane')}
-            </span>
-          </button>
-        )}
-      </div>
+    <div
+      ref={containerRef}
+      className="relative w-full pt-2"
+      onKeyDown={handleKeyDown}
+      onFocus={handleFocus}
+    >
+      {keyboardHint && (
+        <p className="pointer-events-none absolute end-0 top-2.5 hidden text-xs text-muted-foreground @min-[760px]/canvas:block">
+          {t('notebookView.keyboardHint')}
+        </p>
+      )}
 
       {paneActive ? (
         <div className="grid grid-cols-[minmax(300px,400px)_minmax(0,1fr)] items-start gap-8 pt-2">
@@ -1229,6 +1164,7 @@ const GridCard = memo(function GridCard({
               </bdi>
             </>
           )}
+          <OpenNoteMark noteId={note.id} withLabel className="ms-auto" />
         </div>
       </div>
 

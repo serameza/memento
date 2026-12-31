@@ -12,7 +12,7 @@ Je hoeft niets zelf op te slaan: Memento bewaart wat je typt terwijl je schrijft
 
 ## Meerdere notities open houden
 
-Op een computer houdt elke notitie die je opent haar tabblad boven de tekst. Met één klik ga je van de ene notitie naar de andere.
+Op een computer houdt elke notitie die je opent haar tabblad boven de tekst. Met één klik ga je van de ene notitie naar de andere. In de zijbalk en in het notitieboek geeft een groene stip aan welke notities open zijn.
 
 - Sluit een tabblad met het kruisje of de middelste muisknop. De notitie zelf wordt niet verwijderd.
 - Sleep een tabblad om het te verplaatsen.

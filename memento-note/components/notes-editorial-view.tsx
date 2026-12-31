@@ -24,6 +24,8 @@ import {
   Users,
 } from 'lucide-react'
 import { NoteTagPills } from '@/components/note-tag-pills'
+import { OpenNoteMark } from '@/components/open-note-mark'
+import { useOpenNoteIds } from '@/lib/navigation/note-tabs'
 import { useLabelsQuery } from '@/lib/query-hooks'
 import { useSession } from 'next-auth/react'
 import { getAISettings } from '@/app/actions/ai-settings'
@@ -487,6 +489,7 @@ export function NotesEditorialView({
   const { data: session } = useSession()
   const { data: allLabels } = useLabelsQuery()
   const hydrated = useHydrated()
+  const openNoteIds = useOpenNoteIds()
   const [aiIllustrationEnabled, setAiIllustrationEnabled] = useState(false)
 
   useEffect(() => {
@@ -527,6 +530,7 @@ export function NotesEditorialView({
           const multi = showNotebook
           const noteNotebook =
             multi && note.notebookId ? notebooks.find((nb) => nb.id === note.notebookId) : null
+          const inTab = openNoteIds.has(note.id)
           const hue = noteNotebook ? getNotebookHue(noteNotebook) : INBOX_HUE
           const notebookLabel = noteNotebook ? noteNotebook.name : t('sidebar.inbox')
           // Time / date in the left margin on wide canvases (comfortable rows outside the reading pane).
@@ -605,7 +609,7 @@ export function NotesEditorialView({
               aria-current={isActive ? 'true' : undefined}
               tabIndex={0}
               role="button"
-              aria-label={title}
+              aria-label={inTab ? `${title}, ${t('noteTabs.openHint')}` : title}
             >
               {isActive && (
                 <span
@@ -627,7 +631,7 @@ export function NotesEditorialView({
                       label={t('notes.selectNote')}
                     />
                   )}
-                  <span className="flex w-auto min-w-[3.25rem] shrink-0 items-center gap-1.5 font-mono text-xs tabular-nums text-muted-foreground">
+                  <span className="flex w-auto min-w-[5.5rem] shrink-0 items-center gap-1.5 font-mono text-xs max-sm:min-w-[3.25rem] tabular-nums text-muted-foreground">
                     {multi && (
                       <span
                         aria-hidden
@@ -651,6 +655,7 @@ export function NotesEditorialView({
                   >
                     {excerpt}
                   </span>
+                  <OpenNoteMark noteId={note.id} withLabel />
                   <NoteSignals note={note} />
                   <NoteTagPills
                     labelNames={note.labels}
@@ -695,15 +700,22 @@ export function NotesEditorialView({
 
                     {excerpt ? (
                       <p
-                        className="mt-1.5 line-clamp-2 break-words text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere]"
+                        className="mt-1.5 line-clamp-2 max-w-[72ch] break-words text-sm leading-relaxed text-muted-foreground [overflow-wrap:anywhere]"
                         dir="auto"
                       >
                         {excerpt}
                       </p>
                     ) : null}
 
-                    {note.labels?.length || hasSignals(note, !pane) ? (
-                      <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                    {note.labels?.length || hasSignals(note, !pane) || inTab ? (
+                      <div
+                        className={cn(
+                          'mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5',
+                          // Only the mark, which a phone does not show: no empty line there.
+                          !note.labels?.length && !hasSignals(note, !pane) && 'max-md:hidden',
+                        )}
+                      >
+                        <OpenNoteMark noteId={note.id} withLabel />
                         <NoteSignals note={note} hideImages={!pane} />
                         <NoteTagPills
                           labelNames={note.labels}

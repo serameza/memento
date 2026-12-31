@@ -29,7 +29,7 @@ Merging always shows you the result first. You choose whether the original notes
 
 ## The map of your notes
 
-The **Connections** icon, in the sidebar, opens the map. Memento groups your notes by theme and names each theme. You need at least 10 notes.
+**Connections**, in the sidebar, opens the map. Memento groups your notes by theme and names each theme. You need at least 10 notes.
 
 <p>
   <img src="../../public/help/insights.webp" width="720" alt="The map of themes" title="Each circle is a theme, each dot is a note. Click a theme to see its notes on the right.">

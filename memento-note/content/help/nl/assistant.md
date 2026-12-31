@@ -4,7 +4,7 @@ _Vereist AI._ Stel je notities een vraag, verbeter een tekst of maak iets anders
 
 ## Vraag het je notities
 
-Klik op het sterretje in de zijbalk of druk op <kbd>Ctrl</kbd> <kbd>J</kbd>. Typ een vraag: Memento zoekt de notities waarin het antwoord staat en noemt ze in zijn reactie.
+Klik op **Assistent** in de zijbalk of druk op <kbd>Ctrl</kbd> <kbd>J</kbd>. Typ een vraag: Memento zoekt de notities waarin het antwoord staat en noemt ze in zijn reactie.
 
 <p>
   <img src="../../../public/help/assistant-answer.webp" width="430" alt="Een antwoord op basis van de notities" title="Twee offertes vergeleken, uit drie verschillende notities.">

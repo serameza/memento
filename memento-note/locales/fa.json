@@ -4311,7 +4311,9 @@
     "close": "بستن برگه",
     "closeNamed": "بستن برگهٔ «{title}»",
     "closeOthers": "بستن برگه‌های دیگر",
-    "unavailable": "این یادداشت دیگر در دسترس نیست"
+    "unavailable": "این یادداشت دیگر در دسترس نیست",
+    "open": "باز",
+    "openHint": "باز در یک برگه"
   },
   "sidebarNav": {
     "pinned": "سنجاق‌شده‌ها",

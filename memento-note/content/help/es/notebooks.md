@@ -37,7 +37,7 @@ Es la vista predeterminada. Cada nota muestra su título, sus primeras líneas, 
 
 ## La lista, sin miniaturas
 
-Haz clic en el segundo de los dos botones pequeños que hay encima de la lista para pasar a la lista **compacta**: una línea por nota, sin imagen. Es práctica para un cuaderno largo.
+Haz clic en el botón con líneas, en la barra que hay encima de la lista, para pasar a la lista **compacta**: una línea por nota, sin imagen. Es práctica para un cuaderno largo.
 
 <p>
   <img src="../../../public/help/list-compact.webp" width="720" alt="El mismo tipo de lista, compacta" title="La lista compacta: una línea por nota.">

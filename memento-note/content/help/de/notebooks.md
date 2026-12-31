@@ -37,7 +37,7 @@ Das ist die Standardansicht. Jede Notiz zeigt ihren Titel, ihre ersten Zeilen, i
 
 ## Die Liste ohne Vorschaubilder
 
-Klicken Sie auf die zweite der beiden kleinen Schaltflächen über der Liste, um zur **kompakten** Liste zu wechseln: eine Zeile pro Notiz, kein Bild. Praktisch bei einem langen Notizbuch.
+Klicken Sie in der Leiste über der Liste auf die Schaltfläche mit den Linien, um zur **kompakten** Liste zu wechseln: eine Zeile pro Notiz, kein Bild. Praktisch bei einem langen Notizbuch.
 
 <p>
   <img src="../../../public/help/list-compact.webp" width="720" alt="Die gleiche Art von Liste, kompakt" title="Die kompakte Liste: eine Zeile pro Notiz.">

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowRight, BellRing } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
@@ -13,7 +13,6 @@ import {
   foldText,
   formatClock,
   formatIn,
-  formatShortWhen,
   isSameDay,
   localeForLanguage,
   pickQuote,
@@ -409,57 +408,6 @@ export function DashboardMeetingCard({
 
       <Button variant="ink" onClick={onPrepare} className="h-[46px] w-full text-sm sm:hidden">
         {prepareLabel}
-      </Button>
-    </section>
-  )
-}
-
-/** Stand-in when no meeting is coming today: the next reminder, same card. */
-export function DashboardNextReminderCard({
-  reminder,
-  onOpen,
-}: {
-  reminder: { id: string; title: string; reminder: string | null; notebookId: string | null }
-  onOpen: () => void
-}) {
-  const { t, language } = useLanguage()
-  const locale = localeForLanguage(language)
-  const when = reminder.reminder ? new Date(reminder.reminder) : null
-  const today = when ? isSameDay(when, new Date()) : false
-
-  return (
-    <section aria-labelledby="dashboard-next-reminder-title" className={cardClass}>
-      <div className="flex items-center gap-3 sm:gap-4">
-        {when ? (
-          <TimeTile
-            main={formatShortWhen(when.toISOString(), locale)}
-            sub={today && when.getTime() > Date.now() ? formatIn(when, locale) : null}
-          />
-        ) : (
-          <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary sm:size-14 sm:rounded-[14px]">
-            <BellRing size={18} aria-hidden />
-          </div>
-        )}
-        <div className="min-w-0 flex-1">
-          <p className="text-xs text-muted-foreground">{t('todayView.nextReminder')}</p>
-          <h2
-            id="dashboard-next-reminder-title"
-            className="mt-0.5 line-clamp-2 font-serif text-[21px] font-normal leading-[1.15] tracking-[-0.01em] text-foreground sm:text-[26px]"
-          >
-            {reminder.title || t('homeDashboard.untitled')}
-          </h2>
-        </div>
-        <Button
-          variant="ink"
-          onClick={onOpen}
-          className="hidden h-[38px] shrink-0 px-4 sm:inline-flex"
-        >
-          {t('todayView.openNote')}
-          <ArrowRight className="rtl:rotate-180" />
-        </Button>
-      </div>
-      <Button variant="ink" onClick={onOpen} className="h-[46px] w-full text-sm sm:hidden">
-        {t('todayView.openNote')}
       </Button>
     </section>
   )

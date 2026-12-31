@@ -4,7 +4,7 @@ _Requer IA._ Faça uma pergunta às suas notas, melhore um texto ou transforme u
 
 ## Perguntar às suas notas
 
-Clique no ícone de brilho na barra lateral ou pressione <kbd>Ctrl</kbd> <kbd>J</kbd>. Digite uma pergunta: o Memento procura as notas que respondem a ela e indica quais são na resposta.
+Clique em **Assistente** na barra lateral ou pressione <kbd>Ctrl</kbd> <kbd>J</kbd>. Digite uma pergunta: o Memento procura as notas que respondem a ela e indica quais são na resposta.
 
 <p>
   <img src="../../../public/help/assistant-answer.webp" width="430" alt="Uma resposta tirada das notas" title="Dois orçamentos comparados, a partir de três notas diferentes.">

@@ -68,3 +68,17 @@ export function moveNoteTab(id: string, toIndex: number) {
 export function useNoteTabs(): NoteTab[] {
   return useSyncExternalStore(store.subscribe, store.read, store.readOnServer)
 }
+
+/** One set per version of the list, shared by every row that asks. */
+const idsByList = new WeakMap<NoteTab[], ReadonlySet<string>>()
+
+/** Ids of the notes open in tabs, to mark them in the lists. */
+export function useOpenNoteIds(): ReadonlySet<string> {
+  const tabs = useNoteTabs()
+  let ids = idsByList.get(tabs)
+  if (!ids) {
+    ids = new Set(tabs.map((tab) => tab.id))
+    idsByList.set(tabs, ids)
+  }
+  return ids
+}

@@ -48,7 +48,7 @@ Van boven naar beneden staat in de zijbalk:
 - **Dagboek:** één notitie per dag.
 - **Gedeeld met mij:** notities die anderen met je hebben gedeeld. Dit verschijnt zodra iemand er een deelt.
 - **Herhalen:** de kaarten die vandaag aan de beurt zijn.
-- **Vier kleine pictogrammen:** Agenten, Verbanden, Assistent en Labs.
+- **Agenten · Verbanden · Assistent · Labs**
 - **Vastgezet · Recent:** de notities die je bij de hand houdt en de notities die je het laatst hebt geopend.
 - **Notitieboeken:** je notitieboeken, met hun subnotitieboeken en hun notities.
 - **Onderaan:** je account, het archief, de prullenbak, deze handleiding en de instellingen.

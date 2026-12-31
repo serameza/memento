@@ -48,7 +48,7 @@ From top to bottom, the sidebar holds:
 - **Journal:** one note per day.
 - **Shared with me:** notes other people have shared with you. It appears once someone shares one.
 - **Review:** the cards to go through today.
-- **Four small icons:** Agents, Connections, Assistant and Labs.
+- **Agents · Connections · Assistant · Labs**
 - **Pinned · Recent:** the notes you keep at hand and the last ones you opened.
 - **Notebooks:** your notebooks, their sub-notebooks and their notes.
 - **At the bottom:** your account, the archive, the trash, this guide and the settings.

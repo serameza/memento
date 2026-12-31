@@ -37,7 +37,7 @@ Dit is de standaardweergave. Bij elke notitie zie je de titel, de eerste regels,
 
 ## De lijst, zonder miniaturen
 
-Klik op de tweede van de twee kleine knoppen boven de lijst om de lijst **compact** te maken: één regel per notitie, zonder afbeelding. Handig bij een lang notitieboek.
+Klik op de knop met lijnen, in de balk boven de lijst, om de lijst **compact** te maken: één regel per notitie, zonder afbeelding. Handig bij een lang notitieboek.
 
 <p>
   <img src="../../../public/help/list-compact.webp" width="720" alt="Hetzelfde soort lijst, compact" title="De compacte lijst: één regel per notitie.">

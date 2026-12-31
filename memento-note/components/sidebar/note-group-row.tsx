@@ -4,6 +4,7 @@ import React from 'react'
 import { ChevronRight, Layers } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useLanguage } from '@/lib/i18n'
+import { OpenNoteMark } from '@/components/open-note-mark'
 import { TREE_CHEVRON_PX } from './tree-metrics'
 
 type NoteGroupRowProps = {
@@ -12,6 +13,8 @@ type NoteGroupRowProps = {
   expanded: boolean
   /** True when the open note is inside: the row reads as the place you are in, even folded. */
   holdsOpenNote: boolean
+  /** A note of the group open in a tab but not on screen: marked on the group while it is folded. */
+  tabNoteId?: string
   /** Inline-start padding in px (same as a note row of this level). */
   indentPx: number
   /** Unique id of the group in the tree (notebook + prefix). */
@@ -29,6 +32,7 @@ export function NoteGroupRow({
   count,
   expanded,
   holdsOpenNote,
+  tabNoteId,
   indentPx,
   groupId,
   notebookId,
@@ -72,6 +76,7 @@ export function NoteGroupRow({
         {!expanded && holdsOpenNote && (
           <span className="ms-1.5 h-1 w-1 shrink-0 rounded-full bg-foreground/50" aria-hidden />
         )}
+        {!expanded && tabNoteId && <OpenNoteMark noteId={tabNoteId} className="ms-2" />}
       </button>
       <span className="ms-2 shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
         {fmt.format(count)}

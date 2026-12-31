@@ -4311,7 +4311,9 @@
     "close": "टैब बंद करें",
     "closeNamed": "“{title}” टैब बंद करें",
     "closeOthers": "अन्य टैब बंद करें",
-    "unavailable": "यह नोट अब उपलब्ध नहीं है"
+    "unavailable": "यह नोट अब उपलब्ध नहीं है",
+    "open": "खुला",
+    "openHint": "टैब में खुला"
   },
   "sidebarNav": {
     "pinned": "पिन किए गए",

@@ -126,7 +126,7 @@ export function NoteSections({
   onUnpin,
   hiddenFromRecent,
 }: NoteSectionsProps) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const recent = useRecentNotes()
   const [pinnedExpanded, setPinnedExpanded] = useState(false)
 
@@ -165,7 +165,7 @@ export function NoteSections({
         type="button"
         onClick={toggleGroup}
         aria-expanded={!groupFolded}
-        className="mx-2 flex h-7 w-[calc(100%-1rem)] items-center gap-1.5 rounded-lg px-2.5 text-start text-xs font-medium text-muted-foreground transition-colors hover:bg-shell-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring max-md:h-10"
+        className="mx-2 flex h-7 w-[calc(100%-1rem)] items-center gap-1.5 rounded-lg pe-1.5 ps-2.5 text-start text-xs font-medium text-muted-foreground transition-colors hover:bg-shell-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring max-md:h-10"
       >
         <ChevronRight
           size={12}
@@ -176,7 +176,9 @@ export function NoteSections({
           )}
         />
         <span className="min-w-0 flex-1 truncate">{groupTitle}</span>
-        <span className="shrink-0 tabular-nums">{total}</span>
+        <span className="shrink-0 font-mono font-normal tabular-nums">
+          {new Intl.NumberFormat(language).format(total)}
+        </span>
       </button>
       {!groupFolded && (
         <>

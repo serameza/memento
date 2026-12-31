@@ -12,7 +12,7 @@ Non c'è nulla da salvare a mano: Memento conserva ciò che scrivi man mano. La 
 
 ## Tenere aperte più note
 
-Su un computer, ogni nota che apri mantiene la sua scheda sopra il testo. Basta un clic per passare da una nota all’altra.
+Su un computer, ogni nota che apri mantiene la sua scheda sopra il testo. Basta un clic per passare da una nota all’altra. Nella barra laterale e nel quaderno, un punto verde segnala le note aperte.
 
 - Chiudi una scheda con la crocetta o con il tasto centrale del mouse. La nota non viene eliminata.
 - Trascina una scheda per spostarla.

@@ -12,7 +12,7 @@ Niczego nie trzeba zapisywać ręcznie: Memento na bieżąco zachowuje to, co pi
 
 ## Kilka otwartych notatek naraz
 
-Na komputerze każda otwarta notatka zachowuje swoją kartę nad tekstem. Jedno kliknięcie przenosi z jednej notatki do drugiej.
+Na komputerze każda otwarta notatka zachowuje swoją kartę nad tekstem. Jedno kliknięcie przenosi z jednej notatki do drugiej. Na pasku bocznym i w notatniku zielona kropka oznacza otwarte notatki.
 
 - Zamknij kartę krzyżykiem lub środkowym przyciskiem myszy. Sama notatka nie zostaje usunięta.
 - Przeciągnij kartę, aby ją przesunąć.

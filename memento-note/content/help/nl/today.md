@@ -11,8 +11,8 @@ Wat vandaag belangrijk is, en een plek om een idee op te schrijven.
 - **Een samenvatting van de dag:** de volgende herinnering, de notities die je nog moet sorteren, de kaarten die je moet herhalen.
 - **Noteer een idee:** de tekst gaat naar het Postvak IN.
 - **Vraag het je notities:** opent de [assistent](./assistant.md).
-- **Te sorteren:** de nieuwste notities in het Postvak IN.
 - **Doorgaan:** de notities waaraan je bezig was.
+- **Te sorteren:** de nieuwste notities in het Postvak IN.
 
 ## Kies je blokken
 

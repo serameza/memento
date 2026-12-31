@@ -12,7 +12,7 @@ Vous n’avez rien à enregistrer vous-même : Memento garde ce que vous tapez 
 
 ## Garder plusieurs notes ouvertes
 
-Sur un ordinateur, chaque note que vous ouvrez garde son onglet au-dessus du texte. Un clic suffit pour passer d’une note à l’autre.
+Sur un ordinateur, chaque note que vous ouvrez garde son onglet au-dessus du texte. Un clic suffit pour passer d’une note à l’autre. Dans la barre latérale et dans le carnet, une pastille verte signale les notes ouvertes.
 
 - Fermez un onglet avec sa croix ou un clic molette. La note elle-même n’est pas supprimée.
 - Faites glisser un onglet pour le déplacer.

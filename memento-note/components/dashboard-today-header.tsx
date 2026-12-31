@@ -1,6 +1,7 @@
 'use client'
 
 import { Fragment, type ReactNode } from 'react'
+import Link from 'next/link'
 import { Moon, Sun, Sunrise } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
@@ -70,6 +71,9 @@ export interface MorningSummaryInput {
 
 const SLOT = '\u0001'
 
+const summaryLinkClass =
+  'rounded-sm text-foreground underline decoration-primary/50 decoration-1 underline-offset-[5px] transition-colors duration-150 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none'
+
 /**
  * The morning summary, COMPOSED WITHOUT AI from what the dashboard already loaded:
  * next meeting (if a calendar is connected), next reminder, inbox, cards due, last bridge
@@ -79,10 +83,13 @@ export function DashboardMorningSummary({
   input,
   loading,
   onOpenMeeting,
+  reminderHref,
 }: {
   input: MorningSummaryInput
   loading?: boolean
   onOpenMeeting?: () => void
+  /** Address of the note behind the next reminder: its title becomes a link. */
+  reminderHref?: string | null
 }) {
   const { t, language } = useLanguage()
   const locale = localeForLanguage(language)
@@ -106,11 +113,7 @@ export function DashboardMorningSummary({
       <Fragment key="meeting">
         {before}
         {onOpenMeeting ? (
-          <button
-            type="button"
-            onClick={onOpenMeeting}
-            className="text-foreground underline decoration-primary/50 decoration-1 underline-offset-[5px] transition-colors duration-150 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
-          >
+          <button type="button" onClick={onOpenMeeting} className={summaryLinkClass}>
             {meeting.title}
           </button>
         ) : (
@@ -128,16 +131,26 @@ export function DashboardMorningSummary({
     const when = new Date(reminder.reminder)
     const today = isSameDay(when, new Date())
     if (!meeting || today) {
-      sentences.push(
+      const [before, after = ''] = (
         today
-          ? t('todayView.summaryReminderToday', {
-              time: formatClock(when, locale),
-              title: reminder.title,
-            })
+          ? t('todayView.summaryReminderToday', { time: formatClock(when, locale), title: SLOT })
           : t('todayView.summaryReminderLater', {
               when: formatLongWhen(reminder.reminder, locale),
-              title: reminder.title,
-            }),
+              title: SLOT,
+            })
+      ).split(SLOT)
+      sentences.push(
+        <Fragment key="reminder">
+          {before}
+          {reminderHref ? (
+            <Link href={reminderHref} className={summaryLinkClass}>
+              {reminder.title}
+            </Link>
+          ) : (
+            <span className="text-foreground">{reminder.title}</span>
+          )}
+          {after}
+        </Fragment>,
       )
     }
   }

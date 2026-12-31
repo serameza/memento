@@ -29,7 +29,7 @@ Al fusionar, siempre ves primero el resultado. Tú eliges si las notas originale
 
 ## El mapa de tus notas
 
-El icono **Conexiones**, en la barra lateral, abre el mapa. Memento agrupa tus notas por tema y da un nombre a cada tema. Necesitas al menos 10 notas.
+**Conexiones**, en la barra lateral, abre el mapa. Memento agrupa tus notas por tema y da un nombre a cada tema. Necesitas al menos 10 notas.
 
 <p>
   <img src="../../../public/help/insights.webp" width="720" alt="El mapa de temas" title="Cada círculo es un tema, cada punto es una nota. Haz clic en un tema para ver sus notas a la derecha.">
